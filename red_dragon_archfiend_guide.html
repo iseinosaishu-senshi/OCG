@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】レッド・デーモンズ・ドラゴン完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --crimson: #c81d25;
+      --crimson-dark: #9e141b;
+      --crimson-soft: #fdf2f3;
+      --amber-soft: #fff8eb;
+      --amber-border: #f0c36d;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--crimson);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 13px;
+      border-bottom: 1px solid #2b2d33;
+    }
+
+    .top-bar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-bar a {
+      color: #d6dbe2;
+      font-weight: 700;
+    }
+
+    .top-bar a:hover {
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--black);
+      color: #fff;
+      border-bottom: 4px solid var(--crimson);
+      padding: 40px 20px 36px;
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .badge-red {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .badge-dark {
+      background: #272a30;
+      color: #e2e5ea;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4.2vw, 38px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: #c7ccd4;
+      font-size: 15px;
+      max-width: 740px;
+    }
+
+    /* Sticky TOC */
+    .toc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .toc-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .toc-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toc-link {
+      white-space: nowrap;
+      padding: 12px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      transition: color 0.18s, border-color 0.18s;
+    }
+
+    .toc-link:hover {
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .toc-link.active {
+      color: var(--crimson);
+      border-bottom-color: var(--crimson);
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    section.article-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 64px;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--black);
+    }
+
+    .sec-num {
+      background: var(--crimson);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .sec-header h2 {
+      font-size: clamp(19px, 2.8vw, 24px);
+      font-weight: 900;
+      color: var(--black);
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--black);
+      margin: 22px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--crimson);
+    }
+
+    p {
+      margin-bottom: 14px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Two-column Pros/Cons */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .box-pros {
+      border-top: 3px solid var(--crimson);
+    }
+
+    .box-cons {
+      border-top: 3px solid var(--black);
+    }
+
+    .box-title {
+      font-weight: 900;
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: var(--black);
+    }
+
+    /* Card Grid */
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .card-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .card-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-name {
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--black);
+    }
+
+    .type-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+
+    .card-item p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--crimson-soft);
+      border: 1px solid #f1c4c7;
+      border-left: 5px solid var(--crimson);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+
+    .callout-title {
+      font-weight: 900;
+      color: var(--crimson-dark);
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 560px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--black);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafbfc;
+    }
+
+    /* Recipe Columns */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .recipe-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .recipe-box-head {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .recipe-box-head.ex {
+      background: var(--crimson);
+    }
+
+    .recipe-list {
+      list-style: none;
+      padding: 10px 14px;
+      margin: 0;
+      font-size: 13.5px;
+    }
+
+    .recipe-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #eaedf1;
+      margin: 0;
+    }
+
+    .recipe-list li:last-child {
+      border-bottom: none;
+    }
+
+    .qty {
+      font-weight: 900;
+      color: var(--crimson);
+      margin-left: 10px;
+    }
+
+    /* Tabs for Combos */
+    .tab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .tab-btn.active {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    .tab-panel {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      background: #fcfcfd;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .combo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .combo-tag {
+      background: var(--black);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .combo-steps {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .combo-steps li {
+      position: relative;
+      padding-left: 34px;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+
+    .combo-steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--black);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .endboard {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--crimson-soft);
+      border-radius: 8px;
+      border: 1px solid #f1c4c7;
+      font-size: 14px;
+    }
+
+    /* Accordion */
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: none;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--black);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-trigger:hover {
+      background: #eef0f4;
+    }
+
+    .accordion-icon {
+      color: var(--crimson);
+      font-weight: 900;
+      font-size: 18px;
+      transition: transform 0.2s;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+
+    .accordion-item.open .accordion-content {
+      display: block;
+    }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--black);
+      color: #fff;
+      border: 2px solid var(--crimson);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 640px) {
+      section.article-section {
+        padding: 20px 16px;
+      }
+      .hero {
+        padding: 28px 16px 24px;
+      }
+      .container {
+        padding: 20px 12px 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG テーマ解説</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-red">OCG最新環境対応</span>
+        <span class="badge badge-dark">シンクロ召喚</span>
+        <span class="badge badge-dark">闇属性・ドラゴン/悪魔</span>
+      </div>
+      <h1>レッド・デーモンズ・ドラゴン（リゾネーター）完全解説</h1>
+      <p>
+        豊富な1枚初動と圧倒的なシンクロ展開力を誇る「レッド・デーモン」テーマの実戦ガイド。キーカード・誓約の注意点・構築パターン・サンプルレシピ・1枚初動展開・G/フワロス受け・後攻捲りまでを1ページに凝縮しました。
+      </p>
+    </div>
+  </header>
+
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆誓約</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 1. テーマ紹介 -->
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">01</span>
+        <h2>テーマの紹介</h2>
+      </div>
+      <p>
+        <strong>「レッド・デーモンズ・ドラゴン」</strong>は、低レベルの悪魔族チューナー群《リゾネーター》と、それをサポートする非チューナー悪魔族・ドラゴン族を軸に、<strong>闇属性・ドラゴン族シンクロモンスター</strong>を連続召喚して戦う王道シンクロテーマです。
+      </p>
+      <p>
+        ストラクチャーデッキ『王者の鼓動』以降の強化に加え、最新のOCG新規カードの登場により、初動の安定感・誘発貫通力・リソース継続力が大幅に底上げされました。先攻では前盤面＋魔法罠の多層妨害を敷き、後攻では《スカーレッド・デーモン》の全体破壊や高打点シンクロで一気にライフを削り切ります。
+      </p>
+      <div class="grid-2">
+        <div class="box box-pros">
+          <div class="box-title">強み（メリット）</div>
+          <ul>
+            <li>1枚初動の枚数が非常に多く、事故率が低い</li>
+            <li>前盤面（Sモンスター）と後ろ（《スカーレッド・ゾーン》等）に妨害を散らせる</li>
+            <li>《クリムゾン・ヘルガイア》を軸とした毎ターンのリソース回復力が高い</li>
+            <li>高打点＆全体破壊によるワンキル性能が高く、後攻の捲り筋も明確</li>
+          </ul>
+        </div>
+        <div class="box box-cons">
+          <div class="box-title">弱み（課題）</div>
+          <ul>
+            <li>「EXから闇属性Sモンスターしか特殊召喚できない」などの誓約が重い</li>
+            <li>《レッド・ライジング・ドラゴン》着地前後に無効系誘発が集中しやすい</li>
+            <li>展開の性質上、ドロー系誘発（増殖するG・マルチャミー・フワロス）を受けやすい</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. キーカード紹介＆誓約 -->
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">02</span>
+        <h2>各キーカード紹介＆誓約の注意点</h2>
+      </div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ソウル・リゾネーター</span>
+            <span class="type-pill pill-mon">チューナー</span>
+          </div>
+          <p>召喚・特殊召喚時にレベル4以下の悪魔族をサーチする最強クラスの1枚初動。墓地効果で「レッド・デーモンズ・ドラゴン」関連モンスターの効果破壊を肩代わりでき、盤面維持にも貢献します。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ボーン・デーモン</span>
+            <span class="type-pill pill-mon">非チューナー</span>
+          </div>
+          <p>手札・フィールドのカード1枚を墓地へ送って自己特殊召喚可能。さらにデッキから悪魔族チューナーを墓地へ送りつつ自身のレベルを変動できるため、あらゆるシンクロレベルへの橋渡しになります。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ヴィジョン・リゾネーター</span>
+            <span class="type-pill pill-mon">チューナー</span>
+          </div>
+          <p>場にレベル5以上の闇属性がいれば手札から特殊召喚可能。墓地へ送られると「レッド・デーモンズ・ドラゴン」のカード名が記された魔法・罠をサーチでき、展開の潤滑油になります。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">クリムゾン・リゾネーター</span>
+            <span class="type-pill pill-mon">チューナー</span>
+          </div>
+          <p>自分フィールドのモンスターが闇属性ドラゴン族Sモンスター1体のみの場合、デッキからリゾネーターを最大2体特殊召喚できる爆発力の塊。通れば一気に大型シンクロ複数体へ繋がります。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">クリムゾン・ヘルガイア</span>
+            <span class="type-pill pill-spl">永続魔法</span>
+          </div>
+          <p>毎ターン「レッド・デーモンズ・ドラゴン」関連カードをサーチできるデッキの心臓部。墓地からの蘇生・裏側守備表示化など付随効果も優秀で、長期戦でのリソース差を決定づけます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">レッド・ライジング・ドラゴン</span>
+            <span class="type-pill pill-syn">シンクロ Lv6</span>
+          </div>
+          <p>S召喚時に墓地のリゾネーターを蘇生する中継エース。ここから《スカーレッド・デーモン》や《琰魔竜 レッド・デーモン・アビス》などへ連続シンクロします。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">スカーレッド・デーモン</span>
+            <span class="type-pill pill-syn">シンクロ Lv8</span>
+          </div>
+          <p>場・墓地で《レッド・デーモンズ・ドラゴン》として扱う主力Sモンスター。墓地へ送られるとEXから本家《レッド・デーモンズ・ドラゴン》をS召喚扱いで出しつつ、相手攻撃表示モンスターを全破壊できます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">琰魔竜 レッド・デーモン・アビス</span>
+            <span class="type-pill pill-syn">シンクロ Lv9</span>
+          </div>
+          <p>相手フィールドの表側表示カード1枚の効果をフリーチェーンで無効にする万能妨害。戦闘ダメージを与えると墓地のチューナーを蘇生でき、攻守両面で頼れるエースです。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">スカーレッド・ゾーン</span>
+            <span class="type-pill pill-trp">永続罠</span>
+          </div>
+          <p>相手のカード効果発動にチェーンして場のカード1枚を破壊＋除外状態の闇属性ドラゴン族Sモンスターを帰還させる強力な罠。ドロー系誘発を受けた際の止まりどころとしても超優秀です。</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">【重要コラム】「誓約（縛り）」の注意点</div>
+        <p style="margin-bottom: 8px;">レッド・デーモン展開では、以下の2種類の制約が頻繁に発生します。手順を間違えると展開が止まるため必ず把握しておきましょう。</p>
+        <ul style="margin-bottom: 0;">
+          <li><strong>発動後ターン終了時まで「EXから闇属性Sモンスターしか特殊召喚できない」</strong>（《ソウル・リゾネーター》《ボーン・デーモン》など）：ビーステッドや汎用リンク・光属性Sを使う場合は、必ず誓約が付く前に出す必要があります。</li>
+          <li><strong>発動するターン「闇属性ドラゴン族SモンスターしかEXから特殊召喚できない」</strong>（《クリムゾン・リゾネーター》《レッド・ライジング・ドラゴン》）：こちらは<strong>ターン全体にかかる誓約</strong>です。《深淵の神獣ディス・パテル》（ドラゴン族・闇S）は出せますが、悪魔族Sや他種族Sを先に出していると発動自体ができません。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. デッキのパターン -->
+    <section id="sec-types" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">03</span>
+        <h2>デッキのパターン（構築タイプ比較）</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>構築タイプ</th>
+              <th>特徴・強み</th>
+              <th>弱点・注意点</th>
+              <th>こんな人におすすめ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>純リゾネーター型</strong></td>
+              <td>手札誘発や汎用枠を15枚前後確保でき、環境対応力が高い。初動率・安定感が最も優秀。</td>
+              <td>上振れ時の最大盤面は混合型に一歩譲る。</td>
+              <td>安定した勝率を求める人・まず最初に組む人</td>
+            </tr>
+            <tr>
+              <td><strong>ビーステッド混合型</strong></td>
+              <td>レベル6非チューナーを供給しやすく、《復烙印》＋《深淵の神獣ディス・パテル》の継戦能力が圧倒的。誘発貫通力も高い。</td>
+              <td>相手に光・闇属性がいない対面では手札で腐るリスクがある。自由枠がやや狭まる。</td>
+              <td>中速戦・リソースゲームや誘発貫通を重視する人</td>
+            </tr>
+            <tr>
+              <td><strong>センチュリオン混合型</strong></td>
+              <td>レベル12シンクロ（《赤き竜》や《スカーレッド・スーパーノヴァ・ドラゴン》等）へのアクセスが容易で、妨害の質が高い。</td>
+              <td>誓約の噛み合わせに注意が必要。EXデッキの枠が非常にタイト。</td>
+              <td>大型シンクロを並べるロマンと制圧力を両立したい人</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. サンプルレシピ -->
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">04</span>
+        <h2>サンプルレシピ（純構築ベース・40枚＋EX15枚）</h2>
+      </div>
+      <p>
+        初動の安定感と汎用誘発の枠を両立した、実戦向けの純構築ベースです。ビーステッドを少量タッチすることで、レベル6供給と相手墓地妨害も兼ねています。
+      </p>
+
+      <div class="recipe-grid">
+        <div class="recipe-box">
+          <div class="recipe-box-head"><span>メイン：モンスター</span><span>26枚</span></div>
+          <ul class="recipe-list">
+            <li><span>ソウル・リゾネーター</span><span class="qty">×3</span></li>
+            <li><span>ボーン・デーモン</span><span class="qty">×3</span></li>
+            <li><span>ヴィジョン・リゾネーター</span><span class="qty">×2</span></li>
+            <li><span>クリムゾン・リゾネーター</span><span class="qty">×2</span></li>
+            <li><span>シンクローン・リゾネーター</span><span class="qty">×1</span></li>
+            <li><span>ウヴァループ</span><span class="qty">×1</span></li>
+            <li><span>深淵の獣マグナムート</span><span class="qty">×1</span></li>
+            <li><span>深淵の獣ドルイドヴルム</span><span class="qty">×1</span></li>
+            <li><span>灰流うらら</span><span class="qty">×3</span></li>
+            <li><span>増殖するG</span><span class="qty">×2</span></li>
+            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
+            <li><span>エフェクト・ヴェーラー</span><span class="qty">×2</span></li>
+            <li><span>原始生命態ニビル</span><span class="qty">×2</span></li>
+          </ul>
+        </div>
+
+        <div class="recipe-box">
+          <div class="recipe-box-head"><span>メイン：魔法・罠</span><span>14枚</span></div>
+          <ul class="recipe-list">
+            <li><span>クリムゾン・ヘルガイア</span><span class="qty">×3</span></li>
+            <li><span>コール・リゾネーター</span><span class="qty">×3</span></li>
+            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
+            <li><span>抹殺の指名者</span><span class="qty">×1</span></li>
+            <li><span>無限泡影</span><span class="qty">×3</span></li>
+            <li><span>スカーレッド・ゾーン</span><span class="qty">×1</span></li>
+            <li><span>スカーレッド・レイン</span><span class="qty">×1</span></li>
+          </ul>
+        </div>
+
+        <div class="recipe-box">
+          <div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div>
+          <ul class="recipe-list">
+            <li><span>レッド・ライジング・ドラゴン</span><span class="qty">×2</span></li>
+            <li><span>帯刃龍 カイベルト</span><span class="qty">×1</span></li>
+            <li><span>スカーレッド・デーモン</span><span class="qty">×2</span></li>
+            <li><span>レッド・デーモンズ・ドラゴン</span><span class="qty">×2</span></li>
+            <li><span>琰魔竜 レッド・デーモン・アビス</span><span class="qty">×2</span></li>
+            <li><span>琰魔竜 レッド・デーモン・ベリアル</span><span class="qty">×1</span></li>
+            <li><span>深淵の神獣ディス・パテル</span><span class="qty">×1</span></li>
+            <li><span>カオス・アンヘル－混沌の双翼－</span><span class="qty">×1</span></li>
+            <li><span>スカーレッド・スーパーノヴァ・ドラゴン</span><span class="qty">×1</span></li>
+            <li><span>レッド・デーモンズ・ドラゴン・タイラント</span><span class="qty">×1</span></li>
+            <li><span>レッド・デーモンズ・ドラゴン・スカーライト</span><span class="qty">×1</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>採用候補・入れ替え枠</h3>
+      <ul>
+        <li><strong>《深淵の獣ルベリオン》＋《復烙印》</strong>：ビーステッド型へ寄せる場合の最優先パッケージ。手数と長期戦の安定感が跳ね上がります。</li>
+        <li><strong>《地縛囚人 ストーン・スィーパー》</strong>：レベル3以下の悪魔族チューナーをサーチできる追加初動。初動枚数を極限まで増やしたい場合に採用します。</li>
+        <li><strong>《三戦の才》《禁じられた一滴》</strong>：後攻の捲り性能を重視する環境での入れ替え候補。《ボーン・デーモン》や《ヴィジョン・リゾネーター》をコストにできるため相性良好です。</li>
+      </ul>
+    </section>
+
+    <!-- 5. 1枚初動展開 -->
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">05</span>
+        <h2>1枚初動展開（基本ルート）</h2>
+      </div>
+      <p>
+        代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。
+      </p>
+
+      <div class="tab-buttons" role="tablist">
+        <button class="tab-btn active" data-tab="combo-soul" role="tab">ソウル・リゾネーター 1枚</button>
+        <button class="tab-btn" data-tab="combo-bone" role="tab">ボーン・デーモン＋手札コスト1枚</button>
+        <button class="tab-btn" data-tab="combo-gaia" role="tab">クリムゾン・ヘルガイア 1枚</button>
+      </div>
+
+      <!-- Tab 1 -->
+      <div id="combo-soul" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：ソウル・リゾネーター 1枚</span>
+          <span class="combo-tag">最終妨害数：2〜3妨害＋後続</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《ソウル・リゾネーター》を通常召喚し、効果で《ボーン・デーモン》をサーチ。</li>
+          <li>手札コスト（または場の不要札）がない場合でも、まずは《ボーン・デーモン》を自己特殊召喚（※手札コスト1枚がある場合はより伸びます）。ここではコスト1枚込みの標準ルートとして、《ボーン・デーモン》効果でデッキから《クリムゾン・リゾネーター》を墓地へ送り、自身のレベルを3へ変更。</li>
+          <li>《ソウル・リゾネーター》＋《ボーン・デーモン》で《レッド・ライジング・ドラゴン》（Lv6）をS召喚。効果で墓地の《クリムゾン・リゾネーター》を蘇生。</li>
+          <li>《クリムゾン・リゾネーター》の効果でデッキから《ヴィジョン・リゾネーター》＋《シンクローン・リゾネーター》を特殊召喚。</li>
+          <li>《レッド・ライジング・ドラゴン》＋《ヴィジョン・リゾネーター》で《スカーレッド・デーモン》（Lv8）をS召喚。《ヴィジョン・リゾネーター》の墓地効果で《クリムゾン・ヘルガイア》をサーチ。</li>
+          <li>《スカーレッド・デーモン》＋《シンクローン・リゾネーター》で《琰魔竜 レッド・デーモン・アビス》（Lv9）をS召喚。チェーンを組んで《スカーレッド・デーモン》効果（EXから《レッド・デーモンズ・ドラゴン》をS召喚扱い）と《シンクローン・リゾネーター》効果（墓地のリゾネーター回収）を処理。</li>
+          <li>《クリムゾン・ヘルガイア》を発動し、《スカーレッド・ゾーン》をサーチしてセット。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《琰魔竜 レッド・デーモン・アビス》（表側無効）＋《レッド・デーモンズ・ドラゴン》＋《スカーレッド・ゾーン》（1破壊＋帰還）＋《クリムゾン・ヘルガイア》＋墓地《ソウル・リゾネーター》（破壊耐性）＋後続リゾネーター
+        </div>
+      </div>
+
+      <!-- Tab 2 -->
+      <div id="combo-bone" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：ボーン・デーモン＋手札コスト1枚</span>
+          <span class="combo-tag">召喚権温存ルート</span>
+        </div>
+        <ol class="combo-steps">
+          <li>手札1枚をコストに《ボーン・デーモン》を特殊召喚。</li>
+          <li>《ボーン・デーモン》の効果でデッキから《クリムゾン・リゾネーター》を墓地へ送り、自身のレベルを3に変更。</li>
+          <li>《ボーン・デーモン》1体のみではS召喚できないため、コストに《ヴィジョン・リゾネーター》を切った場合や、追加のチューナーがある場合に即座に《レッド・ライジング・ドラゴン》へ接続。</li>
+          <li>召喚権を残したまま《レッド・ライジング・ドラゴン》を通せるため、途中で無効系誘発を受けても手札の《ソウル・リゾネーター》召喚から貫通可能。</li>
+        </ol>
+        <div class="endboard">
+          <strong>ポイント：</strong>コストに《ヴィジョン・リゾネーター》を選べば、《クリムゾン・ヘルガイア》→《ソウル・リゾネーター》サーチまで召喚権を使わずに繋がり、そのまま上記「ソウル1枚展開」以上の盤面（《ディス・パテル》追加など）へ発展します。
+        </div>
+      </div>
+
+      <!-- Tab 3 -->
+      <div id="combo-gaia" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：クリムゾン・ヘルガイア 1枚</span>
+          <span class="combo-tag">最強の万能初動</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《クリムゾン・ヘルガイア》を発動し、効果で《ソウル・リゾネーター》をサーチ。</li>
+          <li>《ソウル・リゾネーター》を通常召喚し、効果で《ボーン・デーモン》をサーチ。</li>
+          <li>場の《クリムゾン・ヘルガイア》をコストに《ボーン・デーモン》を特殊召喚（純粋な手札1枚初動で成立）。</li>
+          <li>以降は「ソウル・リゾネーター1枚」ルートと合流し、《ヴィジョン・リゾネーター》のサーチ先を《スカーレッド・ゾーン》または《スカーレッド・レイン》に充てることで、完全1枚初動から多層妨害盤面が完成します。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《琰魔竜 レッド・デーモン・アビス》＋《レッド・デーモンズ・ドラゴン》＋《スカーレッド・ゾーン》（または《スカーレッド・レイン》）＋墓地《ソウル・リゾネーター》
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 手札誘発の受け方 -->
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">06</span>
+        <h2>手札誘発の受け方・ケア</h2>
+      </div>
+      <p>実戦で遭遇率の高い主要誘発への具体的な対処法をまとめました。項目をタップして詳細を確認できます。</p>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：1〜2ドロー以内に抑えつつ、《スカーレッド・ゾーン》＋手札誘発でターンを返す。</strong></p>
+          <ul>
+            <li><strong>《ソウル・リゾネーター》召喚時にG・フワロスを受けた場合</strong>：無理に《レッド・ライジング・ドラゴン》まで走らず、《ヴィジョン・リゾネーター》等を絡めて最小限のドローで《スカーレッド・ゾーン》を構えるか、手札に汎用誘発が豊富なら0ドローで止まる判断も重要です。</li>
+            <li><strong>フワロス特有のケア</strong>：フワロスは「デッキ・EXからの特殊召喚」に反応します。手札からの特殊召喚（《ボーン・デーモン》《ヴィジョン・リゾネーター》《ビーステッド》）や墓地からの蘇生ではドローされないため、EX展開を最小限に絞って盤面を作るルートを意識しましょう。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>灰流うらら / 無限泡影 / エフェクト・ヴェーラー の貫通</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li><strong>最大のマストカウンターは《レッド・ライジング・ドラゴン》</strong>です。ここに無効系を撃たれる前提で、手札に《ヴィジョン・リゾネーター》や《ビーステッド》があるなら、ライジング着地後にそれらを特殊召喚して《スカーレッド・デーモン》や《アビス》へ繋ぐ貫通ルートを残しましょう。</li>
+            <li>《ソウル・リゾネーター》へのうらら・泡影は、《ボーン・デーモン》や《クリムゾン・ヘルガイア》の素引きで容易に貫通できます。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>原始生命態ニビル のケア</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>ニビルを最も警戒すべきタイミングは、《レッド・ライジング・ドラゴン》から《クリムゾン・リゾネーター》で展開を広げた直後です。</li>
+            <li>可能であれば5回目の召喚・特殊召喚前後で《スカーレッド・ゾーン》や《クリムゾン・ヘルガイア》を先に確保しておき、ニビルを踏んでも《スカーレッド・デーモン》の墓地効果や後続で再展開できる構えを作ります。</li>
+            <li>《スカーレッド・スーパーノヴァ・ドラゴン》まで到達できれば、相手効果発動にチェーンして自身と相手盤面を除外して逃げることが可能です。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 後攻の捲り・フィニッシュ方針 -->
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">07</span>
+        <h2>後攻の捲り・ワンキル方針</h2>
+      </div>
+      <p>
+        後攻では「手札誘発で相手の盤面を弱める」→「手数で妨害を踏む」→「《スカーレッド・デーモン》の全体破壊と高打点シンクロで一気に8000ライフを削り切る」のが王道の勝ち筋です。
+      </p>
+      <ul>
+        <li><strong>《スカーレッド・デーモン》の全体破壊を押し付ける</strong>：S素材として墓地へ送るだけで、相手フィールドの攻撃表示モンスターをすべて破壊しつつ《レッド・デーモンズ・ドラゴン》（ATK 3000）をS召喚扱いで出せます。相手はここを無視できないため、妨害を強制的に吐かせることができます。</li>
+        <li><strong>《クリムゾン・ヘルガイア》の裏側守備表示化</strong>：《レッド・デーモンズ・ドラゴン》の攻撃宣言時に相手モンスターをすべて裏側守備表示にする効果は、対象を取らない強力な捲り手段です。守備表示モンスターは本家《レッド・デーモンズ・ドラゴン》の効果でまとめて破壊できます。</li>
+        <li><strong>ワンキル打点の目安</strong>：《琰魔竜 レッド・デーモン・アビス》（3200）＋《レッド・デーモンズ・ドラゴン》（3000）＋《深淵の神獣ディス・パテル》（3500）など、大型シンクロが2〜3体並ぶだけで容易に合計打点8000〜9000を突破できます。</li>
+      </ul>
+    </section>
+  </main>
+
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+
+  <footer>
+    <p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      // Tabs
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+
+      // Accordions
+      const triggers = document.querySelectorAll(".accordion-trigger");
+      triggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          trigger.parentElement.classList.toggle("open");
+        });
+      });
+
+      // Sticky TOC active highlight & Back to top
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+
+        let currentId = "";
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 90;
+          if (scrollY >= top) {
+            currentId = sec.id;
+          }
+        });
+
+        if (currentId) {
+          tocLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+          });
+        }
+      });
+
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
