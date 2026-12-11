@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】ライゼオル完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --accent: #0b63ce;
+      --accent-dark: #084799;
+      --accent-soft: #eef6ff;
+      --accent-border: #bfd9fc;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .top-bar {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 13px;
+      border-bottom: 1px solid #2b2d33;
+    }
+    .top-bar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: #d6dbe2; font-weight: 700; }
+    .top-bar a:hover { color: #fff; }
+
+    .hero {
+      background: var(--black);
+      color: #fff;
+      border-bottom: 4px solid var(--accent);
+      padding: 40px 20px 36px;
+    }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-dark { background: #272a30; color: #e2e5ea; }
+    .hero h1 {
+      font-size: clamp(24px, 4.2vw, 38px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
+
+    .toc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .toc-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link {
+      white-space: nowrap;
+      padding: 12px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .toc-link:hover { color: var(--black); text-decoration: none; }
+    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    section.article-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 64px;
+    }
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--black);
+    }
+    .sec-num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
+    h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--black);
+      margin: 22px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .box-pros { border-top: 3px solid var(--accent); }
+    .box-cons { border-top: 3px solid var(--black); }
+    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fff;
+    }
+    .card-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
+    .type-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
+    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
+    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--black); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .recipe-box-head {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .recipe-box-head.ex { background: var(--accent); }
+    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
+    .recipe-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #eaedf1;
+      margin: 0;
+    }
+    .recipe-list li:last-child { border-bottom: none; }
+    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
+
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      background: #fcfcfd;
+    }
+    .tab-panel.active { display: block; }
+    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
+    .combo-steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--black);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .endboard {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      font-size: 14px;
+    }
+
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: none;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--black);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .accordion-trigger:hover { background: #eef0f4; }
+    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content {
+      display: none;
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+    .accordion-item.open .accordion-content { display: block; }
+
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--black);
+      color: #fff;
+      border: 2px solid var(--accent);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 640px) {
+      section.article-section { padding: 20px 16px; }
+      .hero { padding: 28px 16px 24px; }
+      .container { padding: 20px 12px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG 環境デッキ解説</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-accent">OCG環境トップクラス</span>
+        <span class="badge badge-dark">エクシーズ召喚</span>
+        <span class="badge badge-dark">炎・光属性 / 雷・炎族</span>
+      </div>
+      <h1>ライゼオル（Ryzeal）完全解説</h1>
+      <p>レベル4の自己特殊召喚モンスター群から圧倒的な安定感でランク4を連打する現代最強格のエクシーズテーマ。《ライゼオル・デッドネーダー》の多段破壊と《ライゼオル・クロス》の無効化で盤面を制圧します。</p>
+    </div>
+  </header>
+
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">01</span>
+        <h2>テーマの紹介</h2>
+      </div>
+      <p><strong>「ライゼオル」</strong>は、レベル4の炎族・雷族モンスターを次々と特殊召喚し、強力なランク4エクシーズモンスター《ライゼオル・デッドネーダー》や《ライゼオル・デュオドライブ》を展開して戦う王道ミッドレンジテーマです。</p>
+      <p>最大の魅力は<strong>「圧倒的な初動の太さと誘発受けの良さ」</strong>にあります。展開がコンパクトでドロー系誘発（増殖するG・マルチャミー・フワロス）を受けても最小限のドローで強力な妨害を残せるうえ、自由枠が非常に広いため環境に合わせた手札誘発を大量に採用できます。</p>
+      <div class="grid-2">
+        <div class="box box-pros">
+          <div class="box-title">強み（メリット）</div>
+          <ul>
+            <li>1枚初動が多く、手札事故が極めて少ない</li>
+            <li>《ライゼオル・デッドネーダー》のターン1制限のない破壊効果が圧倒的</li>
+            <li>展開が短く、増殖するG・フワロス・ニビルへの耐性が非常に高い</li>
+            <li>自由枠（手札誘発・汎用札）を15〜18枚ほど確保できる</li>
+          </ul>
+        </div>
+        <div class="box box-cons">
+          <div class="box-title">弱み（課題）</div>
+          <ul>
+            <li>EXデッキから「ランク4のXモンスターしか特殊召喚できない」誓約が付く</li>
+            <li>《次元障壁》（エクシーズ宣言）や《禁じられた一滴》などの捲り札が重い</li>
+            <li>《デッドネーダー》に頼り切る盤面だと、対象耐性・破壊耐性持ちに苦戦しやすい</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">02</span>
+        <h2>各キーカード紹介＆注意点</h2>
+      </div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">エクス・ライゼオル</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>EXデッキからXモンスター1体を墓地へ送って自己特殊召喚＋炎族・雷族のライゼオルをサーチ。《メレオロジック・アグリゲーター》を落とせば後攻の捲りにも使える最強初動。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">アイス・ライゼオル</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>手札・場のカード1枚を墓地へ送って特殊召喚可能。さらに通常召喚時にデッキからライゼオルをリクルートでき、召喚権を使った最強の1枚初動になります。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ソード・ライゼオル</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>場・墓地にライゼオルがいれば自己特殊召喚でき、光属性・雷族のライゼオルをサーチ。展開の貫通札・伸ばし札として極めて優秀です。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ノード・ライゼオル</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>場・墓地にXモンスターがいれば特殊召喚可能。手札・場のカード1枚を墓地へ送り、墓地のライゼオルを蘇生してさらなるランク4へ繋ぎます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ライゼオル・デッドネーダー</span>
+            <span class="type-pill pill-xyz">エクシーズ ランク4</span>
+          </div>
+          <p>テーマのエース。相手の効果発動にチェーンしてX素材を1つ取り除き、場のカード1枚を破壊（同一チェーン1回、ターン1制限なし）。破壊耐性の肩代わり効果も内蔵。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ライゼオル・デュオドライブ</span>
+            <span class="type-pill pill-xyz">エクシーズ ランク4</span>
+          </div>
+          <p>X召喚時に墓地のライゼオルを素材に補充し、X素材を2つ取り除いてデッキからライゼオルカードを2枚サーチできる展開の要。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ライゼオル・クロス</span>
+            <span class="type-pill pill-spl">フィールド魔法</span>
+          </div>
+          <p>墓地のライゼオル2枚をデッキに戻して1ドローするリソース回復に加え、相手モンスター効果の処理時に自分のライゼオルX素材を1つ取り除いてその効果を無効化できます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ライゼオル・プラグイン</span>
+            <span class="type-pill pill-spl">速攻魔法</span>
+          </div>
+          <p>墓地・除外状態のライゼオルまたはランク4Xを蘇生し、さらにライゼオルカードをX素材として補充可能。相手ターンの《デッドネーダー》復活や妨害追加に活躍。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ライゼオル・ホールスラスター</span>
+            <span class="type-pill pill-trp">通常罠</span>
+          </div>
+          <p>自分の場のライゼオルXの数まで相手の表側カードを破壊する強力な罠。墓地効果でX召喚を行うこともでき、妨害の質を一段階引き上げます。</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">【重要コラム】ランク4誓約と《ライゼオル・クロス》の仕様</div>
+        <p style="margin-bottom: 8px;">ライゼオルを回すうえで必ず押さえておくべきルールと手順の注意点です。</p>
+        <ul style="margin-bottom: 0;">
+          <li><strong>ランク4X縛り</strong>：下級ライゼオルの自己特殊召喚効果を使うと、そのターン終了時まで「EXデッキからランク4のXモンスターしか特殊召喚できない」誓約が付きます。リンクモンスター（《S：Pリトルナイト》等）を使う場合は必ず誓約が付く前に出しましょう。</li>
+          <li><strong>《ライゼオル・クロス》の無効化はチェーンを組まない</strong>：相手のモンスター効果の「処理時」に適用されるため、《原始生命態ニビル》やチェーン不可の効果に対しても有効に機能します。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sec-types" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">03</span>
+        <h2>デッキのパターン（構築タイプ比較）</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>構築タイプ</th>
+              <th>特徴・強み</th>
+              <th>弱点・注意点</th>
+              <th>こんな人におすすめ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>純ライゼオル型</strong></td>
+              <td>手札誘発・汎用札を最大限に積め、安定感と後攻勝率がトップクラス。プレイングも素直で扱いやすい。</td>
+              <td>最大盤面の妨害数は混合型にやや譲る。</td>
+              <td>環境で安定して勝ちたい人・まず最初に組む人</td>
+            </tr>
+            <tr>
+              <td><strong>七皇（セブンス・タキオン）採用型</strong></td>
+              <td>《時空の七皇》で《エクス》や《アイス》へアクセスでき、初動枚数と貫通力がさらに上昇。</td>
+              <td>EXデッキの枠をNo.101〜107で1〜2枠圧迫する。</td>
+              <td>初動率を極限まで高めたい人</td>
+            </tr>
+            <tr>
+              <td><strong>デモンスミス混合型</strong></td>
+              <td>召喚権を使わずに誘発を踏めるうえ、ランク4縛りが付く前に妨害を追加可能。</td>
+              <td>EXデッキの枠が非常に厳しく、ドロー系誘発の受けがやや悪化する。</td>
+              <td>先攻の制圧力と貫通力を重視する人</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">04</span>
+        <h2>サンプルレシピ（純ライゼオル・七皇タッチ型・40枚＋EX15枚）</h2>
+      </div>
+      <p>《時空の七皇》と《篝火》で初動を厚くしつつ、手札誘発を15枚以上確保した実戦的な標準構築です。</p>
+
+      <div class="recipe-grid">
+        <div class="recipe-box">
+          <div class="recipe-box-head"><span>メイン：モンスター</span><span>25枚</span></div>
+          <ul class="recipe-list">
+            <li><span>エクス・ライゼオル</span><span class="qty">×3</span></li>
+            <li><span>アイス・ライゼオル</span><span class="qty">×3</span></li>
+            <li><span>ソード・ライゼオル</span><span class="qty">×3</span></li>
+            <li><span>ノード・ライゼオル</span><span class="qty">×1</span></li>
+            <li><span>パルマ・ライゼオル</span><span class="qty">×1</span></li>
+            <li><span>灰流うらら</span><span class="qty">×3</span></li>
+            <li><span>増殖するG</span><span class="qty">×2</span></li>
+            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
+            <li><span>エフェクト・ヴェーラー</span><span class="qty">×2</span></li>
+            <li><span>原始生命態ニビル</span><span class="qty">×2</span></li>
+            <li><span>ドロール＆ロックバード</span><span class="qty">×2</span></li>
+          </ul>
+        </div>
+
+        <div class="recipe-box">
+          <div class="recipe-box-head"><span>メイン：魔法・罠</span><span>15枚</span></div>
+          <ul class="recipe-list">
+            <li><span>ライゼオル・クロス</span><span class="qty">×2</span></li>
+            <li><span>ライゼオル・プラグイン</span><span class="qty">×1</span></li>
+            <li><span>時空の七皇</span><span class="qty">×3</span></li>
+            <li><span>篝火</span><span class="qty">×1</span></li>
+            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
+            <li><span>抹殺の指名者</span><span class="qty">×1</span></li>
+            <li><span>三戦の才</span><span class="qty">×1</span></li>
+            <li><span>無限泡影</span><span class="qty">×3</span></li>
+            <li><span>ライゼオル・ホールスラスター</span><span class="qty">×1</span></li>
+          </ul>
+        </div>
+
+        <div class="recipe-box">
+          <div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div>
+          <ul class="recipe-list">
+            <li><span>ライゼオル・デッドネーダー</span><span class="qty">×2</span></li>
+            <li><span>ライゼオル・デュオドライブ</span><span class="qty">×2</span></li>
+            <li><span>蝕の双仔</span><span class="qty">×1</span></li>
+            <li><span>No.41 泥睡魔獣バグースカ</span><span class="qty">×1</span></li>
+            <li><span>深淵に潜む者</span><span class="qty">×1</span></li>
+            <li><span>励輝士 ヴェルズビュート</span><span class="qty">×1</span></li>
+            <li><span>竜巻竜</span><span class="qty">×1</span></li>
+            <li><span>FA－ホープ・レイ・ランサー</span><span class="qty">×1</span></li>
+            <li><span>No.104 仮面魔踏士シャイニング</span><span class="qty">×1</span></li>
+            <li><span>No.105 BK 流星のセスタス</span><span class="qty">×1</span></li>
+            <li><span>メレオロジック・アグリゲーター</span><span class="qty">×1</span></li>
+            <li><span>天霆號アーゼウス</span><span class="qty">×1</span></li>
+            <li><span>厄災の星ティ・フォン</span><span class="qty">×1</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>採用候補・入れ替え枠</h3>
+      <ul>
+        <li><strong>《ディメンション・アトラクター》</strong>：墓地利用デッキが多い環境で強力なメタ札。自分は《エクス》や《ソード》中心に最低限動けます。</li>
+        <li><strong>《禁じられた一滴》</strong>：ミラー戦の《デッドネーダー》や《バグースカ》を無力化できる優秀な後攻捲り札。</li>
+        <li><strong>《神の宣告》《次元障壁》</strong>：サイドデッキ筆頭候補。先攻勝率を盤石にします。</li>
+      </ul>
+    </section>
+
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">05</span>
+        <h2>1枚初動展開（基本ルート）</h2>
+      </div>
+      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
+
+      <div class="tab-buttons" role="tablist">
+        <button class="tab-btn active" data-tab="combo-1" role="tab">アイス・ライゼオル 1枚</button>
+        <button class="tab-btn" data-tab="combo-2" role="tab">エクス・ライゼオル 1枚</button>
+        <button class="tab-btn" data-tab="combo-3" role="tab">時空の七皇 1枚</button>
+      </div>
+
+      <div id="combo-1" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：アイス・ライゼオル 1枚</span>
+          <span class="combo-tag">ニビルケア可能</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《アイス・ライゼオル》を通常召喚し、効果でデッキから《ソード・ライゼオル》を特殊召喚。</li>
+          <li>《ソード・ライゼオル》の効果で《エクス・ライゼオル》をサーチ。</li>
+          <li>《アイス》＋《ソード》で《ライゼオル・デュオドライブ》をX召喚。</li>
+          <li>《デュオドライブ》効果で素材を2つ取り除き、《ライゼオル・クロス》と《ライゼオル・プラグイン》（または《ホールスラスター》）をサーチ。</li>
+          <li>《ライゼオル・クロス》を発動（これで以降のニビルを処理時無効でケア可能）。</li>
+          <li>《エクス・ライゼオル》をEXから《メレオロジック・アグリゲーター》（または《蝕の双仔》）を落として特殊召喚し、《ノード・ライゼオル》をサーチ。</li>
+          <li>《ノード・ライゼオル》を特殊召喚し、場の不要札等を墓地へ送って墓地のライゼオルを蘇生。モンスター2体で《ライゼオル・デッドネーダー》をX召喚し、墓地のXモンスターを素材に補充。</li>
+          <li>《ライゼオル・クロス》で墓地のライゼオル2枚を戻して1ドローし、罠・速攻魔法をセット。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《ライゼオル・デッドネーダー》（3〜4素材破壊）＋《ライゼオル・デュオドライブ》＋《ライゼオル・クロス》（モンスター効果無効）＋《プラグイン》or《ホールスラスター》＋1ドロー
+        </div>
+      </div>
+      <div id="combo-2" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：エクス・ライゼオル 1枚</span>
+          <span class="combo-tag">召喚権温存ルート</span>
+        </div>
+        <ol class="combo-steps">
+          <li>EXデッキから《メレオロジック・アグリゲーター》等を墓地へ送り、《エクス・ライゼオル》を特殊召喚。効果で《ソード・ライゼオル》をサーチ。</li>
+          <li>《ソード・ライゼオル》を特殊召喚し、効果で《アイス・ライゼオル》をサーチ。</li>
+          <li>《エクス》＋《ソード》で《ライゼオル・デュオドライブ》をX召喚し、素材2つを取り除いて《ライゼオル・クロス》＋《ライゼオル・ホールスラスター》をサーチ。</li>
+          <li>《ライゼオル・クロス》を発動後、温存していた召喚権で《アイス・ライゼオル》を通常召喚し、《ノード・ライゼオル》をリクルート。</li>
+          <li>《アイス》＋《ノード》で《ライゼオル・デッドネーダー》をX召喚（素材補充効果で3〜4素材化）。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《ライゼオル・デッドネーダー》（3〜4素材）＋《ライゼオル・デュオドライブ》＋《ライゼオル・クロス》＋《ホールスラスター》＋1ドロー
+        </div>
+      </div>
+      <div id="combo-3" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：時空の七皇＋手札1枚戻し</span>
+          <span class="combo-tag">万能サーチ初動</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《時空の七皇》を発動し、EXデッキの《No.104 仮面魔踏士シャイニング》（光・魔法使い・レベル4参照）または《No.105 BK 流星のセスタス》（炎・レベル4参照）を公開。</li>
+          <li>デッキから《エクス・ライゼオル》または《アイス・ライゼオル》をサーチし、手札1枚をデッキトップへ戻す。</li>
+          <li>そのまま上記「アイス1枚」または「エクス1枚」展開へ合流します。</li>
+        </ol>
+        <div class="endboard">
+          <strong>ポイント：</strong>手札にすでに《アイス》や《エクス》がある場合は、足りない方の貫通札（《ソード》等）をサーチすることで、無効系誘発を2枚まで貫通できます。
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">06</span>
+        <h2>手札誘発の受け方・ケア</h2>
+      </div>
+      <p>環境で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：1〜2ドローで《ライゼオル・デッドネーダー》または《バグースカ》に着地して止まる。</strong></p>
+          <ul>
+            <li><strong>《アイス》通常召喚時にGを受けた場合</strong>：《ソード》特殊召喚→《デッドネーダー》X召喚（計2ドロー）で止めるだけで、2〜3妨害の壁を築けます。</li>
+            <li><strong>フワロスを受けた場合</strong>：EXからのX召喚とデッキからのリクルートのみに反応するため、手札からの《エクス》《ソード》特殊召喚はドローされません。最小限のX召喚1回（1ドロー）で《デッドネーダー》を立てて返しましょう。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>灰流うらら / 無限泡影 / エフェクト・ヴェーラー の貫通</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>最大のマストカウンターは《ライゼオル・デュオドライブ》の2枚サーチ効果。</strong></p>
+          <ul>
+            <li>《デュオドライブ》に泡影・ヴェーラーをもらっても、手札に《エクス》や《ノード》が残っていればそのまま《デッドネーダー》まで到達できます。</li>
+            <li>可能であれば《エクス》で墓地へ送った《蝕の双仔》や、《クロス》の早出しで相手の無効系を分散させましょう。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>原始生命態ニビル のケア</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>5回目までに《ライゼオル・クロス》を発動できれば完全ケア可能。</strong></p>
+          <ul>
+            <li>《アイス》→《ソード》→《デュオドライブ》の3〜4回目で《ライゼオル・クロス》をサーチして即発動します。</li>
+            <li>相手がニビルを発動しても、《クロス》の効果で《デュオドライブ》のX素材を1つ取り除くだけで無効にできます。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">07</span>
+        <h2>後攻の捲り・ワンキル方針</h2>
+      </div>
+      <p>後攻では《エクス・ライゼオル》の墓地落とし効果と、豊富なランク4Xの除去能力を組み合わせて相手盤面をこじ開けます。</p>
+      <ul>
+        <li><strong>《エクス》＋《メレオロジック・アグリゲーター》</strong>：チェーンに乗らないEX落としから《アグリゲーター》の墓地効果で相手フィールドの表側カード1枚を無効化でき、着地前に妨害を1つ踏めます。</li>
+        <li><strong>《励輝士 ヴェルズビュート》→《天霆號アーゼウス》</strong>：レベル4が2体並ぶだけで全体リセットを押し付けられ、通らなくても《アーゼウス》の着地を狙えます。</li>
+        <li><strong>《FA－ホープ・レイ・ランサー》でのワンキル</strong>：攻撃力ダウン＋連続攻撃により、盤面を処理した返しのターンで一気に8000ライフを削り切れます。</li>
+      </ul>
+    </section>
+  </main>
+
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+
+  <footer>
+    <p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+
+      const triggers = document.querySelectorAll(".accordion-trigger");
+      triggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          trigger.parentElement.classList.toggle("open");
+        });
+      });
+
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+        let currentId = "";
+        sections.forEach((sec) => {
+          if (scrollY >= sec.offsetTop - 90) currentId = sec.id;
+        });
+        if (currentId) {
+          tocLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+          });
+        }
+      });
+
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>

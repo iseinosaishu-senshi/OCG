@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】粛声（しゅくせい）完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --accent: #4338ca;
+      --accent-dark: #312e81;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .top-bar {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 13px;
+      border-bottom: 1px solid #2b2d33;
+    }
+    .top-bar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: #d6dbe2; font-weight: 700; }
+    .top-bar a:hover { color: #fff; }
+
+    .hero {
+      background: var(--black);
+      color: #fff;
+      border-bottom: 4px solid var(--accent);
+      padding: 40px 20px 36px;
+    }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-dark { background: #272a30; color: #e2e5ea; }
+    .hero h1 {
+      font-size: clamp(24px, 4.2vw, 38px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
+
+    .toc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .toc-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link {
+      white-space: nowrap;
+      padding: 12px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .toc-link:hover { color: var(--black); text-decoration: none; }
+    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    section.article-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 64px;
+    }
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--black);
+    }
+    .sec-num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
+    h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--black);
+      margin: 22px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .box-pros { border-top: 3px solid var(--accent); }
+    .box-cons { border-top: 3px solid var(--black); }
+    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fff;
+    }
+    .card-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
+    .type-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
+    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
+    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--black); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .recipe-box-head {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .recipe-box-head.ex { background: var(--accent); }
+    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
+    .recipe-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #eaedf1;
+      margin: 0;
+    }
+    .recipe-list li:last-child { border-bottom: none; }
+    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
+
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      background: #fcfcfd;
+    }
+    .tab-panel.active { display: block; }
+    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
+    .combo-steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--black);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .endboard {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      font-size: 14px;
+    }
+
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: none;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--black);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .accordion-trigger:hover { background: #eef0f4; }
+    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content {
+      display: none;
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+    .accordion-item.open .accordion-content { display: block; }
+
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--black);
+      color: #fff;
+      border: 2px solid var(--accent);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 640px) {
+      section.article-section { padding: 20px 16px; }
+      .hero { padding: 28px 16px 24px; }
+      .container { padding: 20px 12px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG 環境デッキ解説</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-accent">OCG環境上位・安定枠</span>
+        <span class="badge badge-dark">儀式召喚</span>
+        <span class="badge badge-dark">光属性・ドラゴン/戦士/天使</span>
+      </div>
+      <h1>粛声（しゅくせい）完全解説</h1>
+      <p>「儀式デッキは手札消費が激しい」という常識を完全に覆した現代最強の儀式テーマ。《粛声の祈り手ロー》と《ローガーディアン》の鉄壁の布陣で、G・フワロスをものともせず環境を戦い抜きます。</p>
+    </div>
+  </header>
+
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">01</span>
+        <h2>テーマの紹介</h2>
+      </div>
+      <p><strong>「粛声（しゅくせい）」</strong>は、光属性・天使族の《粛声の祈り手ロー》と、彼女が祈りを捧げて降臨させるATK4100の儀式モンスター《粛声なる守護者ローガーディアン》を軸とした堅実なミッドレンジ・コントロールテーマです。</p>
+      <p>最大の強みは<strong>「極めて少ない特殊召喚回数で、対象耐性付きの万能無効＋盤面破壊＋毎ターン復活するリソース盤面を築けること」</strong>。増殖するGやマルチャミー・フワロス、原始生命態ニビルといった現代OCGの主要誘発がほとんど効かないため、大会環境で常に一定のシェアと高い勝率を誇ります。</p>
+      <div class="grid-2">
+        <div class="box box-pros">
+          <div class="box-title">強み（メリット）</div>
+          <ul>
+            <li>増殖するG・マルチャミー・フワロス・ニビルへの耐性が環境トップクラス</li>
+            <li>《粛声なる結界》により、相手の対象を取る効果・戦闘から《ロー》と《ローガーディアン》を完全に守れる</li>
+            <li>《ローガーディアン》のATK4100＋万能無効＋《粛声なる威光》の複数破壊が硬すぎる</li>
+            <li>《強欲で金満な壺》を採用でき、EXデッキに依存しないためメタカード耐性が高い</li>
+          </ul>
+        </div>
+        <div class="box box-cons">
+          <div class="box-title">弱み（課題）</div>
+          <ul>
+            <li>《粛声なる結界》や《ロー》を除外・バウンスなどで処理されると盤面の硬さが一気に落ちる</li>
+            <li>《ドロール＆ロックバード》や《ディメンション・アトラクター》などの一部誘発はやや重い</li>
+            <li>瞬間的な展開力・手数ではリンク系テーマに一歩譲る場面がある</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">02</span>
+        <h2>各キーカード紹介＆注意点</h2>
+      </div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">粛声の祈り手ロー</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>召喚・特殊召喚時にデッキから粛声永続魔法・罠（《結界》や《威光》）を表側で直接置ける最強の心臓部。1体で儀式召喚のリリースすべてを賄え、儀式召喚に反応して墓地から毎ターン復活します。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">粛声なる守護者ローガーディアン</span>
+            <span class="type-pill pill-rit">儀式 Lv7</span>
+          </div>
+          <p>《ロー》が場・墓地にいれば攻撃力4100になり、1ターンに1度カードの効果発動を何でも無効にして破壊できる鉄壁のエース。儀式召喚時のサーチ効果も強力。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">粛声の竜賢姫サフィラ</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>手札から捨てて《粛声なる祈り》を墓地へ送りつつ、デッキから光属性の戦士・ドラゴン儀式モンスターをサーチ。さらに墓地から除外するだけで儀式召喚を行える超優秀な初動。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">粛声の竜賢聖サウラヴィス</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>墓地の魔法2枚を戻して手札から特殊召喚可能。相手の効果発動にチェーンして自身を手札に戻し、デッキから《古聖戴サウラヴィス》等の光属性儀式モンスターを特殊召喚できます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">古聖戴サウラヴィス</span>
+            <span class="type-pill pill-rit">儀式 Lv7</span>
+          </div>
+          <p>手札から捨てるだけで対象を取る効果（《無限泡影》《ヴェーラー》等）を無効にできる誘発ケア札。場に出れば特殊召喚を無効にして除外する妨害にもなります。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">粛声なる結界</span>
+            <span class="type-pill pill-spl">永続魔法</span>
+          </div>
+          <p>《ロー》と光属性儀式がいれば、相手は儀式モンスターしか攻撃対象にできず、光属性モンスターを対象に取れなくなります。さらに毎ターン粛声カードをサーチできる最強の永続魔法。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">粛声なる威光</span>
+            <span class="type-pill pill-trp">永続罠</span>
+          </div>
+          <p>場の光属性儀式モンスターの数まで相手のカードを破壊（対象を取らない）するか、粛声カードをデッキから特殊召喚・サーチできる超万能罠。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">宣告者の神巫（デクレアラー・ディヴァイナー）</span>
+            <span class="type-pill pill-mon">チューナー</span>
+          </div>
+          <p>召喚時にEXから《虹光の宣告者》を墓地へ送って儀式モンスター・魔法をサーチ。さらにリリースされるとデッキから《ロー》を直接リクルートできる最強の1枚初動。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">粛声なる祈り</span>
+            <span class="type-pill pill-spl">儀式魔法</span>
+          </div>
+          <p>光属性儀式モンスターを儀式召喚。墓地にある状態で光属性儀式が相手によって場から離れると、デッキから後続の儀式モンスターを特殊召喚するリカバリー効果も持ちます。</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">【重要コラム】《粛声なる結界》のロックと《トリアス・ヒエラルキア》のコンボ</div>
+        <p style="margin-bottom: 8px;">粛声の強みを100%引き出すための必須テクニックです。</p>
+        <ul style="margin-bottom: 0;">
+          <li><strong>《結界》の対象耐性ロック</strong>：《粛声なる結界》＋《ロー》＋《ローガーディアン》が揃うと、相手は《無限泡影》や《S：Pリトルナイト》などの対象を取る効果で自分の光属性モンスターを選べなくなります。</li>
+          <li><strong>《ディヴァイナー》＋《トリアス・ヒエラルキア》</strong>：《ディヴァイナー》で《トリアス》を墓地へ送り、《トリアス》効果で《ディヴァイナー》をリリースして自己蘇生すると、リクルート効果でデッキから《ロー》を呼べます（《虹光の宣告者》を落とすルートと状況で使い分けましょう）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sec-types" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">03</span>
+        <h2>デッキのパターン（構築タイプ比較）</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>構築タイプ</th>
+              <th>特徴・強み</th>
+              <th>弱点・注意点</th>
+              <th>こんな人におすすめ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>純粛声（ディヴァイナー型）</strong></td>
+              <td>《宣告者の神巫》《儀式の下準備》《強欲で金満な壺》で安定感とG受けを極限まで高めた王道構築。</td>
+              <td>召喚権を《ディヴァイナー》や《ロー》に依存しやすく、そこへの無効系をどうケアするかが鍵。</td>
+              <td>安定感・G耐性・堅実なコントロールを好む人</td>
+            </tr>
+            <tr>
+              <td><strong>ドラグマ（天底の使徒）混合型</strong></td>
+              <td>《天底の使徒》から《虹光の宣告者》や《ガルーラ》を落として儀式パーツとドローを同時に稼げる。</td>
+              <td>《天底の使徒》発動後はEXデッキから特殊召喚できなくなる（粛声自体はほぼ問題なし）。</td>
+              <td>後攻の捲り性能と初動の安定感をさらに高めたい人</td>
+            </tr>
+            <tr>
+              <td><strong>デモンスミス / ブランデッドタッチ型</strong></td>
+              <td>追加の妨害や手数を外部ギミックで補い、先攻の制圧上限を引き上げる。</td>
+              <td>G・フワロス受けの良さという純粛声最大の長所がやや薄れる。</td>
+              <td>先攻の妨害数を増やして押し切りたい人</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">04</span>
+        <h2>サンプルレシピ（純粛声・天底タッチ型・40枚＋EX15枚）</h2>
+      </div>
+      <p>《宣告者の神巫》《サフィラ》《結界》《下準備》で高い初動率を誇りつつ、《古聖戴サウラヴィス》で誘発ケアも万全にした標準構築です。</p>
+
+      <div class="recipe-grid">
+        <div class="recipe-box">
+          <div class="recipe-box-head"><span>メイン：モンスター</span><span>25枚</span></div>
+          <ul class="recipe-list">
+            <li><span>粛声の祈り手ロー</span><span class="qty">×3</span></li>
+            <li><span>粛声の竜賢姫サフィラ</span><span class="qty">×3</span></li>
+            <li><span>粛声の竜賢聖サウラヴィス</span><span class="qty">×1</span></li>
+            <li><span>粛声なる守護者ローガーディアン</span><span class="qty">×2</span></li>
+            <li><span>古聖戴サウラヴィス</span><span class="qty">×2</span></li>
+            <li><span>宣告者の神巫</span><span class="qty">×3</span></li>
+            <li><span>トリアス・ヒエラルキア</span><span class="qty">×1</span></li>
+            <li><span>教導の大神祇官</span><span class="qty">×1</span></li>
+            <li><span>灰流うらら</span><span class="qty">×3</span></li>
+            <li><span>増殖するG</span><span class="qty">×2</span></li>
+            <li><span>マルチャミー・フワロス</span><span class="qty">×2</span></li>
+            <li><span>エフェクト・ヴェーラー</span><span class="qty">×2</span></li>
+          </ul>
+        </div>
+
+        <div class="recipe-box">
+          <div class="recipe-box-head"><span>メイン：魔法・罠</span><span>15枚</span></div>
+          <ul class="recipe-list">
+            <li><span>粛声なる結界</span><span class="qty">×3</span></li>
+            <li><span>粛声なる祈り</span><span class="qty">×2</span></li>
+            <li><span>儀式の下準備</span><span class="qty">×3</span></li>
+            <li><span>天底の使徒</span><span class="qty">×2</span></li>
+            <li><span>強欲で金満な壺</span><span class="qty">×1</span></li>
+            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
+            <li><span>粛声なる威光</span><span class="qty">×1</span></li>
+            <li><span>無限泡影</span><span class="qty">×1</span></li>
+          </ul>
+        </div>
+
+        <div class="recipe-box">
+          <div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div>
+          <ul class="recipe-list">
+            <li><span>虹光の宣告者</span><span class="qty">×3</span></li>
+            <li><span>旧神ヌトス</span><span class="qty">×2</span></li>
+            <li><span>共命の翼ガルーラ</span><span class="qty">×1</span></li>
+            <li><span>灰燼竜バスタード</span><span class="qty">×1</span></li>
+            <li><span>カオス・アンヘル－混沌の双翼－</span><span class="qty">×1</span></li>
+            <li><span>フルール・ド・バロネス</span><span class="qty">×1</span></li>
+            <li><span>リンクリボー</span><span class="qty">×1</span></li>
+            <li><span>大儺主水（ダイナ・モンド）</span><span class="qty">×2</span></li>
+            <li><span>I：Pマスカレーナ</span><span class="qty">×1</span></li>
+            <li><span>S：Pリトルナイト</span><span class="qty">×1</span></li>
+            <li><span>照耀の光霊使いライナ</span><span class="qty">×1</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>採用候補・入れ替え枠</h3>
+      <ul>
+        <li><strong>《粛声なる祝福》</strong>：相手ターンに儀式召喚を行える永続魔法。《古聖戴サウラヴィス》や《オッドアイズ・ペンデュラムグラフ・ドラゴン》を出して妨害を増やせます。</li>
+        <li><strong>《オッドアイズ・ペンデュラムグラフ・ドラゴン》</strong>：魔法カードの発動を無効にしつつバーンを与える追加儀式モンスター。魔法主体の環境で採用されます。</li>
+        <li><strong>《御前試合》／《サモンリミッター》</strong>：光属性統一の粛声と相性抜群のサイド用メタ罠。</li>
+      </ul>
+    </section>
+
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">05</span>
+        <h2>1枚初動展開（基本ルート）</h2>
+      </div>
+      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
+
+      <div class="tab-buttons" role="tablist">
+        <button class="tab-btn active" data-tab="combo-1" role="tab">宣告者の神巫 1枚</button>
+        <button class="tab-btn" data-tab="combo-2" role="tab">ロー＋サフィラ（2枚標準）</button>
+        <button class="tab-btn" data-tab="combo-3" role="tab">天底の使徒 1枚</button>
+      </div>
+
+      <div id="combo-1" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：宣告者の神巫 1枚</span>
+          <span class="combo-tag">最強の1枚初動</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《宣告者の神巫》を通常召喚し、効果でEXデッキから《トリアス・ヒエラルキア》を墓地へ送る。</li>
+          <li>墓地の《トリアス・ヒエラルキア》の効果で場の《神巫》をリリースして自己特殊召喚。</li>
+          <li>リリースされた《神巫》の効果でデッキから《粛声の祈り手ロー》を特殊召喚。</li>
+          <li>《ロー》の効果でデッキから《粛声なる結界》を表側で置く。</li>
+          <li>《粛声なる結界》の効果で《粛声の竜賢姫サフィラ》をサーチ。</li>
+          <li>手札の《サフィラ》効果で自身を捨て、《粛声なる祈り》を墓地へ送りつつ《ローガーディアン》をサーチ。</li>
+          <li>墓地の《サフィラ》を除外して儀式召喚を発動し、場の《ロー》（1体で必要レベル分）をリリースして《ローガーディアン》を儀式召喚。</li>
+          <li>《ローガーディアン》効果で《古聖戴サウラヴィス》（または《竜賢聖サウラヴィス》）をサーチしつつ、墓地の《ロー》が自己蘇生。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《ローガーディアン》（ATK4100・万能無効）＋《ロー》＋《粛声なる結界》（対象耐性ロック）＋《トリアス》＋手札に《古聖戴サウラヴィス》（対象無効）
+        </div>
+      </div>
+      <div id="combo-2" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：ロー＋サフィラ（または結界・下準備）</span>
+          <span class="combo-tag">G受け最強・最小特殊召喚</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《ロー》を通常召喚し、効果で《粛声なる結界》を置く（すでに《結界》がある場合は《粛声なる威光》を置く）。</li>
+          <li>《サフィラ》効果で《粛声なる祈り》を墓地へ送り、《ローガーディアン》をサーチ。</li>
+          <li>墓地の《サフィラ》効果で場の《ロー》をリリースし、《ローガーディアン》を儀式召喚（ここで特殊召喚1回目）。</li>
+          <li>墓地の《ロー》を蘇生（特殊召喚2回目）し、《ローガーディアン》で《竜賢聖サウラヴィス》をサーチ→《威光》を構えてターンエンド。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《ローガーディアン》（ATK4100・万能無効）＋《ロー》＋《粛声なる結界》＋《粛声なる威光》（破壊）＋手札《サウラヴィス》
+        </div>
+      </div>
+      <div id="combo-3" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：天底の使徒 1枚</span>
+          <span class="combo-tag">EX落とし＋儀式サーチ</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《天底の使徒》を発動し、EXデッキから《虹光の宣告者》を墓地へ送って《教導の大神祇官》をサーチ。</li>
+          <li>墓地へ送られた《虹光の宣告者》の効果で、手札に足りない儀式モンスター（《ローガーディアン》）または《粛声なる祈り》をサーチ。</li>
+          <li>《大神祇官》を特殊召喚し、さらにEXから《虹光の宣告者》と《旧神ヌトス》（後攻なら盤面破壊）を落として一気に儀式パーツを揃えます。</li>
+        </ol>
+        <div class="endboard">
+          <strong>ポイント：</strong>《天底の使徒》1枚から儀式パーツを2枚サーチしつつ後攻の盤面破壊までこなせるため、誘発を踏みながら本命の《ロー》を通せます。
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">06</span>
+        <h2>手札誘発の受け方・ケア</h2>
+      </div>
+      <p>環境で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：わずか1〜2ドローでフル盤面に近い《ローガーディアン》＋《結界》が完成します。</strong></p>
+          <ul>
+            <li><strong>Gに対して</strong>：《ロー》通常召喚→《ローガーディアン》儀式召喚→《ロー》蘇生の計2ドローだけで、ATK4100対象耐性付き万能無効が成立します。</li>
+            <li><strong>フワロスに対して</strong>：儀式召喚は「手札から」、《ロー》の蘇生は「墓地から」のため、<strong>《フワロス》のドロー条件を一切満たさず（0ドロー）</strong>に最終盤面を完成させられます。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>灰流うらら / 無限泡影 / エフェクト・ヴェーラー の貫通</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>《古聖戴サウラヴィス》の手札誘発ケアと、《結界》のサーチ先で貫通する。</strong></p>
+          <ul>
+            <li>《ロー》の着地効果は「デッキから表側で置く」ため《灰流うらら》を受けません。無効系（泡影・ヴェーラー）をもらった場合は、《粛声なる結界》や《儀式の下準備》から直接儀式召喚へ繋ぎましょう。</li>
+            <li>手札に《古聖戴サウラヴィス》があれば、《神巫》や《ロー》への泡影・ヴェーラーをそのまま無効にして貫通できます。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>原始生命態ニビル のケア</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>そもそも基本展開の召喚・特殊召喚回数が3〜4回で終わるため、ニビルをほぼ踏みません。</strong></p>
+          <ul>
+            <li>5回以上展開するルートでも、5回目以内に《ローガーディアン》が着地するため、ニビルを撃たれてもそのまま無効にして破壊できます。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">07</span>
+        <h2>後攻の捲り・ワンキル方針</h2>
+      </div>
+      <p>後攻では《旧神ヌトス》や《粛声なる威光》で相手の妨害を割りながら、ATK4100の《ローガーディアン》を軸に一気にライフを削り切ります。</p>
+      <ul>
+        <li><strong>《天底の使徒》／《神巫》→《旧神ヌトス》</strong>：EXデッキから直接《ヌトス》を落として相手盤面を破壊でき、妨害を踏む手数として極めて優秀です。</li>
+        <li><strong>《粛声なる威光》の複数破壊</strong>：対象を取らない破壊効果で、耐性持ちの制圧モンスターや後ろの罠をまとめて処理できます。</li>
+        <li><strong>《大儺主水（ダイナ・モンド）》＋ATK4100打点</strong>：《ダイナ・モンド》のデッキバウンスで厄介なカードを処理しつつ、墓地の《ローガーディアン》を蘇生して高打点で押し切ります。</li>
+      </ul>
+    </section>
+  </main>
+
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+
+  <footer>
+    <p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+
+      const triggers = document.querySelectorAll(".accordion-trigger");
+      triggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          trigger.parentElement.classList.toggle("open");
+        });
+      });
+
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+        let currentId = "";
+        sections.forEach((sec) => {
+          if (scrollY >= sec.offsetTop - 90) currentId = sec.id;
+        });
+        if (currentId) {
+          tocLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+          });
+        }
+      });
+
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>

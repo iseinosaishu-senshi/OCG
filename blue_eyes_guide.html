@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】原石青眼（ブルーアイズ）完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --accent: #1d4ed8;
+      --accent-dark: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .top-bar {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 13px;
+      border-bottom: 1px solid #2b2d33;
+    }
+    .top-bar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: #d6dbe2; font-weight: 700; }
+    .top-bar a:hover { color: #fff; }
+
+    .hero {
+      background: var(--black);
+      color: #fff;
+      border-bottom: 4px solid var(--accent);
+      padding: 40px 20px 36px;
+    }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-dark { background: #272a30; color: #e2e5ea; }
+    .hero h1 {
+      font-size: clamp(24px, 4.2vw, 38px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
+
+    .toc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .toc-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link {
+      white-space: nowrap;
+      padding: 12px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .toc-link:hover { color: var(--black); text-decoration: none; }
+    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    section.article-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 64px;
+    }
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--black);
+    }
+    .sec-num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
+    h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--black);
+      margin: 22px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .box-pros { border-top: 3px solid var(--accent); }
+    .box-cons { border-top: 3px solid var(--black); }
+    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fff;
+    }
+    .card-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
+    .type-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
+    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
+    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--black); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .recipe-box-head {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .recipe-box-head.ex { background: var(--accent); }
+    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
+    .recipe-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #eaedf1;
+      margin: 0;
+    }
+    .recipe-list li:last-child { border-bottom: none; }
+    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
+
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      background: #fcfcfd;
+    }
+    .tab-panel.active { display: block; }
+    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
+    .combo-steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--black);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .endboard {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      font-size: 14px;
+    }
+
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: none;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--black);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .accordion-trigger:hover { background: #eef0f4; }
+    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content {
+      display: none;
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+    .accordion-item.open .accordion-content { display: block; }
+
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--black);
+      color: #fff;
+      border: 2px solid var(--accent);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 640px) {
+      section.article-section { padding: 20px 16px; }
+      .hero { padding: 28px 16px 24px; }
+      .container { padding: 20px 12px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG 環境デッキ解説</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-accent">OCG環境上位</span>
+        <span class="badge badge-dark">シンクロ・融合</span>
+        <span class="badge badge-dark">光属性・ドラゴン族</span>
+      </div>
+      <h1>原石青眼（ブルーアイズ）完全解説</h1>
+      <p>ストラクチャーデッキ『青き眼の光臨』の超強化と「原石」ギミックが奇跡の融合を果たした王道ミッドレンジ。《青眼の精霊龍》と《原石の穿光》の堅牢な盤面＋尽きないリソースで環境を戦います。</p>
+    </div>
+  </header>
+
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">01</span>
+        <h2>テーマの紹介</h2>
+      </div>
+      <p><strong>「原石青眼（ブルーアイズ）」</strong>は、通常モンスター《青眼の白龍》を軸とする伝統テーマ「青眼」に、通常モンスターをサポートする「原石」カード群を組み合わせた現代OCG屈指のミッドレンジデッキです。</p>
+      <p>リンク1《青き眼の精霊》と《白き乙女》《青き眼の祈り》の登場により、かつての課題だった手札事故が劇的に解消されました。先攻では《青眼の精霊龍》から《青眼の究極霊龍》や《スターダスト・シフル》を展開しつつ、毎ターン戻ってくる《原石の穿光》で相手の動きを徹底的に封じ込めます。</p>
+      <div class="grid-2">
+        <div class="box box-pros">
+          <div class="box-title">強み（メリット）</div>
+          <ul>
+            <li>《青き眼の賢士》《白き乙女》《青き眼の祈り》《アナザー・ベリル》と1枚初動が非常に多い</li>
+            <li>《原石の穿光》と《真の光》による中長期戦のリソース回復力が異常に高い</li>
+            <li>増殖するG・フワロスを受けても1〜2ドローで《精霊龍》＋《穿光》の堅い盤面で止まれる</li>
+            <li>汎用誘発の枠を広く確保でき、先攻・後攻ともに安定した勝率を出せる</li>
+          </ul>
+        </div>
+        <div class="box box-cons">
+          <div class="box-title">弱み（課題）</div>
+          <ul>
+            <li>《青眼の白龍》（通常モンスター）を最低2枚採用するため、稀に素引きがかさばることがある</li>
+            <li>《真の光》が破壊されると自分フィールドのモンスターが全滅するデメリットに注意が必要</li>
+            <li>《青き眼の精霊》の効果発動後はドラゴン族しか特殊召喚できない縛りが付く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">02</span>
+        <h2>各キーカード紹介＆注意点</h2>
+      </div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">白き乙女</span>
+            <span class="type-pill pill-mon">チューナー</span>
+          </div>
+          <p>手札・場から墓地へ送って《真の光》を直接表側で置ける超優秀な1枚初動。さらに《青眼の白龍》が出ると墓地から自己蘇生し、毎ターンシンクロ素材を供給します。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">青き眼の賢士</span>
+            <span class="type-pill pill-mon">チューナー</span>
+          </div>
+          <p>召喚時にレベル1・光属性チューナー（《白き乙女》や《ヴェーラー》）をサーチできる伝統の初動。《青き眼の精霊》のリンク素材として即座に展開へ入れます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">青き眼の精霊</span>
+            <span class="type-pill pill-lnk">リンク1</span>
+          </div>
+          <p>レベル4以下のドラゴン族または魔法使い族1体で出せる革命的リンク1。召喚時に《光の霊堂》をサーチし、自身をリリースして手札・墓地から《青眼》を特殊召喚します。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">青き眼の祈り</span>
+            <span class="type-pill pill-spl">通常魔法</span>
+          </div>
+          <p>手札1枚を捨てて「青眼の白龍」関連の魔法・罠1枚とレベル1・光チューナー1体を同時にサーチ。さらに墓地効果で《究極竜魔導師》や《真青眼の究極竜》を装備して融合・耐性付与も狙えます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">真の光</span>
+            <span class="type-pill pill-trp">永続罠</span>
+          </div>
+          <p>《青眼の白龍》の蘇生、または「青眼の白龍」関連魔法・罠の直接セットを毎ターン行える心臓部。除去されると自陣が吹き飛ぶため、《青眼の精霊龍》等で守る意識が大切です。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">青眼の精霊龍</span>
+            <span class="type-pill pill-syn">シンクロ Lv9</span>
+          </div>
+          <p>2体以上の同時特殊召喚を封じ、墓地効果も1回無効にする制圧Sモンスター。フリーチェーンで自身をリリースし、《青眼の究極霊龍》や《赤き竜》へ変身できます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">青眼の究極霊龍</span>
+            <span class="type-pill pill-syn">シンクロ Lv12</span>
+          </div>
+          <p>相手の墓地除外を封じ、フィールドで発動した効果を何でも1回無効にして攻撃力を1000上げる新エース。破壊されても墓地からドラゴン族を蘇生できます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">原石竜アナザー・ベリル</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>召喚時にデッキから原石魔法・罠（《原石の皇脈》や《穿光》）をセットし、スタンバイフェイズに墓地から手札へ戻ってくる無限リソース初動。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">原石の穿光</span>
+            <span class="type-pill pill-spl">速攻魔法</span>
+          </div>
+          <p>通常モンスター（《青眼の白龍》）を見せれば発動でき、場の表側カード1枚の効果を無効にして除外する最強クラスの妨害札。墓地から毎ターン再セット可能です。</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">【重要コラム】《真の光》の自壊リスクとドラゴン族縛り</div>
+        <p style="margin-bottom: 8px;">原石青眼で勝ち切るために絶対に忘れてはいけない2つのポイントです。</p>
+        <ul style="margin-bottom: 0;">
+          <li><strong>《真の光》のデメリットケア</strong>：《真の光》が表側表示でフィールドから離れると、自分フィールドのモンスターがすべて破壊されます。《聖珖神竜 スターダスト・シフル》の破壊耐性や、《青眼の究極霊龍》の無効効果で《真の光》を守りましょう。</li>
+          <li><strong>《青き眼の精霊》の縛り</strong>：場にいる間はドラゴン族しか特殊召喚できません。効果で自身をリリースして場を離れれば縛りは解除されますが、展開順を間違えないよう注意してください。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sec-types" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">03</span>
+        <h2>デッキのパターン（構築タイプ比較）</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>構築タイプ</th>
+              <th>特徴・強み</th>
+              <th>弱点・注意点</th>
+              <th>こんな人におすすめ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>原石青眼型（主流）</strong></td>
+              <td>《アナザー・ベリル》《皇脈》《穿光》により、1枚初動の増加・妨害の質・長期戦のリソースすべてが最高水準。</td>
+              <td>原石パーツの枠（6〜7枚）を確保するため、青眼純構築より自由枠がわずかに減る。</td>
+              <td>環境で最も勝率の高い青眼を使いたい人</td>
+            </tr>
+            <tr>
+              <td><strong>純青眼（赤き竜・シフル特化）</strong></td>
+              <td>自由枠を最大限に確保しつつ、《青眼の精霊龍》2体から《赤き竜》→《スターダスト・シフル》を安定着地させられる。</td>
+              <td>原石の無限リソースがない分、泥仕合になると少し息切れしやすい。</td>
+              <td>シンプルな構築で手札誘発を厚く積みたい人</td>
+            </tr>
+            <tr>
+              <td><strong>青眼・センチュリオン / ビーステッド型</strong></td>
+              <td>レベル12シンクロへのアクセスやドラゴン族サポートを共有し、上振れ時の制圧力をさらに高める。</td>
+              <td>EXデッキの枠が非常にタイトになりやすい。</td>
+              <td>大型ドラゴンシンクロを並べて制圧したい人</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">04</span>
+        <h2>サンプルレシピ（原石青眼・環境標準型・40枚＋EX15枚）</h2>
+      </div>
+      <p>《原石の皇脈》《アナザー・ベリル》で安定感と継戦能力を極限まで高め、手札誘発も14枚以上採用した王道リストです。</p>
+
+      <div class="recipe-grid">
+        <div class="recipe-box">
+          <div class="recipe-box-head"><span>メイン：モンスター</span><span>25枚</span></div>
+          <ul class="recipe-list">
+            <li><span>青眼の白龍</span><span class="qty">×2</span></li>
+            <li><span>白き乙女</span><span class="qty">×3</span></li>
+            <li><span>青き眼の賢士</span><span class="qty">×3</span></li>
+            <li><span>原石竜アナザー・ベリル</span><span class="qty">×3</span></li>
+            <li><span>ネオ・カイザー・シーホース</span><span class="qty">×1</span></li>
+            <li><span>青眼のジェット・ドラゴン</span><span class="qty">×1</span></li>
+            <li><span>灰流うらら</span><span class="qty">×3</span></li>
+            <li><span>増殖するG</span><span class="qty">×2</span></li>
+            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
+            <li><span>エフェクト・ヴェーラー</span><span class="qty">×3</span></li>
+            <li><span>原始生命態ニビル</span><span class="qty">×1</span></li>
+          </ul>
+        </div>
+
+        <div class="recipe-box">
+          <div class="recipe-box-head"><span>メイン：魔法・罠</span><span>15枚</span></div>
+          <ul class="recipe-list">
+            <li><span>青き眼の祈り</span><span class="qty">×3</span></li>
+            <li><span>光の霊堂</span><span class="qty">×1</span></li>
+            <li><span>原石の皇脈</span><span class="qty">×3</span></li>
+            <li><span>原石の穿光</span><span class="qty">×1</span></li>
+            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
+            <li><span>抹殺の指名者</span><span class="qty">×1</span></li>
+            <li><span>真の光</span><span class="qty">×1</span></li>
+            <li><span>白き龍の威光</span><span class="qty">×1</span></li>
+            <li><span>無限泡影</span><span class="qty">×2</span></li>
+          </ul>
+        </div>
+
+        <div class="recipe-box">
+          <div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div>
+          <ul class="recipe-list">
+            <li><span>青き眼の精霊</span><span class="qty">×2</span></li>
+            <li><span>天球の聖刻印</span><span class="qty">×1</span></li>
+            <li><span>S：Pリトルナイト</span><span class="qty">×1</span></li>
+            <li><span>青眼の精霊龍</span><span class="qty">×2</span></li>
+            <li><span>青眼の究極霊龍</span><span class="qty">×1</span></li>
+            <li><span>蒼眼の銀龍</span><span class="qty">×1</span></li>
+            <li><span>赤き竜</span><span class="qty">×1</span></li>
+            <li><span>聖珖神竜 スターダスト・シフル</span><span class="qty">×1</span></li>
+            <li><span>エンシェント・フェアリー・ドラゴン</span><span class="qty">×1</span></li>
+            <li><span>フルール・ド・バロネス</span><span class="qty">×1</span></li>
+            <li><span>月華竜 ブラック・ローズ</span><span class="qty">×1</span></li>
+            <li><span>青眼のタイラント・ドラゴン</span><span class="qty">×1</span></li>
+            <li><span>真青眼の究極竜</span><span class="qty">×1</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>採用候補・入れ替え枠</h3>
+      <ul>
+        <li><strong>《聖王の粉砕（ドミナス・パージ）》</strong>：光・水・風属性メインの青眼と相性が良く、手札から発動できる強力な妨害札として採用候補になります。</li>
+        <li><strong>《青眼の亜白龍》／《ビンゴマシーンGO！GO！》</strong>：青眼ギミックの純度や後攻の破壊手数を増やしたい場合の選択肢。</li>
+        <li><strong>《スキルドレイン》</strong>：サイド採用候補。《青眼の白龍》の3000打点と《原石の穿光》で相手を圧殺できます。</li>
+      </ul>
+    </section>
+
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">05</span>
+        <h2>1枚初動展開（基本ルート）</h2>
+      </div>
+      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
+
+      <div class="tab-buttons" role="tablist">
+        <button class="tab-btn active" data-tab="combo-1" role="tab">青き眼の賢士 1枚</button>
+        <button class="tab-btn" data-tab="combo-2" role="tab">原石の皇脈＋青眼初動</button>
+        <button class="tab-btn" data-tab="combo-3" role="tab">アナザー・ベリル 1枚</button>
+      </div>
+
+      <div id="combo-1" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：青き眼の賢士 1枚</span>
+          <span class="combo-tag">基本シフル着地ルート</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《青き眼の賢士》を通常召喚し、効果で《白き乙女》をサーチ。</li>
+          <li>《賢士》1体で《青き眼の精霊》をリンク召喚し、効果で《光の霊堂》をサーチ。</li>
+          <li>手札の《白き乙女》の効果で自身を墓地へ送り、デッキから《真の光》を表側で置く。</li>
+          <li>《真の光》の効果で《青き眼の祈り》をセットし発動（コスト1枚あれば《白き龍の威光》等も確保可能。純1枚なら《光の霊堂》を発動して追加召喚権を確保）。</li>
+          <li>《青き眼の精霊》をリリースして墓地から《青眼の白龍》を特殊召喚（事前に《光の霊堂》でデッキから《青眼の白龍》を墓地へ落としておく）。</li>
+          <li>《青眼の白龍》の特殊召喚に反応して墓地の《白き乙女》が自己蘇生。</li>
+          <li>《青眼の白龍》（Lv8）＋《白き乙女》（Lv1）で《青眼の精霊龍》（Lv9）をS召喚。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《青眼の精霊龍》（墓地無効＋相手ターン《究極霊龍》or《月華竜》変身）＋《真の光》＋《光の霊堂》＋墓地《白き乙女》（手札コスト1枚があればさらに《白き龍の威光》や《シフル》まで追加）
+        </div>
+      </div>
+      <div id="combo-2" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：原石の皇脈＋賢士or乙女</span>
+          <span class="combo-tag">環境最強の堅牢盤面</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《原石の皇脈》を発動し、効果で《原石の穿光》をサーチ（または《アナザー・ベリル》から《皇脈》を経由）。</li>
+          <li>《賢士》または《白き乙女》から上記ルートで《青眼の精霊龍》を展開。</li>
+          <li>《皇脈》の②効果でデッキから《青眼の白龍》を守備表示で特殊召喚し、さらにチューナーと合わせて2体目の《青眼の精霊龍》をS召喚。</li>
+          <li>《原石の穿光》をセットしてターンエンド。相手ターンに《精霊龍》1体目→《究極霊龍》、2体目→《赤き竜》→《スターダスト・シフル》へ変換します。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《青眼の究極霊龍》（万能無効）＋《スターダスト・シフル》（効果無効＋《真の光》破壊耐性）＋《原石の穿光》（表側無効除外）＋《真の光》＋毎ターン回収される《アナザー・ベリル》
+        </div>
+      </div>
+      <div id="combo-3" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：アナザー・ベリル 1枚</span>
+          <span class="combo-tag">コンパクト妨害ルート</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《アナザー・ベリル》を通常召喚し、効果でデッキから《原石の皇脈》をセットして即発動。</li>
+          <li>《原石の皇脈》で《原石の穿光》をサーチ。</li>
+          <li>《アナザー・ベリル》1体で《青き眼の精霊》をリンク召喚し、《光の霊堂》をサーチ。</li>
+          <li>《皇脈》の②効果でデッキから《青眼の白龍》を特殊召喚し、《青き眼の精霊》＋《青眼の白龍》で《天球の聖刻印》をリンク召喚。手札に《穿光》を伏せてターン終了。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《天球の聖刻印》（バウンス＋後続リクルート）＋《原石の穿光》（無効除外）＋次ターン回収の《アナザー・ベリル》
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">06</span>
+        <h2>手札誘発の受け方・ケア</h2>
+      </div>
+      <p>環境で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：1〜2ドローで《青眼の精霊龍》＋《原石の穿光》または《白き龍の威光》を構えて止まる。</strong></p>
+          <ul>
+            <li>青眼は少ない特殊召喚回数で《青眼の精霊龍》（実質2妨害）と《原石の穿光》を並べられるため、ドロー系誘発への耐性が環境トップクラスです。</li>
+            <li>《真の光》と《白き龍の威光》は特殊召喚を伴わずに妨害を用意できるため、Gを受けた際は後ろの罠を厚くしてターンを返しましょう。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>灰流うらら / 無限泡影 / エフェクト・ヴェーラー の貫通</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>《青き眼の賢士》や《青き眼の祈り》へのうららは、原石ギミックや《白き乙女》素引きで貫通可能。</strong></p>
+          <ul>
+            <li>《賢士》に泡影・ヴェーラーをもらっても、そのまま《青き眼の精霊》へ変換して《光の霊堂》をサーチできるため、最低限の展開は止まりません。</li>
+            <li>《原石の皇脈》を先に発動して相手の《うらら》を吸わせてから、本命の《青き眼の祈り》を通すプレイが強力です。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>原始生命態ニビル のケア</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>4〜5回目の召喚前に《青眼の精霊龍》を着地させれば、リリース効果で逃げつつ盤面を維持できます。</strong></p>
+          <ul>
+            <li>ニビルを撃たれても《真の光》と《原石の穿光》が残っていれば、相手ターンに《青眼の白龍》を蘇生して妨害を構え直せます。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">07</span>
+        <h2>後攻の捲り・ワンキル方針</h2>
+      </div>
+      <p>後攻では《青眼のタイラント・ドラゴン》の全体攻撃と《白き龍の威光》の複数破壊、《原石の穿光》の除外を軸に盤面を突破します。</p>
+      <ul>
+        <li><strong>《白き龍の威光》の対象を取らない破壊</strong>：手札・場・墓地の《青眼の白龍》の数まで相手カードを破壊でき、耐性持ちをまとめて吹き飛ばせます。</li>
+        <li><strong>《青眼のタイラント・ドラゴン》の罠耐性＆全体攻撃</strong>：罠カードの効果を受けず、相手モンスターすべてに攻撃可能。戦闘後に墓地の罠（《無限泡影》や《威光》）を再セットできる点も凶悪です。</li>
+        <li><strong>高打点でのワンキル</strong>：《青眼の白龍》（3000）＋《究極霊龍》（3500〜4500）＋《ジェット・ドラゴン》（3000）など、基礎打点が極めて高いため簡単に8000ライフを削り切れます。</li>
+      </ul>
+    </section>
+  </main>
+
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+
+  <footer>
+    <p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+
+      const triggers = document.querySelectorAll(".accordion-trigger");
+      triggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          trigger.parentElement.classList.toggle("open");
+        });
+      });
+
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+        let currentId = "";
+        sections.forEach((sec) => {
+          if (scrollY >= sec.offsetTop - 90) currentId = sec.id;
+        });
+        if (currentId) {
+          tocLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+          });
+        }
+      });
+
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>

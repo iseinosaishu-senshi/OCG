@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】スネークアイ完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --accent: #d9480f;
+      --accent-dark: #a6360a;
+      --accent-soft: #fff4ef;
+      --accent-border: #ffd0bc;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .top-bar {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 13px;
+      border-bottom: 1px solid #2b2d33;
+    }
+    .top-bar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: #d6dbe2; font-weight: 700; }
+    .top-bar a:hover { color: #fff; }
+
+    .hero {
+      background: var(--black);
+      color: #fff;
+      border-bottom: 4px solid var(--accent);
+      padding: 40px 20px 36px;
+    }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-dark { background: #272a30; color: #e2e5ea; }
+    .hero h1 {
+      font-size: clamp(24px, 4.2vw, 38px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
+
+    .toc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .toc-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link {
+      white-space: nowrap;
+      padding: 12px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .toc-link:hover { color: var(--black); text-decoration: none; }
+    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    section.article-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 64px;
+    }
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--black);
+    }
+    .sec-num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
+    h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--black);
+      margin: 22px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .box-pros { border-top: 3px solid var(--accent); }
+    .box-cons { border-top: 3px solid var(--black); }
+    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fff;
+    }
+    .card-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
+    .type-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
+    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
+    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--black); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .recipe-box-head {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .recipe-box-head.ex { background: var(--accent); }
+    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
+    .recipe-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #eaedf1;
+      margin: 0;
+    }
+    .recipe-list li:last-child { border-bottom: none; }
+    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
+
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      background: #fcfcfd;
+    }
+    .tab-panel.active { display: block; }
+    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
+    .combo-steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--black);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .endboard {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      font-size: 14px;
+    }
+
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: none;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--black);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .accordion-trigger:hover { background: #eef0f4; }
+    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content {
+      display: none;
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+    .accordion-item.open .accordion-content { display: block; }
+
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--black);
+      color: #fff;
+      border: 2px solid var(--accent);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 640px) {
+      section.article-section { padding: 20px 16px; }
+      .hero { padding: 28px 16px 24px; }
+      .container { padding: 20px 12px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG 環境デッキ解説</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-accent">OCG環境常連</span>
+        <span class="badge badge-dark">リンク・融合</span>
+        <span class="badge badge-dark">炎属性・炎族</span>
+      </div>
+      <h1>スネークアイ（罪宝・デモンスミス軸）完全解説</h1>
+      <p>「モンスターを永続魔法扱いで魔法＆罠ゾーンに押し込む」独自ギミックと、罪宝・アザミナ・デモンスミスとの圧倒的なシナジーで環境を席巻し続ける超展開リンクテーマ。</p>
+    </div>
+  </header>
+
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">01</span>
+        <h2>テーマの紹介</h2>
+      </div>
+      <p><strong>「スネークアイ」</strong>は、レベル1・炎属性モンスター《スネークアイ・エクセル》や《蛇眼の炎燐（ポプルス）》を起点に、圧倒的なリンク値と墓地リソースを稼ぎ出す現代OCGの象徴的な展開テーマです。</p>
+      <p>リミットレギュレーションによる規制を受けてなお、《黒魔女ディアベルスター》の「罪宝」ギミックや、「アザミナ」「デモンスミス」といった外部エンジンとの驚異的な噛み合いにより、1枚初動からの制圧力・誘発貫通力ともに今なお環境一線級のパワーを維持しています。</p>
+      <div class="grid-2">
+        <div class="box box-pros">
+          <div class="box-title">強み（メリット）</div>
+          <ul>
+            <li>1枚初動からリンク値が爆発的に伸び、万能無効＋モンスター無効＋墓地妨害の多層盤面を築ける</li>
+            <li>《アザミナ》や《デモンスミス》を絡めることで、召喚権を使わずにニビル・うららをケア可能</li>
+            <li>《蛇眼の炎龍（フランベルジュ）》と《賜炎の咎姫》による次ターンの返し性能が異常に高い</li>
+            <li>《反逆の罪宝－スネークアイ》など、破壊を介さない永続魔法化除去が強力</li>
+          </ul>
+        </div>
+        <div class="box box-cons">
+          <div class="box-title">弱み（課題）</div>
+          <ul>
+            <li>規制によりメインギミックの初動枚数が以前より減っており、外部ギミックとのバランス調整が重要</li>
+            <li>《ディメンション・アトラクター》や《増殖するG》が重く刺さりやすい</li>
+            <li>EXデッキの枠が非常にタイトで、プレイング分岐も多い</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">02</span>
+        <h2>各キーカード紹介＆注意点</h2>
+      </div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">スネークアイ・エクセル</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>召喚・特殊召喚時にレベル1・炎属性をサーチし、場の表側カード2枚を墓地へ送ってデッキからスネークアイをリクルートできる最強初動。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">蛇眼の炎燐（スネークアイ・ポプルス）</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>手札に加わると自己特殊召喚し、スネークアイ魔法・罠をサーチ。墓地へ送られると炎属性モンスターを永続魔法扱いで場に置ける展開の潤滑油。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">蛇眼の炎龍（フランベルジュ・ドラゴン）</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>場・墓地のモンスターを永続魔法化、相手ターンに永続魔法状態のモンスターを特殊召喚、自身が墓地へ行くとレベル1炎属性を2体蘇生という3つの強力な効果を持つエース。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">黒魔女ディアベルスター</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>手札・場のカード1枚を墓地へ送って特殊召喚し、デッキから「罪宝」魔法・罠を直接セット。召喚権を使わずに《原罪宝》へ繋がります。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">原罪宝－スネークアイ</span>
+            <span class="type-pill pill-spl">通常魔法</span>
+          </div>
+          <p>場の表側カード1枚を墓地へ送り、デッキからレベル1・炎属性（《エクセル》等）を特殊召喚。墓地効果でリソース回収も行える万能カード。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">賜炎の咎姫</span>
+            <span class="type-pill pill-lnk">リンク3</span>
+          </div>
+          <p>墓地の炎属性を蘇生してリンク4へ繋ぎつつ、墓地にいる状態で相手がモンスターを特殊召喚すると自陣の炎属性と相手モンスターを破壊して自己蘇生する最強の炎属性リンク。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">背信聖徒シルヴィア</span>
+            <span class="type-pill pill-fus">融合 Lv6</span>
+          </div>
+          <p>《罪宝の欺き》→《聖なる薊花》から召喚権を使わずに出せる万能無効モンスター。展開の序盤に立てることで《ニビル》や《泡影》を完全にケアできます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">魔を刻むデモンスミス</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>手札から捨てて《魔を刻むデモンスミス》関連魔法をサーチし、リンク1《鎮魂棺》経由で展開を伸ばす最強の出張エンジン。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">召命の神弓－アポロウーサ</span>
+            <span class="type-pill pill-lnk">リンク4</span>
+          </div>
+          <p>スネークアイの膨大なリンク値の着地点。相手モンスター効果を3〜4回無効にし、《フランベルジュ》や《咎姫》の妨害と合わせて盤面をロックします。</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">【重要コラム】《賜炎の咎姫》の炎属性縛りと《I：Pマスカレーナ》の運用</div>
+        <p style="margin-bottom: 8px;">スネークアイ展開でミスしやすい2大ポイントです。</p>
+        <ul style="margin-bottom: 0;">
+          <li><strong>《賜炎の咎姫》が場にいる間の縛り</strong>：《咎姫》がモンスターゾーンに存在する限り、自分は炎属性モンスターしか特殊召喚できません。必ず《咎姫》を《アンブロエール》や《レイジング・フェニックス》のリンク素材にして墓地へ送ってから、他属性の展開を行いましょう。</li>
+          <li><strong>《マスカレーナ》の永続魔法化</strong>：《フランベルジュ》の効果で墓地の《I：Pマスカレーナ》を永続魔法ゾーンに置いておけば、相手ターンに《フランベルジュ》で即座に特殊召喚して《S：Pリトルナイト》へリンク召喚できます。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sec-types" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">03</span>
+        <h2>デッキのパターン（構築タイプ比較）</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>構築タイプ</th>
+              <th>特徴・強み</th>
+              <th>弱点・注意点</th>
+              <th>こんな人におすすめ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>アザミナ・デモンスミス・スネークアイ型</strong></td>
+              <td>序盤に《シルヴィア》でニビルをケアしつつ、デモンスミスとスネークアイの二重エンジンで圧倒的な貫通力と最大盤面を実現。</td>
+              <td>EXデッキが完全に固定化され、プレイングの暗記量が多い。</td>
+              <td>最高峰の制圧力と誘発貫通力を求める人</td>
+            </tr>
+            <tr>
+              <td><strong>炎王スネークアイ型</strong></td>
+              <td>《炎王神獣キリン》《聖炎王ガルドニクス》により、増殖するG受けの良さと後攻の捲り・破壊ギミックを強化。</td>
+              <td>手札に炎王モンスターが偏ると少し動きにくいことがある。</td>
+              <td>G受けと中長期戦の爆発力を両立したい人</td>
+            </tr>
+            <tr>
+              <td><strong>純スネークアイ（罪宝軸）</strong></td>
+              <td>手札誘発スロットを広く確保でき、シンプルなルートで安定した勝率を狙える。</td>
+              <td>規制後の初動の細さをどう補うかが課題。</td>
+              <td>まずはスネークアイの基本ギミックを覚えたい人</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">04</span>
+        <h2>サンプルレシピ（アザミナ・デモンスミス混合型・40枚＋EX15枚）</h2>
+      </div>
+      <p>《罪宝の欺き》から《背信聖徒シルヴィア》を先出しして誘発をケアし、スネークアイとデモンスミスで多層妨害を築く環境構築です。</p>
+
+      <div class="recipe-grid">
+        <div class="recipe-box">
+          <div class="recipe-box-head"><span>メイン：モンスター</span><span>21枚</span></div>
+          <ul class="recipe-list">
+            <li><span>スネークアイ・エクセル</span><span class="qty">×1</span></li>
+            <li><span>蛇眼の炎燐</span><span class="qty">×1</span></li>
+            <li><span>スネークアイ・オーク</span><span class="qty">×1</span></li>
+            <li><span>蛇眼の炎龍</span><span class="qty">×1</span></li>
+            <li><span>黒魔女ディアベルスター</span><span class="qty">×2</span></li>
+            <li><span>魔を刻むデモンスミス</span><span class="qty">×2</span></li>
+            <li><span>紅涙の魔ラクリモーサ</span><span class="qty">×1</span></li>
+            <li><span>魔轟神ルリー</span><span class="qty">×1</span></li>
+            <li><span>灰流うらら</span><span class="qty">×3</span></li>
+            <li><span>増殖するG</span><span class="qty">×2</span></li>
+            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
+            <li><span>エフェクト・ヴェーラー</span><span class="qty">×2</span></li>
+            <li><span>原始生命態ニビル</span><span class="qty">×1</span></li>
+          </ul>
+        </div>
+
+        <div class="recipe-box">
+          <div class="recipe-box-head"><span>メイン：魔法・罠</span><span>19枚</span></div>
+          <ul class="recipe-list">
+            <li><span>篝火</span><span class="qty">×1</span></li>
+            <li><span>原罪宝－スネークアイ</span><span class="qty">×1</span></li>
+            <li><span>蛇眼神殿スネークアイ</span><span class="qty">×1</span></li>
+            <li><span>罪宝狩りの悪魔</span><span class="qty">×1</span></li>
+            <li><span>罪宝の欺き</span><span class="qty">×3</span></li>
+            <li><span>聖なる薊花</span><span class="qty">×1</span></li>
+            <li><span>刻まれし魔の詠聖</span><span class="qty">×1</span></li>
+            <li><span>刻まれし魔の讃聖</span><span class="qty">×1</span></li>
+            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
+            <li><span>抹殺の指名者</span><span class="qty">×1</span></li>
+            <li><span>無限泡影</span><span class="qty">×3</span></li>
+            <li><span>アザミナ・アーフェス</span><span class="qty">×1</span></li>
+            <li><span>反逆の罪宝－スネークアイ</span><span class="qty">×1</span></li>
+            <li><span>三戦の才</span><span class="qty">×1</span></li>
+          </ul>
+        </div>
+
+        <div class="recipe-box">
+          <div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div>
+          <ul class="recipe-list">
+            <li><span>リンクリボー</span><span class="qty">×1</span></li>
+            <li><span>刻まれし魔の鎮魂棺</span><span class="qty">×1</span></li>
+            <li><span>刻まれし魔の大聖棺</span><span class="qty">×1</span></li>
+            <li><span>閉ザサレシ天ノ月</span><span class="qty">×1</span></li>
+            <li><span>I：Pマスカレーナ</span><span class="qty">×1</span></li>
+            <li><span>S：Pリトルナイト</span><span class="qty">×1</span></li>
+            <li><span>灼熱の火霊使いヒータ</span><span class="qty">×1</span></li>
+            <li><span>賜炎の咎姫</span><span class="qty">×1</span></li>
+            <li><span>揚陸群艦アンブロエール</span><span class="qty">×1</span></li>
+            <li><span>召命の神弓－アポロウーサ</span><span class="qty">×1</span></li>
+            <li><span>アクセスコード・トーカー</span><span class="qty">×1</span></li>
+            <li><span>背信聖徒シルヴィア</span><span class="qty">×1</span></li>
+            <li><span>告死聖徒ルシエラーゴ</span><span class="qty">×1</span></li>
+            <li><span>刻まれし魔ラクリモーサ</span><span class="qty">×1</span></li>
+            <li><span>DDD怒涛大王エグゼクティブ・シーザー</span><span class="qty">×1</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>採用候補・入れ替え枠</h3>
+      <ul>
+        <li><strong>《転生炎獣レイジング・フェニックス》＋《世海龍ジーランティス》</strong>：炎属性ワンキルコンボを採用する場合の鉄板セット。後攻の決定力が跳ね上がります。</li>
+        <li><strong>《蛇眼の追走劇》</strong>：相手ターンに永続魔法化したモンスターを出す手段を増やしたい場合の採用候補。</li>
+        <li><strong>《ドロール＆ロックバード》</strong>：サーチ過多な環境で先攻・後攻問わず刺さる優秀な誘発枠。</li>
+      </ul>
+    </section>
+
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">05</span>
+        <h2>1枚初動展開（基本ルート）</h2>
+      </div>
+      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
+
+      <div class="tab-buttons" role="tablist">
+        <button class="tab-btn active" data-tab="combo-1" role="tab">エクセル 1枚</button>
+        <button class="tab-btn" data-tab="combo-2" role="tab">罪宝の欺き＋コスト1枚</button>
+        <button class="tab-btn" data-tab="combo-3" role="tab">デモンスミス初動</button>
+      </div>
+
+      <div id="combo-1" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：スネークアイ・エクセル 1枚</span>
+          <span class="combo-tag">基本リンク展開</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《エクセル》を通常召喚し、効果で《蛇眼の炎燐（ポプルス）》をサーチ→《ポプルス》自己特殊召喚で《原罪宝－スネークアイ》をサーチ。</li>
+          <li>《ポプルス》1体で《リンクリボー》をリンク召喚。墓地効果で《ポプルス》を永続魔法ゾーンへ置く。</li>
+          <li>《エクセル》効果で自身と永続魔法の《ポプルス》を墓地へ送り、デッキから《スネークアイ・オーク》を特殊召喚→効果で墓地の《エクセル》を蘇生。</li>
+          <li>《オーク》効果で自身と場のカード（《原罪宝》で出したモンスター等）をコストに《フランベルジュ・ドラゴン》をリクルート。</li>
+          <li>《フランベルジュ》＋《リンクリボー》等で《I：Pマスカレーナ》を経由し、墓地へ行った《フランベルジュ》効果でレベル1炎属性2体を蘇生。</li>
+          <li>モンスター2体で《賜炎の咎姫》をリンク召喚→墓地の《フランベルジュ》を蘇生→《咎姫》＋レベル1で《アンブロエール》や《アポロウーサ》へ接続。</li>
+          <li>《フランベルジュ》効果で墓地の《マスカレーナ》を永続魔法ゾーンへ配置してターンエンド。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《アポロウーサ》（3〜4妨害）＋《フランベルジュ》＋永続魔法《I：Pマスカレーナ》（相手ターン《リトルナイト》）＋墓地《賜炎の咎姫》（1破壊）＋《リンクリボー》
+        </div>
+      </div>
+      <div id="combo-2" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：罪宝の欺き＋モンスター1枚</span>
+          <span class="combo-tag">ニビル完全ケア展開</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《罪宝の欺き》を発動し、手札のモンスター1枚をリリースして《聖なる薊花》をサーチ。</li>
+          <li>《聖なる薊花》を発動し、《罪宝の欺き》を墓地へ送ってEXから《告死聖徒ルシエラーゴ》を融合召喚→効果で《罪宝狩りの悪魔》をサーチ。</li>
+          <li>墓地の《聖なる薊花》効果で《ルシエラーゴ》をEXへ戻して自身を回収し、再度発動。《罪宝狩りの悪魔》を墓地へ送って《背信聖徒シルヴィア》を融合召喚（ここで万能無効が成立し、以降のニビル・誘発を完全ケア）。</li>
+          <li>あとは温存している召喚権や《原罪宝》からスネークアイ展開またはデモンスミス展開へ合流します。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《背信聖徒シルヴィア》（万能無効）＋スネークアイ最終盤面（《アポロウーサ》＋《フランベルジュ》＋《マスカレーナ》＋墓地《咎姫》）
+        </div>
+      </div>
+      <div id="combo-3" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：魔を刻むデモンスミス 1枚</span>
+          <span class="combo-tag">召喚権温存・誘発踏み</span>
+        </div>
+        <ol class="combo-steps">
+          <li>手札の《魔を刻むデモンスミス》効果で《刻まれし魔の詠聖》をサーチ→発動して《魔轟神ルリー》をサーチして捨て、《ルリー》を特殊召喚。</li>
+          <li>《ルリー》1体で《刻まれし魔の鎮魂棺》をリンク召喚→リリースしてデッキから《紅涙の魔ラクリモーサ》を特殊召喚し、《デモンスミス》を墓地へ。</li>
+          <li>墓地の《デモンスミス》を蘇生して2体で《刻まれし魔の大聖棺》→墓地融合で《融合ラクリモーサ》→《デモンスミス》蘇生から《エグゼクティブ・シーザー》または《アポロウーサ》へ。</li>
+        </ol>
+        <div class="endboard">
+          <strong>ポイント：</strong>召喚権を一切使わずに特殊召喚2回無効の《シーザー》を立ててから本命のスネークアイ展開へ入れるため、誘発貫通力が飛躍的に高まります。
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">06</span>
+        <h2>手札誘発の受け方・ケア</h2>
+      </div>
+      <p>環境で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：最小限のドローで《シルヴィア》や《I：Pマスカレーナ》＋《反逆の罪宝》を構えて止まる。</strong></p>
+          <ul>
+            <li>《罪宝の欺き》から入っている場合は、《背信聖徒シルヴィア》を1〜2ドローで着地させて止めるだけでも強力な1妨害＋後続になります。</li>
+            <li>《黒魔女ディアベルスター》から《反逆の罪宝》や《罪宝狩り》を伏せて手札誘発で凌ぐプランも実戦的です。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>灰流うらら / 無限泡影 / エフェクト・ヴェーラー の貫通</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>3つのエンジン（スネークアイ・アザミナ・デモンスミス）で相手の誘発を分散させる。</strong></p>
+          <ul>
+            <li>本命の《エクセル》に召喚権を使う前に、《罪宝の欺き》や《デモンスミス》から動いて相手の《うらら》《泡影》を先に吐かせるのが鉄則です。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>原始生命態ニビル のケア</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>《背信聖徒シルヴィア》または《DDD怒涛大王エグゼクティブ・シーザー》の先出しで完全ケア。</strong></p>
+          <ul>
+            <li>スネークアイ単体初動でも、墓地に《賜炎の咎姫》と《フランベルジュ》が落ちていれば、ニビルを踏んだ後にトークンを残しつつ次ターンのリソースを維持できます。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header">
+        <span class="sec-num">07</span>
+        <h2>後攻の捲り・ワンキル方針</h2>
+      </div>
+      <p>後攻では《反逆の罪宝》や《S：Pリトルナイト》で妨害を剥がし、《賜炎の咎姫》＋《アクセスコード・トーカー》の高打点でワンキルを狙います。</p>
+      <ul>
+        <li><strong>《反逆の罪宝－スネークアイ》の魔法化除去</strong>：破壊耐性や墓地効果を持つ相手のエースモンスターを魔法＆罠ゾーンへ押し込んで無力化できます。</li>
+        <li><strong>《灼熱の火霊使いヒータ》の活用</strong>：相手の墓地の《灰流うらら》や炎属性を蘇生するだけで一気にリンク3《賜炎の咎姫》へ繋がり、そのままワンキルへ直行します。</li>
+        <li><strong>《フランベルジュ》＋《アクセスコード》</strong>：盤面を割りながら合計8000以上の打点を軽々と用意できます。</li>
+      </ul>
+    </section>
+  </main>
+
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+
+  <footer>
+    <p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+
+      const triggers = document.querySelectorAll(".accordion-trigger");
+      triggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          trigger.parentElement.classList.toggle("open");
+        });
+      });
+
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+        let currentId = "";
+        sections.forEach((sec) => {
+          if (scrollY >= sec.offsetTop - 90) currentId = sec.id;
+        });
+        if (currentId) {
+          tocLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+          });
+        }
+      });
+
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
