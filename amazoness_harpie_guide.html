@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】アマゾネス・ハーピィ完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --accent: #15803d;
+      --accent-dark: #14532d;
+      --accent-soft: #f0fdf4;
+      --accent-border: #bbf7d0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-bar { background: var(--black); color: #fff; padding: 10px 20px; font-size: 13px; border-bottom: 1px solid #2b2d33; }
+    .top-bar-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .top-bar a { color: #d6dbe2; font-weight: 700; }
+    .top-bar a:hover { color: #fff; }
+    .hero { background: var(--black); color: #fff; border-bottom: 4px solid var(--accent); padding: 40px 20px 36px; }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-dark { background: #272a30; color: #e2e5ea; }
+    .hero h1 { font-size: clamp(24px, 4.2vw, 38px); font-weight: 900; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
+    .toc-nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); }
+    .toc-inner { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link { white-space: nowrap; padding: 12px 12px; font-size: 13px; font-weight: 700; color: var(--text-muted); border-bottom: 3px solid transparent; transition: color 0.18s, border-color 0.18s; }
+    .toc-link:hover { color: var(--black); text-decoration: none; }
+    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    section.article-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; margin-bottom: 28px; box-shadow: var(--shadow); scroll-margin-top: 64px; }
+    .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--black); }
+    .sec-num { background: var(--accent); color: #fff; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; }
+    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
+    h3 { font-size: 17px; font-weight: 800; color: var(--black); margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .box-pros { border-top: 3px solid var(--accent); }
+    .box-cons { border-top: 3px solid var(--black); }
+    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+    .card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card-item { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
+    .card-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
+    .type-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
+    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
+    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .pill-pen { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+    .callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 18px 20px; margin-top: 20px; }
+    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--black); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .recipe-box-head { background: var(--black); color: #fff; padding: 10px 14px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
+    .recipe-box-head.ex { background: var(--accent); }
+    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
+    .recipe-list li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eaedf1; margin: 0; }
+    .recipe-list li:last-child { border-bottom: none; }
+    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.18s; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel { display: none; border: 1px solid var(--border); border-radius: 10px; padding: 20px; background: #fcfcfd; }
+    .tab-panel.active { display: block; }
+    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
+    .combo-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--black); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .endboard { margin-top: 16px; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; border: 1px solid var(--accent-border); font-size: 14px; }
+    .accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; background: #fff; }
+    .accordion-trigger { width: 100%; text-align: left; background: var(--bg); border: none; padding: 15px 18px; font-size: 15px; font-weight: 800; font-family: inherit; color: var(--black); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .accordion-trigger:hover { background: #eef0f4; }
+    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content { display: none; padding: 16px 18px; border-top: 1px solid var(--border); font-size: 14.5px; }
+    .accordion-item.open .accordion-content { display: block; }
+    .back-to-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: #fff; border: 2px solid var(--accent); font-size: 18px; font-weight: 900; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+    footer { text-align: center; padding: 28px 20px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
+    @media (max-width: 640px) { section.article-section { padding: 20px 16px; } .hero { padding: 28px 16px 24px; } .container { padding: 20px 12px 64px; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG テーマ解説</span>
+    </div>
+  </div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-accent">2026年12月環境Tier1</span>
+        <span class="badge badge-dark">融合・シンクロ・リンク</span>
+        <span class="badge badge-dark">地・風属性 / 戦士・鳥獣族</span>
+      </div>
+      <h1>アマゾネス・ハーピィ（2026年環境Tier1）完全解説</h1>
+      <p>2026年10月『IMMORTAL PHOENIX』の新規で両テーマが完全合体し、環境トップへ躍り出た最強ミッドレンジ。17枚の初動＋18枚の汎用誘発を両立し、前後に散らした多層妨害で相手を封殺します。</p>
+    </div>
+  </header>
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+  <main class="container">
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header"><span class="sec-num">01</span><h2>テーマの紹介</h2></div>
+      <p><strong>「アマゾネス・ハーピィ」</strong>は、《アマゾネスの呪詛師－呪印の舞い－》《アマゾネスの格闘戦士－蹴殺の舞い－》《アマゾネス救出劇》《ハーピィ＆アマゾネス －羅刹の陣－》といった相互アクセス新規によって1つの強固なデッキとして昇華された、2026年12月環境トップ（Tier1）のテーマです。</p>
+      <p>アマゾネス側で展開を始め、ハーピィ側の魔法・罠で妨害を用意し、再びアマゾネスへ戻る往復ギミックにより、<strong>メイン40枚の中に初動17枚と汎用妨害札18枚を同居させられる</strong>圧倒的なデッキパワーを誇ります。</p>
+      <div class="grid-2">
+        <div class="box box-pros"><div class="box-title">強み（メリット）</div><ul><li>初動カードが17枚前後あり、手札事故がほとんど起きない（初動率90%超）</li>
+            <li>汎用誘発・妨害札を16〜18枚採用しても展開が細くならない驚異の省スペース設計</li>
+            <li>《ナチュル・ビースト》《フルール・ド・バロネス》《アマゾネスの剣聖》《羅刹の陣》など前後に妨害を散らせる</li>
+            <li>バウンス・コントロール奪取・全体破壊・効果無効を状況に応じて使い分けられる</li></ul></div>
+        <div class="box box-cons"><div class="box-title">弱み（課題）</div><ul><li>《アマゾネスの戦士長》の効果使用ターンはアマゾネスしか攻撃できないなど、一部制約に注意が必要</li>
+            <li>《ハーピィ・レディ－華麗なる分身－》による地・風属性縛りのタイミング管理が重要</li>
+            <li>《聖王の粉砕（ドミナス・インパルス）》採用時は、光・地・風属性の効果発動制限との兼ね合いに注意</li></ul></div>
+      </div>
+    </section>
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header"><span class="sec-num">02</span><h2>各キーカード紹介＆注意点</h2></div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">アマゾネスの呪詛師－呪印の舞い－</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>召喚・特殊召喚時にレベル3以外のアマゾネス（主に《戦士長》）をサーチし、メインフェイズに手札・場から地・風融合モンスター（《剣聖》等）を融合召喚できる最強の1枚初動。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">アマゾネスの格闘戦士－蹴殺の舞い－</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>ドロー以外で手札に加わると自己特殊召喚し、「ハーピィ・レディ」の名が記された魔法・罠をデッキからセットできる2テーマの架け橋。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">アマゾネスの戦士長</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>場が空かアマゾネスのみなら召喚権を使わず特殊召喚でき、デッキからアマゾネス魔法・罠（《救出劇》や《羅刹の陣》）を直接セットできる超優秀な初動。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">アマゾネス王女</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>場・墓地で《アマゾネス女王》扱い。召喚・特殊召喚時にアマゾネス魔法・罠（《叫声》や《救出劇》）をサーチ。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">アマゾネスの叫声</span>
+            <span class="type-pill pill-spl">速攻魔法</span>
+          </div>
+          <p>デッキからアマゾネスカードをサーチまたは墓地送り。墓地除外効果で全体攻撃付与もでき、後攻ワンキルの切り札にもなります。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">アマゾネス救出劇</span>
+            <span class="type-pill pill-spl">速攻魔法</span>
+          </div>
+          <p>場のモンスター1体を対象に、手札・デッキからハーピィまたはアマゾネスを特殊召喚して対象を手札に戻す。無効系誘発の回避と展開を同時にこなす万能札。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ハーピィ＆アマゾネス －羅刹の陣－</span>
+            <span class="type-pill pill-trp">通常罠</span>
+          </div>
+          <p>墓地・除外からハーピィまたはアマゾネスを蘇生しつつ、場のハーピィ＆アマゾネスの数に応じた強力な追加妨害を適用するテーマ最強の罠。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">アマゾネスの剣聖</span>
+            <span class="type-pill pill-fus">融合 Lv6</span>
+          </div>
+          <p>デッキからレベル4以下のアマゾネスをリクルートし、自分・相手ターンに自陣モンスターをリリースして相手効果モンスターの効果を無効＋攻撃力500ダウン。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ナチュル・ビースト</span>
+            <span class="type-pill pill-syn">シンクロ Lv5</span>
+          </div>
+          <p>地属性チューナー（《レボリューション・シンクロン》等）＋地属性アマゾネスで着地する魔法完全封殺モンスター。先攻盤面の決定打になります。</p>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-title">【重要コラム】《戦士長》の攻撃制限と《聖王の粉砕》の注意点</div>
+        <p style="margin-bottom: 8px;">大会環境でミスを減らすための必須チェックポイントです。</p>
+        <ul style="margin-bottom: 0;"><li><strong>《アマゾネスの戦士長》の制約</strong>：②のセット効果を使ったターン、自分は「アマゾネス」モンスターでしか攻撃できません。後攻ワンキル時は《アマゾネス女帝王》等で削り切るか、②を使わないルートを選びましょう。</li>
+          <li><strong>《アマゾネス救出劇》で無効系をかわす</strong>：《呪印の舞い》等に《エフェクト・ヴェーラー》や《無限泡影》を撃たれたら、チェーンして《救出劇》で手札に戻せば効果を確実に通せます。</li></ul>
+      </div>
+    </section>
+    <section id="sec-types" class="article-section">
+      <div class="sec-header"><span class="sec-num">03</span><h2>デッキのパターン（構築タイプ比較）</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>構築タイプ</th><th>特徴・強み</th><th>弱点・注意点</th><th>こんな人におすすめ</th></tr></thead>
+          <tbody>            <tr>
+              <td><strong>環境標準ミッドレンジ型（誘発18枚）</strong></td>
+              <td>アマゾネス＆ハーピィの最小パッケージ＋大量の手札誘発で、先攻・後攻問わず圧倒的な安定勝率を誇るTier1型。</td>
+              <td>最大展開の制圧盤面はシンクロ特化型よりやや控えめ。</td>
+              <td>CS・大会で最も高い勝率を狙う人</td>
+            </tr>
+            <tr>
+              <td><strong>シンクロ制圧型（ナチュビ・バロネス軸）</strong></td>
+              <td>《レボリューション・シンクロン》等を絡め、《ナチュル・ビースト》《フルール・ド・バロネス》《羅刹の陣》の完全制圧盤面を作る。</td>
+              <td>シンクロ用パーツの分だけ汎用誘発が数枚減る。</td>
+              <td>先攻の完全制圧で相手を完封したい人</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header"><span class="sec-num">04</span><h2>サンプルレシピ（2026年12月環境・標準ミッドレンジ型・40枚＋EX15枚）</h2></div>
+      <p>初動17枚と汎用妨害札18枚を両立した、2026年12月環境トップの王道レシピ構成です。</p>
+      <div class="recipe-grid">
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：モンスター</span><span>24枚</span></div><ul class="recipe-list"><li><span>アマゾネスの呪詛師－呪印の舞い－</span><span class="qty">×3</span></li>
+            <li><span>アマゾネスの戦士長</span><span class="qty">×3</span></li>
+            <li><span>アマゾネスの格闘戦士－蹴殺の舞い－</span><span class="qty">×2</span></li>
+            <li><span>アマゾネス王女</span><span class="qty">×1</span></li>
+            <li><span>ハーピィ・レディ－華麗なる分身－</span><span class="qty">×3</span></li>
+            <li><span>幽鬼うさぎ</span><span class="qty">×3</span></li>
+            <li><span>エフェクト・ヴェーラー</span><span class="qty">×3</span></li>
+            <li><span>原始生命態ニビル</span><span class="qty">×2</span></li>
+            <li><span>灰流うらら</span><span class="qty">×2</span></li>
+            <li><span>ドロール＆ロックバード</span><span class="qty">×1</span></li>
+            <li><span>増殖するG</span><span class="qty">×1</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：魔法・罠</span><span>16枚</span></div><ul class="recipe-list"><li><span>アマゾネスの叫声</span><span class="qty">×3</span></li>
+            <li><span>アマゾネス救出劇</span><span class="qty">×3</span></li>
+            <li><span>増援</span><span class="qty">×1</span></li>
+            <li><span>ハーピィ・レディ三面鏡</span><span class="qty">×1</span></li>
+            <li><span>ハーピィ＆アマゾネス －羅刹の陣－</span><span class="qty">×2</span></li>
+            <li><span>無限泡影</span><span class="qty">×3</span></li>
+            <li><span>聖王の粉砕</span><span class="qty">×3</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div><ul class="recipe-list"><li><span>アマゾネスの剣聖</span><span class="qty">×2</span></li>
+            <li><span>アマゾネス女帝王</span><span class="qty">×1</span></li>
+            <li><span>アマゾネス女帝</span><span class="qty">×1</span></li>
+            <li><span>ナチュル・ビースト</span><span class="qty">×1</span></li>
+            <li><span>フルール・ド・バロネス</span><span class="qty">×1</span></li>
+            <li><span>ハーピィ・レディ・SC</span><span class="qty">×1</span></li>
+            <li><span>ドラグニティロード－ゲオルギアス</span><span class="qty">×1</span></li>
+            <li><span>I：Pマスカレーナ</span><span class="qty">×1</span></li>
+            <li><span>S：Pリトルナイト</span><span class="qty">×1</span></li>
+            <li><span>ハーピィ・コンダクター</span><span class="qty">×1</span></li>
+            <li><span>聖騎士の追想 イゾルデ</span><span class="qty">×1</span></li>
+            <li><span>鎖龍蛇－スカルデット</span><span class="qty">×1</span></li>
+            <li><span>アクセスコード・トーカー</span><span class="qty">×1</span></li>
+            <li><span>閉ザサレシ世界ノ冥神</span><span class="qty">×1</span></li></ul></div>
+      </div>
+      <h3>採用候補・入れ替え枠</h3>
+      <ul><li><strong>《レボリューション・シンクロン》</strong>：《ナチュル・ビースト》＋《バロネス》の制圧盤面を安定させたい場合の最有力チューナー。</li>
+        <li><strong>《ハーピィの羽根吹雪》</strong>：風属性・鳥獣族がいれば相手モンスター効果をターン終了時まで全無効にする最強クラスの罠。</li>
+        <li><strong>《マルチャミー・フワロス》</strong>：環境やサイドボードに合わせて《幽鬼うさぎ》等と入れ替え調整。</li></ul>
+    </section>
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header"><span class="sec-num">05</span><h2>1枚初動展開（基本ルート）</h2></div>
+      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
+      <div class="tab-buttons" role="tablist">        <button class="tab-btn active" data-tab="combo-1" role="tab">呪印の舞い 1枚</button>
+        <button class="tab-btn" data-tab="combo-2" role="tab">戦士長 1枚</button></div>
+            <div id="combo-1" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：アマゾネスの呪詛師－呪印の舞い－ 1枚</span>
+          <span class="combo-tag">基本融合＋罠展開</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《呪印の舞い》を通常召喚し、効果で《アマゾネスの戦士長》をサーチ。</li>
+          <li>《呪印の舞い》の②効果で場の自身と手札の《戦士長》を素材に《アマゾネスの剣聖》を融合召喚。</li>
+          <li>《剣聖》効果でデッキから《アマゾネス王女》を特殊召喚→《王女》効果で《アマゾネスの叫声》をサーチ。</li>
+          <li>《叫声》で《アマゾネスの格闘戦士－蹴殺の舞い－》をサーチ→そのまま自己特殊召喚し、効果で《ハーピィ＆アマゾネス －羅刹の陣－》（または《救出劇》）をセット。</li>
+          <li>必要に応じてリンク・シンクロ展開を伸ばし、《剣聖》の無効効果＋《羅刹の陣》＋手札誘発でターンを返します。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《アマゾネスの剣聖》（モンスター効果無効）＋《ハーピィ＆アマゾネス －羅刹の陣－》＋《アマゾネス救出劇》＋大量の手札誘発
+        </div>
+      </div>
+      <div id="combo-2" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：アマゾネスの戦士長 1枚</span>
+          <span class="combo-tag">召喚権温存ルート</span>
+        </div>
+        <ol class="combo-steps">
+          <li>手札の《アマゾネスの戦士長》を自己特殊召喚し、効果で《アマゾネス救出劇》をセット。</li>
+          <li>そのまま《救出劇》を発動し、デッキから《呪印の舞い》を特殊召喚しつつ《戦士長》を手札へ戻す。</li>
+          <li>《呪印の舞い》で《蹴殺の舞い》をサーチ→《蹴殺の舞い》特殊召喚でハーピィ魔法・罠をセットし、融合召喚へ接続します。</li>
+        </ol>
+        <div class="endboard">
+          <strong>ポイント：</strong>召喚権を残したままフル展開に入れるため、無効系誘発を受けても手札の2枚目の初動で軽々と貫通できます。
+        </div>
+      </div>
+    </section>
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header"><span class="sec-num">06</span><h2>手札誘発の受け方・ケア</h2></div>
+      <p>実戦で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
+            <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：1〜2ドローで《剣聖》＋《羅刹の陣》＋手札の汎用誘発で止まる。</strong></p>
+          <ul>
+            <li>メインに18枚近い汎用誘発が入っているため、無理に突っ張らず《羅刹の陣》だけ伏せてターンを返しても十分勝ち切れます。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>灰流うらら / 無限泡影 / エフェクト・ヴェーラー の貫通</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>《アマゾネス救出劇》による対象回避と、17枚の豊富な初動で貫通する。</strong></p>
+          <ul>
+            <li>《戦士長》や《蹴殺の舞い》は「デッキからセット」するため《灰流うらら》を受けません。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header"><span class="sec-num">07</span><h2>後攻の捲り・ワンキル方針</h2></div>
+      <p>後攻では18枚の誘発で相手盤面を弱め、《アマゾネス女帝王》＋《アマゾネスの叫声》の全体攻撃と《呪印の舞い》の攻撃力入れ替えで一気にワンキルします。</p>
+      <ul><li><strong>《呪印の舞い》の墓地効果（攻撃力入れ替え）</strong>：どんな高打点モンスターも戦闘で一方的に粉砕できます。</li>
+        <li><strong>《アマゾネス女帝王》＋《叫声》全体攻撃</strong>：対象耐性・破壊耐性を付与しつつ、相手モンスターをすべて薙ぎ払って8000ライフを削り切ります。</li></ul>
+    </section>
+  </main>
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+  <footer><p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p></footer>
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+      document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => trigger.parentElement.classList.toggle("open"));
+      });
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+        let currentId = "";
+        sections.forEach((sec) => { if (scrollY >= sec.offsetTop - 90) currentId = sec.id; });
+        if (currentId) {
+          tocLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + currentId));
+        }
+      });
+      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

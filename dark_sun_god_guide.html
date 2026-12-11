@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】暗黒の太陽神（太陽神）完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --accent: #ca8a04;
+      --accent-dark: #854d0e;
+      --accent-soft: #fefce8;
+      --accent-border: #fde047;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-bar { background: var(--black); color: #fff; padding: 10px 20px; font-size: 13px; border-bottom: 1px solid #2b2d33; }
+    .top-bar-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .top-bar a { color: #d6dbe2; font-weight: 700; }
+    .top-bar a:hover { color: #fff; }
+    .hero { background: var(--black); color: #fff; border-bottom: 4px solid var(--accent); padding: 40px 20px 36px; }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-dark { background: #272a30; color: #e2e5ea; }
+    .hero h1 { font-size: clamp(24px, 4.2vw, 38px); font-weight: 900; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
+    .toc-nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); }
+    .toc-inner { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link { white-space: nowrap; padding: 12px 12px; font-size: 13px; font-weight: 700; color: var(--text-muted); border-bottom: 3px solid transparent; transition: color 0.18s, border-color 0.18s; }
+    .toc-link:hover { color: var(--black); text-decoration: none; }
+    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    section.article-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; margin-bottom: 28px; box-shadow: var(--shadow); scroll-margin-top: 64px; }
+    .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--black); }
+    .sec-num { background: var(--accent); color: #fff; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; }
+    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
+    h3 { font-size: 17px; font-weight: 800; color: var(--black); margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .box-pros { border-top: 3px solid var(--accent); }
+    .box-cons { border-top: 3px solid var(--black); }
+    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+    .card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card-item { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
+    .card-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
+    .type-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
+    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
+    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .pill-pen { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+    .callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 18px 20px; margin-top: 20px; }
+    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--black); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .recipe-box-head { background: var(--black); color: #fff; padding: 10px 14px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
+    .recipe-box-head.ex { background: var(--accent); }
+    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
+    .recipe-list li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eaedf1; margin: 0; }
+    .recipe-list li:last-child { border-bottom: none; }
+    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.18s; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel { display: none; border: 1px solid var(--border); border-radius: 10px; padding: 20px; background: #fcfcfd; }
+    .tab-panel.active { display: block; }
+    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
+    .combo-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--black); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .endboard { margin-top: 16px; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; border: 1px solid var(--accent-border); font-size: 14px; }
+    .accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; background: #fff; }
+    .accordion-trigger { width: 100%; text-align: left; background: var(--bg); border: none; padding: 15px 18px; font-size: 15px; font-weight: 800; font-family: inherit; color: var(--black); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .accordion-trigger:hover { background: #eef0f4; }
+    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content { display: none; padding: 16px 18px; border-top: 1px solid var(--border); font-size: 14.5px; }
+    .accordion-item.open .accordion-content { display: block; }
+    .back-to-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: #fff; border: 2px solid var(--accent); font-size: 18px; font-weight: 900; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+    footer { text-align: center; padding: 28px 20px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
+    @media (max-width: 640px) { section.article-section { padding: 20px 16px; } .hero { padding: 28px 16px 24px; } .container { padding: 20px 12px 64px; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG テーマ解説</span>
+    </div>
+  </div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-accent">2026年10月新テーマ</span>
+        <span class="badge badge-dark">融合召喚・神属性</span>
+        <span class="badge badge-dark">幻神獣族 / 闇マリク軸</span>
+      </div>
+      <h1>暗黒の太陽神（ラーの翼神竜／太陽神）完全解説</h1>
+      <p>2026年10月『IMMORTAL PHOENIX』のパッケージを飾った闇マリク＆《ラーの翼神竜》の本格テーマ化。完全耐性＆非対象墓地送りの《暗黒の太陽神－ラーの翼神竜》で相手盤面を問答無用で焼き尽くします。</p>
+    </div>
+  </header>
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+  <main class="container">
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header"><span class="sec-num">01</span><h2>テーマの紹介</h2></div>
+      <p><strong>「暗黒の太陽神（太陽神）」</strong>は、原作バトルシティ編の闇マリクと神のカード《ラーの翼神竜》を「太陽神」カテゴリーとして体系化した2026年最新テーマです。</p>
+      <p>永続魔法《闇へ誘う太陽神》でデッキから《ラーの翼神竜》を墓地へ送りながら展開し、速攻魔法《不死なる太陽神》などで融合手順をショートカットして完全耐性エース<strong>《暗黒の太陽神－ラーの翼神竜》</strong>を降臨させます。下級の「太陽神」モンスターが墓地から手札へ戻ってくる共通効果を持つため、無限の手数とコスト供給を実現しています。</p>
+      <div class="grid-2">
+        <div class="box box-pros"><div class="box-title">強み（メリット）</div><ul><li>《暗黒の太陽神－ラーの翼神竜》が「他のカードの効果を受けない」完全耐性＋対象を取らない墓地送り除去を持つ</li>
+            <li>《太陽神》モンスターが闇属性統一＋《ラー》が神属性のため、《霊王の波動》等のドミナス罠と完璧に噛み合う</li>
+            <li>墓地から手札へ戻る共通効果により、毎ターンコストとリンク・融合素材が尽きない</li>
+            <li>LP1になるまで払って攻撃力を爆発させる圧倒的な一撃ワンキル性能</li></ul></div>
+        <div class="box box-cons"><div class="box-title">弱み（課題）</div><ul><li>《ラーの翼神竜》本体やサポート魔法を複数採用するため、構築バランスを誤ると手札が重くなる</li>
+            <li>墓地利用を軸とするため、《ディメンション・アトラクター》や《次元の裂け目》などの除外メタが重い</li>
+            <li>LPを1まで払う効果を使うタイミングを見誤ると、返しやバーンカードで即敗北するリスクがある</li></ul></div>
+      </div>
+    </section>
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header"><span class="sec-num">02</span><h2>各キーカード紹介＆注意点</h2></div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">暗黒の太陽神－ラーの翼神竜</span>
+            <span class="type-pill pill-fus">融合 Lv10</span>
+          </div>
+          <p>神属性・幻神獣族の完全耐性エース。自分・相手メインフェイズに手札の太陽神カードを任意の数捨てて相手メインモンスターゾーンを指定し、相手にそのモンスターを墓地送りさせる（完全耐性すら貫通）。攻撃宣言時にLP1になるまで払って超打点化。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">闇へ誘う太陽神</span>
+            <span class="type-pill pill-spl">永続魔法</span>
+          </div>
+          <p>手札・デッキ・場から《ラーの翼神竜》モンスターを墓地へ送って発動し、デッキから「太陽神」モンスターをサーチする最強の起点。戦闘破壊時のバーン＆1000LP回復効果も強力。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">真なる太陽神</span>
+            <span class="type-pill pill-spl">永続魔法</span>
+          </div>
+          <p>発動時に《ラーの翼神竜》またはそのカード名が記されたカード（《闇へ誘う太陽神》等）をサーチできる万能サーチ魔法。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">太陽神の詩詠者－ヘルポエマー</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>デッキから《真なる太陽神》へアクセスできる重要初動。墓地から手札へ戻る共通効果で毎ターン手数と《暗黒の太陽神》の手札コストを供給します。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">太陽神の処刑人－マキュラ</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>召喚・特殊召喚または手札・場から墓地送り時にデッキから「太陽神」魔法・罠（《神・スライム》等）を直接フィールドにセットする超優秀な展開役。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">太陽神の守護者－神・スライム</span>
+            <span class="type-pill pill-trp">永続罠</span>
+          </div>
+          <p>発動後に攻守3000・効果破壊耐性のモンスターとして特殊召喚され、デッキから「太陽神」カードをサーチ（相手ターンならそのまま特殊召喚可能）。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">不死なる太陽神</span>
+            <span class="type-pill pill-spl">速攻魔法</span>
+          </div>
+          <p>墓地の《ラーの翼神竜》を蘇生し、正規の重い融合召喚手順を踏まずに《暗黒の太陽神－ラーの翼神竜》の降臨へ直結させるテーマ最強のショートカット札。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ラーの翼神竜</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>三幻神の象徴。《闇へ誘う太陽神》のコストでデッキから直接墓地へ送り、《不死なる太陽神》や《暗黒の太陽神》の降臨条件を満たします。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ガーディアン・スライム</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>ダメージ反応で特殊召喚でき、墓地へ送られると《ラー》関連魔法・罠をサーチできるお馴染みのサポート。</p>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-title">【重要コラム】神属性は《ドミナス》制約に引っかからない＆強制墓地送り</div>
+        <p style="margin-bottom: 8px;">太陽神デッキならではの強力なルール上の強みです。</p>
+        <ul style="margin-bottom: 0;"><li><strong>《霊王の波動（ドミナス・インパルス）》との好相性</strong>：太陽神モンスターは闇属性、《ラーの翼神竜》と《暗黒の太陽神》は<strong>神属性</strong>のため、《霊王の波動》の手札発動デメリット（光・地・風の効果発動不可）を一切受けずに最強の誘発を積めます。</li>
+          <li><strong>「相手は墓地へ送らなければならない」除去</strong>：《暗黒の太陽神》の②効果はプレイヤーに墓地送りを強いるため、「他のカードの効果を受けない」完全耐性モンスターですら問答無用で処理できます。</li></ul>
+      </div>
+    </section>
+    <section id="sec-types" class="article-section">
+      <div class="sec-header"><span class="sec-num">03</span><h2>デッキのパターン（構築タイプ比較）</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>構築タイプ</th><th>特徴・強み</th><th>弱点・注意点</th><th>こんな人におすすめ</th></tr></thead>
+          <tbody>            <tr>
+              <td><strong>純太陽神（ドミナス罠ビート軸）</strong></td>
+              <td>《闇へ誘う太陽神》《ヘルポエマー》《マキュラ》と《霊王の波動》等の強力罠で盤面を制圧し、《暗黒の太陽神》でフィニッシュする王道型。</td>
+              <td>墓地メタへの耐性はサイドデッキで補う必要がある。</td>
+              <td>闇マリク＆《ラーの翼神竜》でガチ対戦を勝ちたい人</td>
+            </tr>
+            <tr>
+              <td><strong>太陽神・ホルス / デモンスミス混合型</strong></td>
+              <td>墓地送りやランク8・リンク展開を外部ギミックで補強し、先攻の妨害数と手数をさらに増やす。</td>
+              <td>メインデッキの枠がタイトになり、罠誘発の枚数が減りやすい。</td>
+              <td>展開力と手数の多さを重視する人</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header"><span class="sec-num">04</span><h2>サンプルレシピ（純太陽神・ドミナス軸・40枚＋EX15枚）</h2></div>
+      <p>《真なる太陽神》《闇へ誘う太陽神》《ヘルポエマー》の豊富なアクセス手段と、《霊王の波動》等の誘発で攻守を固めた構築です。</p>
+      <div class="recipe-grid">
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：モンスター</span><span>21枚</span></div><ul class="recipe-list"><li><span>ラーの翼神竜</span><span class="qty">×2</span></li>
+            <li><span>ラーの翼神竜－球体形</span><span class="qty">×1</span></li>
+            <li><span>ラーの翼神竜－不死鳥</span><span class="qty">×1</span></li>
+            <li><span>太陽神の詩詠者－ヘルポエマー</span><span class="qty">×3</span></li>
+            <li><span>太陽神の処刑人－マキュラ</span><span class="qty">×3</span></li>
+            <li><span>太陽神の使徒－リバイバル・ゴーレム</span><span class="qty">×2</span></li>
+            <li><span>ガーディアン・スライム</span><span class="qty">×2</span></li>
+            <li><span>灰流うらら</span><span class="qty">×2</span></li>
+            <li><span>増殖するG</span><span class="qty">×1</span></li>
+            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
+            <li><span>原始生命態ニビル</span><span class="qty">×1</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：魔法・罠</span><span>19枚</span></div><ul class="recipe-list"><li><span>闇へ誘う太陽神</span><span class="qty">×3</span></li>
+            <li><span>真なる太陽神</span><span class="qty">×3</span></li>
+            <li><span>不死なる太陽神</span><span class="qty">×3</span></li>
+            <li><span>古の呪文</span><span class="qty">×1</span></li>
+            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
+            <li><span>太陽神の守護者－神・スライム</span><span class="qty">×3</span></li>
+            <li><span>霊王の波動</span><span class="qty">×3</span></li>
+            <li><span>無限泡影</span><span class="qty">×1</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div><ul class="recipe-list"><li><span>暗黒の太陽神－ラーの翼神竜</span><span class="qty">×2</span></li>
+            <li><span>神・スライム</span><span class="qty">×2</span></li>
+            <li><span>超弩級砲塔列車グスタフ・マックス</span><span class="qty">×1</span></li>
+            <li><span>終戒超獸－ヴァルドラス</span><span class="qty">×1</span></li>
+            <li><span>リンクリボー</span><span class="qty">×1</span></li>
+            <li><span>暗影の闇霊使いダルク</span><span class="qty">×1</span></li>
+            <li><span>I：Pマスカレーナ</span><span class="qty">×1</span></li>
+            <li><span>S：Pリトルナイト</span><span class="qty">×1</span></li>
+            <li><span>トロイメア・ユニコーン</span><span class="qty">×1</span></li>
+            <li><span>召命の神弓－アポロウーサ</span><span class="qty">×1</span></li>
+            <li><span>アクセスコード・トーカー</span><span class="qty">×1</span></li>
+            <li><span>閉ザサレシ世界ノ冥神</span><span class="qty">×1</span></li>
+            <li><span>厄災の星ティ・フォン</span><span class="qty">×1</span></li></ul></div>
+      </div>
+      <h3>採用候補・入れ替え枠</h3>
+      <ul><li><strong>《霆王の閃光》</strong>：闇属性・神属性中心の太陽神と噛み合う追加の強力手札誘発罠。</li>
+        <li><strong>《千年の啓示》</strong>：墓地の《ラーの翼神竜》を《死者蘇生》で自在に呼び戻したい場合の採用候補。</li></ul>
+    </section>
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header"><span class="sec-num">05</span><h2>1枚初動展開（基本ルート）</h2></div>
+      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
+      <div class="tab-buttons" role="tablist">        <button class="tab-btn active" data-tab="combo-1" role="tab">ヘルポエマー 1枚</button>
+        <button class="tab-btn" data-tab="combo-2" role="tab">闇へ誘う太陽神 1枚</button></div>
+            <div id="combo-1" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：太陽神の詩詠者－ヘルポエマー 1枚</span>
+          <span class="combo-tag">基本《暗黒の太陽神》降臨ルート</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《太陽神の詩詠者－ヘルポエマー》の効果でデッキから《真なる太陽神》をサーチ。</li>
+          <li>《真なる太陽神》を発動し、デッキから《闇へ誘う太陽神》をサーチ。</li>
+          <li>《闇へ誘う太陽神》をデッキの《ラーの翼神竜》をコストに墓地へ送って発動し、効果で《太陽神の処刑人－マキュラ》をサーチ。</li>
+          <li>《マキュラ》を通常召喚し、デッキから《太陽神の守護者－神・スライム》（または《不死なる太陽神》）をセット。</li>
+          <li>《神・スライム》発動で特殊召喚しつつ《不死なる太陽神》をサーチし、墓地の《ラー》を経由して完全耐性の《暗黒の太陽神－ラーの翼神竜》を降臨させます。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《暗黒の太陽神－ラーの翼神竜》（完全耐性＋相手ターン非対象墓地送り）＋《神・スライム》（攻守3000破壊耐性）＋手札に回収された太陽神コスト＆《霊王の波動》
+        </div>
+      </div>
+      <div id="combo-2" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：闇へ誘う太陽神 1枚</span>
+          <span class="combo-tag">召喚権温存・最短ルート</span>
+        </div>
+        <ol class="combo-steps">
+          <li>デッキから《ラーの翼神竜》を墓地へ送って《闇へ誘う太陽神》を発動し、《太陽神の処刑人－マキュラ》をサーチ。</li>
+          <li>《マキュラ》召喚→《神・スライム》セット＆発動→《不死なる太陽神》サーチで、そのまま《暗黒の太陽神》の降臨＋手札コスト確保まで完結します。</li>
+        </ol>
+        <div class="endboard">
+          <strong>ポイント：</strong>デッキの《ラー》落としが発動コストのため、《灰流うらら》を撃たれても墓地に《ラー》を確実に用意できます。
+        </div>
+      </div>
+    </section>
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header"><span class="sec-num">06</span><h2>手札誘発の受け方・ケア</h2></div>
+      <p>実戦で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
+            <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：《神・スライム》や《不死なる太陽神》を構えて相手ターンに動くことで最小ドローに抑える。</strong></p>
+          <ul>
+            <li>相手ターンに《神・スライム》と《不死なる太陽神》を開けば、自ターンのドローをほぼ与えずに完全耐性の《暗黒の太陽神》を着地できます。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>灰流うらら / 無限泡影 の貫通</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>《真なる太陽神》《闇へ誘う太陽神》《マキュラ》の豊富なアクセス手段で貫通する。</strong></p>
+          <ul>
+            <li>《マキュラ》は「手札・場から墓地へ送られた場合」にもセット効果が発動するため、場への泡影を受けてもリンク素材にしてしまえば貫通可能です。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header"><span class="sec-num">07</span><h2>後攻の捲り・ワンキル方針</h2></div>
+      <p>後攻では《ラーの翼神竜－球体形》による3体リリースと、《暗黒の太陽神》の強制墓地送り＆LP1払い超打点＋《闇へ誘う太陽神》のバーンでワンショットキルを狙います。</p>
+      <ul><li><strong>《暗黒の太陽神》の強制墓地送り</strong>：手札に戻った太陽神カードをコストに、相手の制圧モンスターを耐性ごと墓地へ送ります。</li>
+        <li><strong>LP1払い＋墓地太陽神合算の超火力</strong>：攻撃力10000超えの一撃と《闇へ誘う太陽神》の戦闘破壊バーンで一瞬で勝負を決めます。</li></ul>
+    </section>
+  </main>
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+  <footer><p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p></footer>
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+      document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => trigger.parentElement.classList.toggle("open"));
+      });
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+        let currentId = "";
+        sections.forEach((sec) => { if (scrollY >= sec.offsetTop - 90) currentId = sec.id; });
+        if (currentId) {
+          tocLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + currentId));
+        }
+      });
+      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

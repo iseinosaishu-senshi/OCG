@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】ユベル（Yubel）完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --accent: #7e22ce;
+      --accent-dark: #581c87;
+      --accent-soft: #faf5ff;
+      --accent-border: #e9d5ff;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-bar { background: var(--black); color: #fff; padding: 10px 20px; font-size: 13px; border-bottom: 1px solid #2b2d33; }
+    .top-bar-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .top-bar a { color: #d6dbe2; font-weight: 700; }
+    .top-bar a:hover { color: #fff; }
+    .hero { background: var(--black); color: #fff; border-bottom: 4px solid var(--accent); padding: 40px 20px 36px; }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-dark { background: #272a30; color: #e2e5ea; }
+    .hero h1 { font-size: clamp(24px, 4.2vw, 38px); font-weight: 900; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
+    .toc-nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); }
+    .toc-inner { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link { white-space: nowrap; padding: 12px 12px; font-size: 13px; font-weight: 700; color: var(--text-muted); border-bottom: 3px solid transparent; transition: color 0.18s, border-color 0.18s; }
+    .toc-link:hover { color: var(--black); text-decoration: none; }
+    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    section.article-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; margin-bottom: 28px; box-shadow: var(--shadow); scroll-margin-top: 64px; }
+    .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--black); }
+    .sec-num { background: var(--accent); color: #fff; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; }
+    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
+    h3 { font-size: 17px; font-weight: 800; color: var(--black); margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .box-pros { border-top: 3px solid var(--accent); }
+    .box-cons { border-top: 3px solid var(--black); }
+    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+    .card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card-item { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
+    .card-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
+    .type-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
+    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
+    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .pill-pen { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+    .callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 18px 20px; margin-top: 20px; }
+    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--black); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .recipe-box-head { background: var(--black); color: #fff; padding: 10px 14px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
+    .recipe-box-head.ex { background: var(--accent); }
+    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
+    .recipe-list li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eaedf1; margin: 0; }
+    .recipe-list li:last-child { border-bottom: none; }
+    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.18s; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel { display: none; border: 1px solid var(--border); border-radius: 10px; padding: 20px; background: #fcfcfd; }
+    .tab-panel.active { display: block; }
+    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
+    .combo-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--black); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .endboard { margin-top: 16px; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; border: 1px solid var(--accent-border); font-size: 14px; }
+    .accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; background: #fff; }
+    .accordion-trigger { width: 100%; text-align: left; background: var(--bg); border: none; padding: 15px 18px; font-size: 15px; font-weight: 800; font-family: inherit; color: var(--black); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .accordion-trigger:hover { background: #eef0f4; }
+    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content { display: none; padding: 16px 18px; border-top: 1px solid var(--border); font-size: 14.5px; }
+    .accordion-item.open .accordion-content { display: block; }
+    .back-to-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: #fff; border: 2px solid var(--accent); font-size: 18px; font-weight: 900; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+    footer { text-align: center; padding: 28px 20px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
+    @media (max-width: 640px) { section.article-section { padding: 20px 16px; } .hero { padding: 28px 16px 24px; } .container { padding: 20px 12px 64px; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG テーマ解説</span>
+    </div>
+  </div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-accent">OCG実力テーマ</span>
+        <span class="badge badge-dark">融合・リンク</span>
+        <span class="badge badge-dark">闇属性・悪魔族</span>
+      </div>
+      <h1>ユベル（デモンスミス・破械軸）完全解説</h1>
+      <p>戦闘ダメージをすべて相手に押し付ける《ナイトメア・ペイン》と、効果書き換え妨害《ファントム・オブ・ユベル》を軸に、デモンスミス・破械と合体して圧倒的な制圧力を誇る悪魔族テーマ。</p>
+    </div>
+  </header>
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+  <main class="container">
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header"><span class="sec-num">01</span><h2>テーマの紹介</h2></div>
+      <p><strong>「ユベル（Yubel）」</strong>は、《サクリファイス・D・ロータス》《スピリット・オブ・ユベル》《ナイトメア・スローン》といった超優秀な新規サポートにより、大会環境クラスの強豪へと生まれ変わった悪魔族リンク・融合テーマです。</p>
+      <p>最大の武器は、墓地・場・手札の素材をデッキへ戻すだけで召喚条件を無視して出てくる<strong>《ファントム・オブ・ユベル》</strong>。相手のモンスター効果を「ユベルを破壊する効果」に書き換えることで、<strong>ニビルや誘発をケアしながら展開し、逆に自分のユベル破壊トリガーを起動する</strong>という唯一無二の動きを実現します。</p>
+      <div class="grid-2">
+        <div class="box box-pros"><div class="box-title">強み（メリット）</div><ul><li>《ファントム・オブ・ユベル》による効果書き換え妨害が極めて強力で、序盤に立てればニビル等を完全ケアできる</li>
+            <li>悪魔族統一のため、《デモンスミス》《破械》《七精の解門》といった最強クラスの悪魔族サポートをフル活用可能</li>
+            <li>《ナイトメア・ペイン》＋ユベルの戦闘ダメージ反射により、高打点モンスターに対して無類の強さを誇る</li>
+            <li>《超融合》から《ユベル－Das Ewig Liebe Wachter》で相手モンスターをすべて吸い込む捲り筋がある</li></ul></div>
+        <div class="box box-cons"><div class="box-title">弱み（課題）</div><ul><li>《ファントム・オブ・ユベル》は制限・規制の影響を受けやすく、リソース管理が重要</li>
+            <li>墓地利用と破壊トリガーを多用するため、《ディメンション・アトラクター》や除外メタが重い</li>
+            <li>《ナイトメア・ペイン》や《解門》などの永続魔法を割られると打点・突破力が落ちやすい</li></ul></div>
+      </div>
+    </section>
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header"><span class="sec-num">02</span><h2>各キーカード紹介＆注意点</h2></div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">サクリファイス・D・ロータス</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>自身をリリースしてデッキから《スピリット・オブ・ユベル》を特殊召喚できる最強の1枚初動。エンドフェイズに自己蘇生する効果も超優秀。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">スピリット・オブ・ユベル</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>特殊召喚時に《ナイトメア・ペイン》や《マチュア・クロニクル》をサーチまたはセット。相手攻撃宣言時に手札から飛び出す防御札でもあり、破壊されると本家《ユベル》をリクルート。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ナイトメア・スローン</span>
+            <span class="type-pill pill-spl">フィールド魔法</span>
+          </div>
+          <p>発動時にデッキから攻守0の悪魔族（《ロータス》や《スピリット》）をサーチまたは直接破壊して展開を起動できる最強の万能初動。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ナイトメア・ペイン</span>
+            <span class="type-pill pill-spl">永続魔法</span>
+          </div>
+          <p>手札・場の闇属性を破壊してユベル関連カードをサーチ。さらに相手にユベルへの攻撃を強制させ、ユベルの戦闘ダメージをすべて相手に押し付ける勝ち筋。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ファントム・オブ・ユベル</span>
+            <span class="type-pill pill-fus">融合 Lv9</span>
+          </div>
+          <p>場・手札・墓地のユベル＋攻守0悪魔族をデッキへ戻すだけでEXから特殊召喚可能。相手モンスター効果を「ユベル1体を破壊する」効果へ書き換える最強の妨害兼誘発ケア札。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">ヘルグレイブ・スクワーマー</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>場に悪魔族がいれば手札から飛び出しつつ自陣のユベルを破壊できる展開札。墓地除外で攻守0悪魔族を蘇生する効果も優秀。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">破械神王ヤマ</span>
+            <span class="type-pill pill-lnk">リンク2</span>
+          </div>
+          <p>悪魔族2体で出せる中継リンク。破械モンスター（《シャバラ》等）をサーチし、墓地除外効果で悪魔族を蘇生しながら盤面を割る展開の要。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">破械神ラギア</span>
+            <span class="type-pill pill-lnk">リンク2</span>
+          </div>
+          <p>相手メインフェイズに相手の特殊召喚モンスター1体と自身でリンク召喚（《S：Pリトルナイト》等）を行える強力な妨害リンク。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">魔を刻むデモンスミス</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>悪魔族シナジーを共有する最強の出張エンジン。《DDD怒涛大王エグゼクティブ・シーザー》や《アポロウーサ》の着地を安定させます。</p>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-title">【重要コラム】《ファントム・オブ・ユベル》の先出しニビルケア</div>
+        <p style="margin-bottom: 8px;">ユベルの強さを決定づけるプレイングの鉄則です。</p>
+        <ul style="margin-bottom: 0;"><li><strong>5回目の召喚前に《ファントム・オブ・ユベル》を着地</strong>：《ロータス》→《スピリット》→《ペイン》で墓地・場に素材が揃った瞬間に《ファントム》を出しておけば、以降の《ニビル》や《泡影》をすべて無効化できます。</li>
+          <li><strong>《ファントム》は融合素材・リンク素材にできない</strong>：リンク素材にできない制約があるため、盤面の枠を圧迫しないよう配置とリリースタイミングを意識しましょう。</li></ul>
+      </div>
+    </section>
+    <section id="sec-types" class="article-section">
+      <div class="sec-header"><span class="sec-num">03</span><h2>デッキのパターン（構築タイプ比較）</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>構築タイプ</th><th>特徴・強み</th><th>弱点・注意点</th><th>こんな人におすすめ</th></tr></thead>
+          <tbody>            <tr>
+              <td><strong>デモンスミス破械ユベル型（主流）</strong></td>
+              <td>ユベル・破械・デモンスミスの3大悪魔族ギミックを完全統合し、《ファントム》＋《シーザー》＋《ラギア》＋《アポロウーサ》の圧倒的多層盤面を作る。</td>
+              <td>EXデッキの枠が非常に厳しく、ルート暗記量が多い。</td>
+              <td>ユベルの最高到達点と大会向けの制圧力を求める人</td>
+            </tr>
+            <tr>
+              <td><strong>解門・純ユベル型</strong></td>
+              <td>《暗黒の招来神》＋《七精の解門》を軸に、シンプルな手順で《ファントム》と《ナイトメア・ペイン》の盤面を安定構築。</td>
+              <td>最大妨害数はデモンスミス型に一歩譲る。</td>
+              <td>まずはユベルの基本ギミックと反射ダメージ戦術を楽しみたい人</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header"><span class="sec-num">04</span><h2>サンプルレシピ（デモンスミス・破械ユベル型・40枚＋EX15枚）</h2></div>
+      <p>《ナイトメア・スローン》《ロータス》《招来神》《デモンスミス》の豊富な初動から、鉄壁の悪魔族盤面を築く環境構築です。</p>
+      <div class="recipe-grid">
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：モンスター</span><span>25枚</span></div><ul class="recipe-list"><li><span>サクリファイス・D・ロータス</span><span class="qty">×3</span></li>
+            <li><span>スピリット・オブ・ユベル</span><span class="qty">×3</span></li>
+            <li><span>ユベル</span><span class="qty">×1</span></li>
+            <li><span>ヘルグレイブ・スクワーマー</span><span class="qty">×2</span></li>
+            <li><span>暗黒の招来神</span><span class="qty">×3</span></li>
+            <li><span>破械神シャバラ</span><span class="qty">×1</span></li>
+            <li><span>魔を刻むデモンスミス</span><span class="qty">×2</span></li>
+            <li><span>紅涙の魔ラクリモーサ</span><span class="qty">×1</span></li>
+            <li><span>魔轟神ルリー</span><span class="qty">×1</span></li>
+            <li><span>灰流うらら</span><span class="qty">×2</span></li>
+            <li><span>増殖するG</span><span class="qty">×1</span></li>
+            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
+            <li><span>エフェクト・ヴェーラー</span><span class="qty">×2</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：魔法・罠</span><span>15枚</span></div><ul class="recipe-list"><li><span>ナイトメア・スローン</span><span class="qty">×2</span></li>
+            <li><span>ナイトメア・ペイン</span><span class="qty">×2</span></li>
+            <li><span>七精の解門</span><span class="qty">×2</span></li>
+            <li><span>刻まれし魔の詠聖</span><span class="qty">×1</span></li>
+            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
+            <li><span>超融合</span><span class="qty">×2</span></li>
+            <li><span>破械唱導</span><span class="qty">×1</span></li>
+            <li><span>無限泡影</span><span class="qty">×3</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div><ul class="recipe-list"><li><span>ファントム・オブ・ユベル</span><span class="qty">×1</span></li>
+            <li><span>ユベル－Das Ewig Liebe Wachter</span><span class="qty">×1</span></li>
+            <li><span>刻まれし魔ラクリモーサ</span><span class="qty">×1</span></li>
+            <li><span>DDD怒涛大王エグゼクティブ・シーザー</span><span class="qty">×1</span></li>
+            <li><span>刻まれし魔の鎮魂棺</span><span class="qty">×1</span></li>
+            <li><span>刻まれし魔の大聖棺</span><span class="qty">×1</span></li>
+            <li><span>閉ザサレシ天ノ月</span><span class="qty">×1</span></li>
+            <li><span>破械神王ヤマ</span><span class="qty">×1</span></li>
+            <li><span>破械神ラギア</span><span class="qty">×1</span></li>
+            <li><span>破械神アルバ</span><span class="qty">×1</span></li>
+            <li><span>魔界特派員デスキャスター</span><span class="qty">×1</span></li>
+            <li><span>S：Pリトルナイト</span><span class="qty">×1</span></li>
+            <li><span>召命の神弓－アポロウーサ</span><span class="qty">×1</span></li>
+            <li><span>アクセスコード・トーカー</span><span class="qty">×1</span></li>
+            <li><span>沼地のドロゴン</span><span class="qty">×1</span></li></ul></div>
+      </div>
+      <h3>採用候補・入れ替え枠</h3>
+      <ul><li><strong>《マチュア・クロニクル》</strong>：長期戦でのサーチと《超融合》回収を狙える永続魔法。</li>
+        <li><strong>《終戒超獸－ヴァルドラス》</strong>：レベル10ユベルが2体並んだ際の追加万能無効エクシーズ候補。</li></ul>
+    </section>
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header"><span class="sec-num">05</span><h2>1枚初動展開（基本ルート）</h2></div>
+      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
+      <div class="tab-buttons" role="tablist">        <button class="tab-btn active" data-tab="combo-1" role="tab">サクリファイス・D・ロータス 1枚</button>
+        <button class="tab-btn" data-tab="combo-2" role="tab">ナイトメア・スローン 1枚</button></div>
+            <div id="combo-1" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：サクリファイス・D・ロータス 1枚</span>
+          <span class="combo-tag">基本悪魔族フル展開</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《サクリファイス・D・ロータス》を通常召喚し、リリースしてデッキから《スピリット・オブ・ユベル》を特殊召喚。</li>
+          <li>《スピリット》効果で《ナイトメア・ペイン》を場に置く→《ペイン》効果で場の《スピリット》を破壊して《ヘルグレイブ・スクワーマー》をサーチ。</li>
+          <li>破壊された《スピリット》効果でデッキから《ユベル》を特殊召喚。ここで墓地の《ロータス》と《スピリット》を戻して《ファントム・オブ・ユベル》を特殊召喚（ニビルケア完了）。</li>
+          <li>《スクワーマー》を特殊召喚→悪魔族2体で《破械神王ヤマ》をリンク召喚し、《破械神シャバラ》をサーチ。</li>
+          <li>《ヤマ》＋デモンスミス経由で《DDD怒涛大王エグゼクティブ・シーザー》や《破械神ラギア》＋《破械唱導》＋《アポロウーサ》まで伸ばしてターンエンド。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《ファントム・オブ・ユベル》（効果書き換え）＋《アポロウーサ》（または《シーザー》）＋《破械神ラギア》（相手ターンリンク吸収）＋《破械唱導》＋《ナイトメア・ペイン》
+        </div>
+      </div>
+      <div id="combo-2" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：ナイトメア・スローン 1枚</span>
+          <span class="combo-tag">最強の初動兼貫通札</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《ナイトメア・スローン》を発動し、デッキから《サクリファイス・D・ロータス》をサーチ（すでに《ロータス》がある場合はデッキの《スピリット》を直接破壊して本家《ユベル》をリクルート）。</li>
+          <li>そのまま上記「ロータス1枚」ルートへ合流します。</li>
+        </ol>
+        <div class="endboard">
+          <strong>ポイント：</strong>《スローン》＋《ロータス》の重ね引きなら、召喚権を使う前に《ファントム・オブ・ユベル》が着地するため相手のあらゆるモンスター誘発を完封できます。
+        </div>
+      </div>
+    </section>
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header"><span class="sec-num">06</span><h2>手札誘発の受け方・ケア</h2></div>
+      <p>実戦で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
+            <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：1〜2ドローで《ファントム・オブ・ユベル》または《破械神ラギア》＋《ナイトメア・ペイン》で止まる。</strong></p>
+          <ul>
+            <li>《スピリット・オブ・ユベル》の戦闘破壊耐性と《ナイトメア・ペイン》の攻撃誘導により、少ない妨害でもワンキルされにくいのが強みです。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>灰流うらら / 無限泡影 の貫通</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>《スローン》《解門》《スクワーマー》《デモンスミス》の手数で貫通する。</strong></p>
+          <ul>
+            <li>《ロータス》に泡影・ヴェーラーを撃たれても、《ナイトメア・ペイン》や《デモンスミス》からそのまま悪魔族リンク展開へ移行できます。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header"><span class="sec-num">07</span><h2>後攻の捲り・ワンキル方針</h2></div>
+      <p>後攻では《超融合》による全吸収と、《ナイトメア・ペイン》を貼ってユベルたちで相手の高打点モンスターへ連続自爆特攻する反射ワンキルを狙います。</p>
+      <ul><li><strong>《ナイトメア・ペイン》反射ワンキル</strong>：相手フィールドにATK3000クラスのモンスターがいれば、攻守0のユベル軍団で何度も突撃するだけで一瞬で相手の8000ライフを削り切れます。</li>
+        <li><strong>《超融合》→《ユベル－Das Ewig Liebe Wachter》</strong>：場のユベル＋相手の効果モンスターすべてを融合素材にして盤面を更地にできます。</li></ul>
+    </section>
+  </main>
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+  <footer><p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p></footer>
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+      document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => trigger.parentElement.classList.toggle("open"));
+      });
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+        let currentId = "";
+        sections.forEach((sec) => { if (scrollY >= sec.offsetTop - 90) currentId = sec.id; });
+        if (currentId) {
+          tocLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + currentId));
+        }
+      });
+      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

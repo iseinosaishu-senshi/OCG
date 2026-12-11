@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】マリンセス（海晶乙女）完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --accent: #0284c7;
+      --accent-dark: #075985;
+      --accent-soft: #f0f9ff;
+      --accent-border: #bae6fd;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-bar { background: var(--black); color: #fff; padding: 10px 20px; font-size: 13px; border-bottom: 1px solid #2b2d33; }
+    .top-bar-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .top-bar a { color: #d6dbe2; font-weight: 700; }
+    .top-bar a:hover { color: #fff; }
+    .hero { background: var(--black); color: #fff; border-bottom: 4px solid var(--accent); padding: 40px 20px 36px; }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-dark { background: #272a30; color: #e2e5ea; }
+    .hero h1 { font-size: clamp(24px, 4.2vw, 38px); font-weight: 900; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
+    .toc-nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); }
+    .toc-inner { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link { white-space: nowrap; padding: 12px 12px; font-size: 13px; font-weight: 700; color: var(--text-muted); border-bottom: 3px solid transparent; transition: color 0.18s, border-color 0.18s; }
+    .toc-link:hover { color: var(--black); text-decoration: none; }
+    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    section.article-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; margin-bottom: 28px; box-shadow: var(--shadow); scroll-margin-top: 64px; }
+    .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--black); }
+    .sec-num { background: var(--accent); color: #fff; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; }
+    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
+    h3 { font-size: 17px; font-weight: 800; color: var(--black); margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .box-pros { border-top: 3px solid var(--accent); }
+    .box-cons { border-top: 3px solid var(--black); }
+    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+    .card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card-item { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
+    .card-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
+    .type-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
+    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
+    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .pill-pen { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+    .callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 18px 20px; margin-top: 20px; }
+    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--black); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .recipe-box-head { background: var(--black); color: #fff; padding: 10px 14px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
+    .recipe-box-head.ex { background: var(--accent); }
+    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
+    .recipe-list li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eaedf1; margin: 0; }
+    .recipe-list li:last-child { border-bottom: none; }
+    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.18s; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel { display: none; border: 1px solid var(--border); border-radius: 10px; padding: 20px; background: #fcfcfd; }
+    .tab-panel.active { display: block; }
+    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
+    .combo-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--black); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .endboard { margin-top: 16px; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; border: 1px solid var(--accent-border); font-size: 14px; }
+    .accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; background: #fff; }
+    .accordion-trigger { width: 100%; text-align: left; background: var(--bg); border: none; padding: 15px 18px; font-size: 15px; font-weight: 800; font-family: inherit; color: var(--black); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .accordion-trigger:hover { background: #eef0f4; }
+    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content { display: none; padding: 16px 18px; border-top: 1px solid var(--border); font-size: 14.5px; }
+    .accordion-item.open .accordion-content { display: block; }
+    .back-to-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: #fff; border: 2px solid var(--accent); font-size: 18px; font-weight: 900; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+    footer { text-align: center; padding: 28px 20px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
+    @media (max-width: 640px) { section.article-section { padding: 20px 16px; } .hero { padding: 28px 16px 24px; } .container { padding: 20px 12px 64px; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG テーマ解説</span>
+    </div>
+  </div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-accent">2026年11月新規強化</span>
+        <span class="badge badge-dark">リンク・儀式</span>
+        <span class="badge badge-dark">水属性・サイバース族</span>
+      </div>
+      <h1>マリンセス（2026年11月新規対応）完全解説</h1>
+      <p>2026年11月のコンセプトパック新規7枚で「リンク＋儀式」の新たな戦術を獲得した水属性サイバーステーマ。《海晶乙女アズリー》と《アクア・リヴァイアサン＠マリンセス》により、1枚初動の安定感と妨害の質が劇的に向上しました。</p>
+    </div>
+  </header>
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+  <main class="container">
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header"><span class="sec-num">01</span><h2>テーマの紹介</h2></div>
+      <p><strong>「マリンセス（海晶乙女）」</strong>は、下級の水属性・サイバース族モンスター1枚から連続リンク召喚を行い、フィールド魔法《海晶乙女の闘海》による高打点・完全耐性エースと手札発動罠《海晶乙女波動》で戦う王道リンクテーマです。</p>
+      <p>2026年11月の新規7枚（《海晶乙女アズリー》《海晶乙女ウルピス》《アクア・リヴァイアサン＠マリンセス》《海晶乙女トゥルースハート》等）の登場により、<strong>「リンク展開＋相手ターン儀式召喚」</strong>という多層妨害が可能になり、自由枠（誘発20枚前後）の広さも環境屈指の水準へ進化しました。</p>
+      <div class="grid-2">
+        <div class="box box-pros"><div class="box-title">強み（メリット）</div><ul><li>《アズリー》《ブルータン》《パスカルス》《リヴァイアサン》など1枚初動が極めて豊富</li>
+            <li>メインギミックがコンパクトなため、手札誘発（《霊王の波動》等含む）を18〜20枚前後採用できる</li>
+            <li>リンク3以上のマリンセスがいれば《海晶乙女波動》や新規罠を手札から直接発動できる奇襲性</li>
+            <li>《アクア・アルゴノート》＋《トゥルースハート》＋相手ターン儀式召喚で妨害の質が高い</li></ul></div>
+        <div class="box box-cons"><div class="box-title">弱み（課題）</div><ul><li>展開途中で水属性縛りが付くため、EXデッキはほぼ水属性で統一する必要がある</li>
+            <li>《原始生命態ニビル》を踏みやすいため、早めの耐性付与やケア札の確保が重要</li>
+            <li>《海晶乙女の闘海》を割られると打点と耐性が大きく下がる</li></ul></div>
+      </div>
+    </section>
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header"><span class="sec-num">02</span><h2>各キーカード紹介＆注意点</h2></div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">海晶乙女アズリー</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>2026年11月新規の最強1枚初動。召喚・特殊召喚時にデッキから攻撃力1000以下の水属性サイバース族（主に《ウルピス》）を直接リクルートします。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">海晶乙女ウルピス</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>手札のマリンセスか水属性を捨てて自己特殊召喚。召喚・特殊召喚時にデッキからマリンセス魔法・罠（《礁湖》《潜逅》《闘海》等）を直接セットできる展開の要。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">アクア・リヴァイアサン＠マリンセス</span>
+            <span class="type-pill pill-rit">儀式 Lv7</span>
+          </div>
+          <p>2026年新規のレベル7儀式モンスター。手札からの初動・展開補助に加え、儀式召喚時のバウンス効果で相手ターン妨害と後攻捲りの両方をこなします。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">海晶乙女ブルータン</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>召喚・特殊召喚時にデッキからマリンセスモンスターを墓地送り。リンク素材になるとデッキ上3枚からマリンセスカードを回収できる伝統の優秀初動。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">海晶乙女スプリンガール</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>墓地のマリンセスを除外して自己特殊召喚できるレベル4水属性。貫通札兼ランク4エクシーズ素材としても優秀。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">海晶乙女ブルークリスタルハート</span>
+            <span class="type-pill pill-lnk">リンク2</span>
+          </div>
+          <p>2026年新規の中継リンク2。墓地のマリンセスLモンスターをリンク先へ蘇生し、リンク3以上の素材になるとデッキからマリンセスカード（《波動》等）を墓地へ送ります。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">海晶乙女トゥルースハート</span>
+            <span class="type-pill pill-lnk">リンク4</span>
+          </div>
+          <p>2026年新規のリンク4エース。連続破壊効果を備え、従来の《アルゴノート》と使い分けることで後攻の突破力と盤面制圧力が飛躍的に高まりました。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">海晶乙女アクア・アルゴノート</span>
+            <span class="type-pill pill-lnk">リンク4</span>
+          </div>
+          <p>相手ターンに自分の水属性と相手カード1枚をバウンスし、さらに相手ターンの魔法・罠発動を装備状態のマリンセスを特殊召喚しながら無効にする守護神。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">海晶乙女の礁湖</span>
+            <span class="type-pill pill-spl">永続魔法</span>
+          </div>
+          <p>2026年新規の永続魔法。《ウルピス》からセットでき、マリンセス展開と儀式召喚を強力にサポートする新エンジン。</p>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-title">【重要コラム】水属性統一と《霊王の波動（ドミナス・インパルス）》</div>
+        <p style="margin-bottom: 8px;">水属性統一テーマならではの強力な誘発適性と縛りの確認です。</p>
+        <ul style="margin-bottom: 0;"><li><strong>《霊王の波動》との完璧な噛み合い</strong>：マリンセスは水属性統一のため、手札から発動した後の「光・地・風属性モンスターの効果を発動できない」制約を一切気にせず《霊王の波動》をフル活用できます。</li>
+          <li><strong>水属性縛り</strong>：《コーラルアネモネ》や《潜逅》などの効果使用後は水属性しか特殊召喚できません。手札誘発（《うらら》《ヴェーラー》等）は場に出さないため問題ありませんが、EXデッキは水属性で固めましょう。</li></ul>
+      </div>
+    </section>
+    <section id="sec-types" class="article-section">
+      <div class="sec-header"><span class="sec-num">03</span><h2>デッキのパターン（構築タイプ比較）</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>構築タイプ</th><th>特徴・強み</th><th>弱点・注意点</th><th>こんな人におすすめ</th></tr></thead>
+          <tbody>            <tr>
+              <td><strong>2026年新規・儀式リンク型（主流）</strong></td>
+              <td>《アズリー》《ウルピス》《リヴァイアサン》をフル投入し、1枚初動15枚＋誘発20枚前後で戦う最新王道型。</td>
+              <td>儀式パーツとリンクパーツの枚数配分に調整が必要。</td>
+              <td>最新マリンセスの最高パワーと安定感を体感したい人</td>
+            </tr>
+            <tr>
+              <td><strong>バハムート・シャーク併用型</strong></td>
+              <td>レベル4水属性（《スプリンガール》等）から《バハムート・シャーク》→《餅カエル》等の妨害を添える。</td>
+              <td>EX枠がタイトになりやすく、水属性リンクの枠を削る必要がある。</td>
+              <td>リンク以外の妨害手段も混ぜて相手を翻弄したい人</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header"><span class="sec-num">04</span><h2>サンプルレシピ（2026年11月新規・儀式リンク型・40枚＋EX15枚）</h2></div>
+      <p>《アズリー》《ウルピス》《リヴァイアサン》で初動を盤石にし、《霊王の波動》を含む大量の手札誘発で環境を戦う構築です。</p>
+      <div class="recipe-grid">
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：モンスター</span><span>25枚</span></div><ul class="recipe-list"><li><span>海晶乙女アズリー</span><span class="qty">×3</span></li>
+            <li><span>海晶乙女ウルピス</span><span class="qty">×3</span></li>
+            <li><span>海晶乙女ブルータン</span><span class="qty">×3</span></li>
+            <li><span>海晶乙女スプリンガール</span><span class="qty">×2</span></li>
+            <li><span>海晶乙女パスカルス</span><span class="qty">×2</span></li>
+            <li><span>海晶乙女シーホース</span><span class="qty">×1</span></li>
+            <li><span>アクア・リヴァイアサン＠マリンセス</span><span class="qty">×3</span></li>
+            <li><span>灰流うらら</span><span class="qty">×2</span></li>
+            <li><span>増殖するG</span><span class="qty">×1</span></li>
+            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
+            <li><span>原始生命態ニビル</span><span class="qty">×2</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：魔法・罠</span><span>15枚</span></div><ul class="recipe-list"><li><span>海晶乙女の礁湖</span><span class="qty">×3</span></li>
+            <li><span>海晶乙女の闘海</span><span class="qty">×1</span></li>
+            <li><span>海晶乙女の潜逅</span><span class="qty">×2</span></li>
+            <li><span>サイバネット・マイニング</span><span class="qty">×2</span></li>
+            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
+            <li><span>海晶乙女波動</span><span class="qty">×1</span></li>
+            <li><span>海晶乙女雪花</span><span class="qty">×1</span></li>
+            <li><span>霊王の波動</span><span class="qty">×3</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div><ul class="recipe-list"><li><span>海晶乙女ブルースラッグ</span><span class="qty">×2</span></li>
+            <li><span>海晶乙女シーエンジェル</span><span class="qty">×1</span></li>
+            <li><span>海晶乙女コーラルアネモネ</span><span class="qty">×2</span></li>
+            <li><span>海晶乙女ブルークリスタルハート</span><span class="qty">×1</span></li>
+            <li><span>海晶乙女クリスタルハート</span><span class="qty">×1</span></li>
+            <li><span>海晶乙女マーブルド・ロック</span><span class="qty">×1</span></li>
+            <li><span>海晶乙女コーラルトライアングル</span><span class="qty">×1</span></li>
+            <li><span>海晶乙女アクア・アルゴノート</span><span class="qty">×1</span></li>
+            <li><span>海晶乙女トゥルースハート</span><span class="qty">×1</span></li>
+            <li><span>海晶乙女グレート・バブル・リーフ</span><span class="qty">×1</span></li>
+            <li><span>スプラッシュ・メイジ</span><span class="qty">×1</span></li>
+            <li><span>バハムート・シャーク</span><span class="qty">×1</span></li>
+            <li><span>FA－ダーク・ナイト・ランサー</span><span class="qty">×1</span></li></ul></div>
+      </div>
+      <h3>採用候補・入れ替え枠</h3>
+      <ul><li><strong>《海晶乙女神流》</strong>：魔法・罠除去と相手ターン儀式召喚を兼ねる新規罠。手札発動も狙えます。</li>
+        <li><strong>《無限泡影》</strong>：《霊王の波動》と合わせて罠誘発を厚くしたい場合の鉄板枠。</li></ul>
+    </section>
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header"><span class="sec-num">05</span><h2>1枚初動展開（基本ルート）</h2></div>
+      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
+      <div class="tab-buttons" role="tablist">        <button class="tab-btn active" data-tab="combo-1" role="tab">海晶乙女アズリー 1枚</button>
+        <button class="tab-btn" data-tab="combo-2" role="tab">ブルータン 1枚</button></div>
+            <div id="combo-1" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：海晶乙女アズリー 1枚</span>
+          <span class="combo-tag">基本リンク4＋波動＆儀式構え</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《海晶乙女アズリー》を通常召喚し、効果でデッキから《海晶乙女ウルピス》を特殊召喚。</li>
+          <li>《ウルピス》の効果でデッキから《海晶乙女の礁湖》（または《闘海》《潜逅》）を直接セット。</li>
+          <li>《アズリー》1体で《ブルースラッグ》をリンク召喚→墓地の《アズリー》回収。《ウルピス》で《シーエンジェル》をリンク召喚し、《潜逅》または《闘海》をサーチ。</li>
+          <li>《コーラルアネモネ》→《ブルークリスタルハート》と繋ぎ、リンク3以上の素材として《海晶乙女波動》を墓地へ落として《マーブルド・ロック》で回収。</li>
+          <li>《海晶乙女アクア・アルゴノート》（または《トゥルースハート》）をリンク召喚し、《闘海》で装備＋手札に《波動》＋儀式妨害を構えてターンエンド。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《海晶乙女アクア・アルゴノート》（魔法・罠無効＋バウンス）＋《海晶乙女の闘海》＋手札《海晶乙女波動》（モンスター無効＋完全耐性付与）＋相手ターン《アクア・リヴァイアサン》儀式召喚＋手札誘発
+        </div>
+      </div>
+      <div id="combo-2" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：海晶乙女ブルータン 1枚</span>
+          <span class="combo-tag">定番安定ルート</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《ブルータン》通常召喚し、デッキから《スプリンガール》（または《ウルピス》）を墓地へ送る。</li>
+          <li>《ブルータン》1体で《ブルースラッグ》をリンク召喚し、墓地のマリンセスを回収＋《ブルータン》のデッキ上3枚めくり効果で追加のマリンセスを確保。</li>
+          <li>《コーラルアネモネ》と《ブルークリスタルハート》を経由してリンク4エースへ着地します。</li>
+        </ol>
+        <div class="endboard">
+          <strong>ポイント：</strong>新規《アズリー》《ウルピス》が引けていない試合でも、従来の《ブルータン》1枚から全く同じ妨害盤面へ到達できます。
+        </div>
+      </div>
+    </section>
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header"><span class="sec-num">06</span><h2>手札誘発の受け方・ケア</h2></div>
+      <p>実戦で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
+            <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：無理にリンク4まで伸ばさず、手札の大量誘発（《霊王の波動》等）と最小限の罠でターンを返す。</strong></p>
+          <ul>
+            <li>デッキの約半分が汎用誘発と初動で構成されているため、Gを受けたら1ドロー以内で止まっても十分耐え切れます。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>原始生命態ニビル のケア</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>《クリスタルハート》経由の完全耐性リンク4か、《海晶乙女波動》の手札発動で耐性を付与する。</strong></p>
+          <ul>
+            <li>《海晶乙女潜逅》を温存しておけば、途中でニビルを踏んでも墓地蘇生から再びリンク3〜4へ立て直せます。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header"><span class="sec-num">07</span><h2>後攻の捲り・ワンキル方針</h2></div>
+      <p>後攻では《アクア・リヴァイアサン＠マリンセス》のバウンスと《海晶乙女トゥルースハート》の連続破壊で盤面をこじ開け、《闘海》の超高打点でワンキルします。</p>
+      <ul><li><strong>《トゥルースハート》の連続破壊</strong>：相手の複数妨害や守備モンスターをまとめて吹き飛ばしながらダイレクトアタックへ繋げます。</li>
+        <li><strong>《闘海》による超打点</strong>：リンク4に3枚装備するだけで攻撃力4000〜5000超えのフィニッシャーが簡単に誕生します。</li></ul>
+    </section>
+  </main>
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+  <footer><p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p></footer>
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+      document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => trigger.parentElement.classList.toggle("open"));
+      });
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+        let currentId = "";
+        sections.forEach((sec) => { if (scrollY >= sec.offsetTop - 90) currentId = sec.id; });
+        if (currentId) {
+          tocLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + currentId));
+        }
+      });
+      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

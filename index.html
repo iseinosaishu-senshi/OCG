@@ -166,6 +166,7 @@
     .tag-link { background: #fdf2f7; color: #c2185b; border: 1px solid #f5bdd5; }
     .tag-fusion { background: #fff4ef; color: #d9480f; border: 1px solid #ffd0bc; }
     .tag-ritual { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+    .tag-pendulum { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
 
     .tag-date {
       margin-left: auto;
@@ -236,7 +237,7 @@
       <span class="site-badge">YU-GI-OH! OCG DECK ARCHIVE</span>
       <h1 class="site-title">遊戯王OCG テーマ解説＆展開アーカイブ</h1>
       <p class="site-desc">
-        環境デッキや人気テーマのキーカード解説、構築パターン、サンプルレシピ、1枚初動展開、手札誘発（G・フワロス・ニビル等）の受け方を1ページで網羅した実戦ガイド集です。
+        最新環境デッキから話題の新規・人気テーマまで、キーカード解説・構築パターン・サンプルレシピ・1枚初動展開・誘発受けを1ページで網羅した実戦ガイド集です。
       </p>
     </div>
   </header>
@@ -248,27 +249,254 @@
           type="search"
           id="searchInput"
           class="search-input"
-          placeholder="テーマ名・キーワードで検索（例：ライゼオル、マリス、青眼、シンクロ、G受け）"
+          placeholder="テーマ名・キーワードで検索（例：アマゾネス、白鴉、エルフェンノーツ、太陽神、シンクロ）"
           aria-label="テーマ名・キーワードで検索"
         />
       </div>
       <div class="filter-row" role="group" aria-label="召喚法フィルター">
         <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="fusion">融合</button>
+        <button class="filter-btn" data-filter="synchro">シンクロ</button>
         <button class="filter-btn" data-filter="xyz">エクシーズ</button>
         <button class="filter-btn" data-filter="link">リンク</button>
-        <button class="filter-btn" data-filter="synchro">シンクロ</button>
-        <button class="filter-btn" data-filter="fusion">融合</button>
         <button class="filter-btn" data-filter="ritual">儀式</button>
+        <button class="filter-btn" data-filter="pendulum">ペンデュラム</button>
       </div>
     </section>
 
     <div class="status-bar">
-      <div>掲載テーマ：<span id="visibleCount" class="count-num">6</span> 件</div>
-      <div>OCG環境デッキ対応</div>
+      <div>掲載テーマ：<span id="visibleCount" class="count-num">16</span> 件</div>
+      <div>2026年OCG最新環境対応</div>
     </div>
 
+    <!-- =========================================================
+         ★記事の順番を変更する方法★
+         下の <a ... class="theme-card"> から </a> までの1ブロックを
+         丸ごと切り取って、並べたい位置（上や下）へ貼り替えるだけで
+         トップページの表示順が変わります。
+         ========================================================= -->
     <section class="theme-grid" id="themeGrid">
-      <!-- 1. ライゼオル -->
+      <!-- 1. アマゾネス・ハーピィ -->
+      <a
+        href="amazoness_harpie_guide.html"
+        class="theme-card"
+        data-category="fusion synchro link"
+        data-keywords="アマゾネス ハーピィ 呪印の舞い 蹴殺の舞い 戦士長 羅刹の陣 救出劇 剣聖 ナチュル・ビースト 地属性 風属性 Tier1 環境"
+      >
+        <div class="card-meta">
+          <span class="tag tag-fusion">融合・S・L</span>
+          <span class="tag">地・風 / 戦士・鳥獣</span>
+          <span class="tag tag-date">環境Tier1</span>
+        </div>
+        <h2 class="card-title">アマゾネス・ハーピィ</h2>
+        <p class="card-excerpt">
+          2026年新規で両テーマが完全合体した環境トップミッドレンジ。17枚の初動と18枚の汎用誘発を両立し、前後に散らした多層妨害で相手を制圧。
+        </p>
+        <div class="card-footer">
+          <span>レシピ・1枚初動・誘発受け</span>
+          <span class="card-link-label">記事を読む →</span>
+        </div>
+      </a>
+
+      <!-- 2. エルフェンノーツ -->
+      <a
+        href="elfen_notes_guide.html"
+        class="theme-card"
+        data-category="synchro pendulum"
+        data-keywords="エルフェンノーツ ルキナ ディーナ フォルトナ レギナ 獄神精 ジュノルド ストリチア ジュノーラ バロネス シンクロ 中央ゾーン Tier2 環境"
+      >
+        <div class="card-meta">
+          <span class="tag tag-synchro">シンクロ</span>
+          <span class="tag">中央ゾーン軸 / 獄神</span>
+          <span class="tag tag-date">環境Tier2</span>
+        </div>
+        <h2 class="card-title">エルフェンノーツ</h2>
+        <p class="card-excerpt">
+          中央メインモンスターゾーンを軸に戦うシンクロテーマ。《レギナ》の相手ターン展開と《ジュノルド》の2ドロー・回収で扱いやすさと強さを両立。
+        </p>
+        <div class="card-footer">
+          <span>レシピ・1枚初動・誘発受け</span>
+          <span class="card-link-label">記事を読む →</span>
+        </div>
+      </a>
+
+      <!-- 3. 白鴉（はくあ） -->
+      <a
+        href="hakua_guide.html"
+        class="theme-card"
+        data-category="fusion synchro"
+        data-keywords="白鴉 はくあ 炎魔 マルト アン ディアベルゼ ザルティス 白鴉の深き森 魔女の幻姿 罪宝 アザミナ 幻想魔族 新テーマ"
+      >
+        <div class="card-meta">
+          <span class="tag tag-fusion">融合・シンクロ</span>
+          <span class="tag">幻想魔族・罪宝連携</span>
+          <span class="tag tag-date">2026新テーマ</span>
+        </div>
+        <h2 class="card-title">白鴉（はくあ）</h2>
+        <p class="card-excerpt">
+          『IMMORTAL PHOENIX』登場の罪宝連動テーマ。EX融合罠《白鴉の魔女の幻姿》と《ディアベルゼ》の大量バウンスで破壊耐性持ちも一掃。
+        </p>
+        <div class="card-footer">
+          <span>レシピ・1枚初動・誘発受け</span>
+          <span class="card-link-label">記事を読む →</span>
+        </div>
+      </a>
+
+      <!-- 4. 暗黒の太陽神（太陽神） -->
+      <a
+        href="dark_sun_god_guide.html"
+        class="theme-card"
+        data-category="fusion"
+        data-keywords="暗黒の太陽神 太陽神 ラーの翼神竜 闇マリク 闇へ誘う太陽神 不死なる太陽神 ヘルポエマー マキュラ 神・スライム 神属性 幻神獣族 融合"
+      >
+        <div class="card-meta">
+          <span class="tag tag-fusion">融合・神属性</span>
+          <span class="tag">幻神獣族 / 闇マリク</span>
+          <span class="tag tag-date">2026新テーマ</span>
+        </div>
+        <h2 class="card-title">暗黒の太陽神（太陽神）</h2>
+        <p class="card-excerpt">
+          闇マリク＆《ラーの翼神竜》が本格テーマ化。完全耐性＆強制墓地送りの《暗黒の太陽神－ラーの翼神竜》とドミナス罠の好相性を徹底解説。
+        </p>
+        <div class="card-footer">
+          <span>レシピ・1枚初動・誘発受け</span>
+          <span class="card-link-label">記事を読む →</span>
+        </div>
+      </a>
+
+      <!-- 5. 獄神（Power Patron） -->
+      <a
+        href="gokushin_guide.html"
+        class="theme-card"
+        data-category="pendulum xyz synchro"
+        data-keywords="獄神 Power Patron ヴィードリウム ネルヴェド ゼグレド ジュノルド テルミナス ヴィードリア ジュノーラ ユピテル ヴァルドラス ペンデュラム ランク10"
+      >
+        <div class="card-meta">
+          <span class="tag tag-pendulum">ペンデュラム</span>
+          <span class="tag">闇属性 / レベル10軸</span>
+          <span class="tag tag-date">2026新テーマ</span>
+        </div>
+        <h2 class="card-title">獄神（Power Patron）</h2>
+        <p class="card-excerpt">
+          アルトメギア・ドゥームズ・エルフェンノーツを束ねる大型Pテーマ。《テルミナス》1枚からのEX表側ループとランク10《ヴァルドラス》展開を解説。
+        </p>
+        <div class="card-footer">
+          <span>レシピ・1枚初動・誘発受け</span>
+          <span class="card-link-label">記事を読む →</span>
+        </div>
+      </a>
+
+      <!-- 6. マリンセス -->
+      <a
+        href="marincess_guide.html"
+        class="theme-card"
+        data-category="link ritual"
+        data-keywords="マリンセス 海晶乙女 アズリー ウルピス リヴァイアサン 礁湖 ブルークリスタルハート トゥルースハート アルゴノート 闘海 波動 霊王の波動 水属性 サイバース リンク 儀式"
+      >
+        <div class="card-meta">
+          <span class="tag tag-link">リンク・儀式</span>
+          <span class="tag">水属性・サイバース族</span>
+          <span class="tag tag-date">2026新規強化</span>
+        </div>
+        <h2 class="card-title">マリンセス（海晶乙女）</h2>
+        <p class="card-excerpt">
+          2026年11月の新規7枚で「リンク＋相手ターン儀式召喚」を獲得。《アズリー》1枚初動と20枚前後の手札誘発（《霊王の波動》等）で戦う実力派。
+        </p>
+        <div class="card-footer">
+          <span>レシピ・1枚初動・誘発受け</span>
+          <span class="card-link-label">記事を読む →</span>
+        </div>
+      </a>
+
+      <!-- 7. 三幻魔 -->
+      <a
+        href="sacred_beasts_guide.html"
+        class="theme-card"
+        data-category="fusion link"
+        data-keywords="三幻魔 ハモン ラビエル ウリア 罪禍 無窮 劫火 殉教者 操世者 混沌の三幻魔 三幻魔解放 霹靂 合殺 失楽園 超雷龍 神鳴り 融合"
+      >
+        <div class="card-meta">
+          <span class="tag tag-fusion">融合・リンク</span>
+          <span class="tag">レベル10 / 超雷龍軸</span>
+          <span class="tag tag-date">2026新規強化</span>
+        </div>
+        <h2 class="card-title">三幻魔（2026年新規対応）</h2>
+        <p class="card-excerpt">
+          新規リメイク三幻魔3種と《三幻魔解放》《混沌の三幻魔》で劇的進化。雷族シナジーからの《超雷龍》着地と《失楽園》2ドロー展開を網羅。
+        </p>
+        <div class="card-footer">
+          <span>レシピ・1枚初動・誘発受け</span>
+          <span class="card-link-label">記事を読む →</span>
+        </div>
+      </a>
+
+      <!-- 8. 白き森 -->
+      <a
+        href="white_forest_guide.html"
+        class="theme-card"
+        data-category="synchro fusion"
+        data-keywords="白き森 アステーリャ リゼット 聖徒リゼット シルヴィ ルシエラ シルウィア 妖魔ディアベル いいつたえ わざわいなり アザミナ 罪宝 シンクロ 融合 魔法使い 幻想魔族"
+      >
+        <div class="card-meta">
+          <span class="tag tag-synchro">シンクロ・融合</span>
+          <span class="tag">光 / 魔法使い・幻想魔</span>
+          <span class="tag tag-date">実力テーマ</span>
+        </div>
+        <h2 class="card-title">白き森（アザミナ・罪宝軸）</h2>
+        <p class="card-excerpt">
+          魔法・罠コストの再セット効果で実質ノーコスト展開を行うテクニカルテーマ。《背信聖徒シルヴィア》＋相手ターン《シルウィア》全体裏側化を詳説。
+        </p>
+        <div class="card-footer">
+          <span>レシピ・1枚初動・誘発受け</span>
+          <span class="card-link-label">記事を読む →</span>
+        </div>
+      </a>
+
+      <!-- 9. ユベル -->
+      <a
+        href="yubel_guide.html"
+        class="theme-card"
+        data-category="fusion link"
+        data-keywords="ユベル Yubel スピリット・オブ・ユベル ロータス ファントム・オブ・ユベル ナイトメア・スローン ナイトメア・ペイン デモンスミス 破械 悪魔族 融合 リンク"
+      >
+        <div class="card-meta">
+          <span class="tag tag-fusion">融合・リンク</span>
+          <span class="tag">闇属性・悪魔族</span>
+          <span class="tag tag-date">実力テーマ</span>
+        </div>
+        <h2 class="card-title">ユベル（デモンスミス・破械軸）</h2>
+        <p class="card-excerpt">
+          《ファントム・オブ・ユベル》の効果書き換えによるニビルケアと、破械・デモンスミスの悪魔族多層盤面、《ナイトメア・ペイン》反射ワンキルを解説。
+        </p>
+        <div class="card-footer">
+          <span>レシピ・1枚初動・誘発受け</span>
+          <span class="card-link-label">記事を読む →</span>
+        </div>
+      </a>
+
+      <!-- 10. 天盃龍 -->
+      <a
+        href="tenpai_dragon_guide.html"
+        class="theme-card"
+        data-category="synchro"
+        data-keywords="天盃龍 てんぱいりゅう パイドラ チュンドラ ファドラ 幻禄 燦幻荘 燦幻開門 バイデント トランセンド ドラギオン 後攻ワンキル 炎属性 ドラゴン族 シンクロ"
+      >
+        <div class="card-meta">
+          <span class="tag tag-synchro">シンクロ</span>
+          <span class="tag">炎・ドラゴン / 後攻特化</span>
+          <span class="tag tag-date">後攻最強</span>
+        </div>
+        <h2 class="card-title">天盃龍（後攻ワンキル特化）</h2>
+        <p class="card-excerpt">
+          大量の捲り札・誘発で盤面を解体し、バトルフェイズ中の連続シンクロで30000超えダメージを叩き出す後攻特化テーマ。ダメステのルールも解説。
+        </p>
+        <div class="card-footer">
+          <span>レシピ・1枚初動・誘発受け</span>
+          <span class="card-link-label">記事を読む →</span>
+        </div>
+      </a>
+
+      <!-- 11. ライゼオル -->
       <a
         href="ryzeal_guide.html"
         class="theme-card"
@@ -278,7 +506,7 @@
         <div class="card-meta">
           <span class="tag tag-xyz">エクシーズ</span>
           <span class="tag">炎・光 / ランク4</span>
-          <span class="tag tag-date">環境トップ</span>
+          <span class="tag tag-date">環境常連</span>
         </div>
         <h2 class="card-title">ライゼオル（Ryzeal）</h2>
         <p class="card-excerpt">
@@ -290,7 +518,7 @@
         </div>
       </a>
 
-      <!-- 2. M∀LICE（マリス） -->
+      <!-- 12. M∀LICE（マリス） -->
       <a
         href="maliss_guide.html"
         class="theme-card"
@@ -300,7 +528,7 @@
         <div class="card-meta">
           <span class="tag tag-link">リンク</span>
           <span class="tag">闇属性・サイバース族</span>
-          <span class="tag tag-date">環境トップ</span>
+          <span class="tag tag-date">環境常連</span>
         </div>
         <h2 class="card-title">M∀LICE（マリス）</h2>
         <p class="card-excerpt">
@@ -312,7 +540,7 @@
         </div>
       </a>
 
-      <!-- 3. 原石青眼（ブルーアイズ） -->
+      <!-- 13. 原石青眼（ブルーアイズ） -->
       <a
         href="blue_eyes_guide.html"
         class="theme-card"
@@ -334,7 +562,7 @@
         </div>
       </a>
 
-      <!-- 4. スネークアイ -->
+      <!-- 14. スネークアイ -->
       <a
         href="snake_eye_guide.html"
         class="theme-card"
@@ -356,7 +584,7 @@
         </div>
       </a>
 
-      <!-- 5. 粛声 -->
+      <!-- 15. 粛声 -->
       <a
         href="voiceless_voice_guide.html"
         class="theme-card"
@@ -378,7 +606,7 @@
         </div>
       </a>
 
-      <!-- 6. レッド・デーモンズ・ドラゴン -->
+      <!-- 16. レッド・デーモンズ・ドラゴン -->
       <a
         href="red_dragon_archfiend_guide.html"
         class="theme-card"
@@ -399,29 +627,6 @@
           <span class="card-link-label">記事を読む →</span>
         </div>
       </a>
-
-      <!-- ▼ 新しいテーマ記事を追加する時はここからコピー ▼
-      <a
-        href="example_theme_guide.html"
-        class="theme-card"
-        data-category="fusion"
-        data-keywords="テーマ名 召喚法 種族 属性 関連カード名"
-      >
-        <div class="card-meta">
-          <span class="tag tag-fusion">融合</span>
-          <span class="tag">属性・種族</span>
-          <span class="tag tag-date">NEW</span>
-        </div>
-        <h2 class="card-title">新しいテーマ名</h2>
-        <p class="card-excerpt">
-          ここにテーマの特徴、強み、記事内で解説している内容の要約を2〜3行で記載します。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-      ▲ ここまでコピー ▲ -->
     </section>
 
     <div id="emptyState" class="empty-state">

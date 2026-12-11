@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】獄神（Power Patron）完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --accent: #6d28d9;
+      --accent-dark: #4c1d95;
+      --accent-soft: #f5f3ff;
+      --accent-border: #ddd6fe;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-bar { background: var(--black); color: #fff; padding: 10px 20px; font-size: 13px; border-bottom: 1px solid #2b2d33; }
+    .top-bar-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .top-bar a { color: #d6dbe2; font-weight: 700; }
+    .top-bar a:hover { color: #fff; }
+    .hero { background: var(--black); color: #fff; border-bottom: 4px solid var(--accent); padding: 40px 20px 36px; }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-dark { background: #272a30; color: #e2e5ea; }
+    .hero h1 { font-size: clamp(24px, 4.2vw, 38px); font-weight: 900; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
+    .toc-nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); }
+    .toc-inner { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link { white-space: nowrap; padding: 12px 12px; font-size: 13px; font-weight: 700; color: var(--text-muted); border-bottom: 3px solid transparent; transition: color 0.18s, border-color 0.18s; }
+    .toc-link:hover { color: var(--black); text-decoration: none; }
+    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    section.article-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; margin-bottom: 28px; box-shadow: var(--shadow); scroll-margin-top: 64px; }
+    .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--black); }
+    .sec-num { background: var(--accent); color: #fff; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; }
+    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
+    h3 { font-size: 17px; font-weight: 800; color: var(--black); margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .box-pros { border-top: 3px solid var(--accent); }
+    .box-cons { border-top: 3px solid var(--black); }
+    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+    .card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card-item { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
+    .card-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
+    .type-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
+    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
+    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .pill-pen { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+    .callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 18px 20px; margin-top: 20px; }
+    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--black); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .recipe-box-head { background: var(--black); color: #fff; padding: 10px 14px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
+    .recipe-box-head.ex { background: var(--accent); }
+    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
+    .recipe-list li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eaedf1; margin: 0; }
+    .recipe-list li:last-child { border-bottom: none; }
+    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.18s; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel { display: none; border: 1px solid var(--border); border-radius: 10px; padding: 20px; background: #fcfcfd; }
+    .tab-panel.active { display: block; }
+    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
+    .combo-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--black); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .endboard { margin-top: 16px; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; border: 1px solid var(--accent-border); font-size: 14px; }
+    .accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; background: #fff; }
+    .accordion-trigger { width: 100%; text-align: left; background: var(--bg); border: none; padding: 15px 18px; font-size: 15px; font-weight: 800; font-family: inherit; color: var(--black); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .accordion-trigger:hover { background: #eef0f4; }
+    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content { display: none; padding: 16px 18px; border-top: 1px solid var(--border); font-size: 14.5px; }
+    .accordion-item.open .accordion-content { display: block; }
+    .back-to-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: #fff; border: 2px solid var(--accent); font-size: 18px; font-weight: 900; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+    footer { text-align: center; padding: 28px 20px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
+    @media (max-width: 640px) { section.article-section { padding: 20px 16px; } .hero { padding: 28px 16px 24px; } .container { padding: 20px 12px 64px; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG テーマ解説</span>
+    </div>
+  </div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-accent">2026年新規テーマ</span>
+        <span class="badge badge-dark">ペンデュラム・融合・S・X</span>
+        <span class="badge badge-dark">闇属性 / レベル10軸</span>
+      </div>
+      <h1>獄神（Power Patron）完全解説</h1>
+      <p>2026年『BLAZING DOMINION』で本格テーマ化した大型ペンデュラムテーマ。《アルトメギア》《ドゥームズ》《エルフェンノーツ》の3テーマを束ね、圧倒的な手数とランク10・P召喚で盤面を蹂躙します。</p>
+    </div>
+  </header>
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+  <main class="container">
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header"><span class="sec-num">01</span><h2>テーマの紹介</h2></div>
+      <p><strong>「獄神（Power Patron）」</strong>は、長編ストーリーテーマである《アルトメギア》《ドゥームズ》《エルフェンノーツ》を裏で繋ぐレベル10・闇属性ペンデュラムテーマです。</p>
+      <p>《絶解なる獄神門－テルミナス》と《混絶獄神ヴィードリウム》を起点に、EXデッキへ表側で加わった際に発動するサーチ・回収効果を連鎖させ、ペンデュラム召喚やランク10エクシーズ《終戒超獸－ヴァルドラス》、さらには各ストーリーテーマの切り札（《調獄神ジュノーラ》《壊獄神ユピテル》等）を自在に呼び出します。</p>
+      <div class="grid-2">
+        <div class="box box-pros"><div class="box-title">強み（メリット）</div><ul><li>《絶解なる獄神門－テルミナス》1枚から凄まじいアドバンテージと手数を生み出せる</li>
+            <li>《獄神影精－ジュノルド》の2ドローや《獄神影機－ゼグレド》の破壊除去など、P効果の質が極めて高い</li>
+            <li>レベル10モンスターが自然と並ぶため、《ヴァルドラス》や《グスタフ・マックス》等の強力ランク10へ直結</li>
+            <li>3大ストーリーテーマとの高い拡張性を持ち、環境や規制に合わせて自由に組み替え可能</li></ul></div>
+        <div class="box box-cons"><div class="box-title">弱み（課題）</div><ul><li>テキストが長く、Pスケール管理とEX表側回収の手順が複雑でプレイング難度が高い</li>
+            <li>単発の無効系誘発を複数当てられると展開が止まりやすい</li>
+            <li>《絶解なる獄神門－テルミナス》等の攻撃制限デメリットを把握してリーサルを組む必要がある</li></ul></div>
+      </div>
+    </section>
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header"><span class="sec-num">02</span><h2>各キーカード紹介＆注意点</h2></div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">混絶獄神ヴィードリウム</span>
+            <span class="type-pill pill-pen">ペンデュラム</span>
+          </div>
+          <p>獄神展開の要となる上スケールPモンスター。P効果で自身を破壊しつつ墓地の獄神を蘇生し、さらにEXへ表側で加わった際に獄神カードをサーチします。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">獄神影獣－ネルヴェド</span>
+            <span class="type-pill pill-pen">ペンデュラム</span>
+          </div>
+          <p>ルール上「アルトメギア」としても扱うレベル10・スケール1の獄神Pモンスター。展開の起点兼《神芸なる知恵の乙女》のリリース要員。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">獄神影機－ゼグレド</span>
+            <span class="type-pill pill-pen">ペンデュラム</span>
+          </div>
+          <p>ルール上「ドゥームズ」としても扱う獄神Pモンスター。EXへ加わると獄神・ドゥームズ魔法罠をサーチし、P効果で場のカード1枚を破壊する突破の要。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">獄神影精－ジュノルド</span>
+            <span class="type-pill pill-pen">ペンデュラム</span>
+          </div>
+          <p>ルール上「エルフェンノーツ」としても扱う獄神Pモンスター。P効果で2ドロー1捨て、EXへ加わると墓地・EXから獄神・エルフェンノーツを回収する最強のリソース源。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">絶解なる獄神門－テルミナス</span>
+            <span class="type-pill pill-spl">通常魔法</span>
+          </div>
+          <p>デッキから獄神モンスターを墓地へ送りつつ別の獄神をサーチする最強の1枚初動。《ネルヴェド》落とし＋《ヴィードリウム》サーチからフル展開へ入ります。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">絶無なる獄神界－ヴィードリア</span>
+            <span class="type-pill pill-spl">フィールド魔法</span>
+          </div>
+          <p>手札1枚を裏側除外してEXデッキの獄神を見せ、対応する獄神を呼び出すフィールド魔法。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">調獄神ジュノーラ</span>
+            <span class="type-pill pill-syn">シンクロ Lv10</span>
+          </div>
+          <p>S召喚時に相手フィールドの表側表示カードすべての効果を無効化する制圧・捲りの切り札。《ジュノルド》の効果で直接S召喚扱いで出すことも可能。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">壊獄神ユピテル</span>
+            <span class="type-pill pill-xyz">エクシーズ ランク10</span>
+          </div>
+          <p>ドゥームズ＆獄神の大型Xモンスター。圧倒的な打点と除去能力でフィニッシャーを務めます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">終戒超獸－ヴァルドラス</span>
+            <span class="type-pill pill-xyz">エクシーズ ランク10</span>
+          </div>
+          <p>レベル10が2体並ぶ獄神の最強汎用着地点。万能無効＋破壊効果で先攻制圧と後攻捲りの両方を支えます。</p>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-title">【重要コラム】EXデッキ表側送りの連鎖と《軌跡の魔術師》</div>
+        <p style="margin-bottom: 8px;">獄神を回すコツは「自壊→EX表側送り→サーチ/回収→P召喚」のループです。</p>
+        <ul style="margin-bottom: 0;"><li><strong>《軌跡の魔術師》の活用</strong>：Pモンスター2体から《軌跡の魔術師》をリンク召喚し、足りないスケール（《ジュノルド》や《ヴィードリウム》）を揃えてからEXデッキのレベル10獄神たちを一斉にP召喚します。</li>
+          <li><strong>ドロー系誘発への強気プラン</strong>：手数と捲り性能が非常に高いため、ドロー系誘発を撃たれても《ジュノルド》の2ドローやコンパクトなランク10着地で主導権を渡しません。</li></ul>
+      </div>
+    </section>
+    <section id="sec-types" class="article-section">
+      <div class="sec-header"><span class="sec-num">03</span><h2>デッキのパターン（構築タイプ比較）</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>構築タイプ</th><th>特徴・強み</th><th>弱点・注意点</th><th>こんな人におすすめ</th></tr></thead>
+          <tbody>            <tr>
+              <td><strong>純獄神（ランク10・P召喚軸）</strong></td>
+              <td>《テルミナス》と《ヴィードリア》から3種の影獄神をフル活用し、ランク10《ヴァルドラス》とP展開で押し切る。</td>
+              <td>単発無効系を複数もらうと止まりやすい。</td>
+              <td>複雑なP展開と圧倒的な手数を楽しみたい人</td>
+            </tr>
+            <tr>
+              <td><strong>獄神ドゥームズ型</strong></td>
+              <td>《ゼグレド》と《ドゥームズ》の破壊ギミックを合わせ、盤面破壊と展開を同時に行う攻撃的構築。</td>
+              <td>メイン枠がやや圧迫され誘発スロットが狭まる。</td>
+              <td>後攻の捲り性能と破壊コンボを重視する人</td>
+            </tr>
+            <tr>
+              <td><strong>獄神エルフェンノーツ型</strong></td>
+              <td>《ジュノルド》の2ドロー・回収をエルフェンノーツのシンクロ盤面へ組み込み、G受けとリソース力を強化。</td>
+              <td>獄神単体の派手なP召喚よりシンクロ主体になる。</td>
+              <td>安定感と大会向けの勝率を求める人</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header"><span class="sec-num">04</span><h2>サンプルレシピ（純獄神・P召喚＆ランク10軸・40枚＋EX15枚）</h2></div>
+      <p>《テルミナス》《ヴィードリア》《無垢なる者 メディウス》から安定して獄神ループへ入る構築です。</p>
+      <div class="recipe-grid">
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：モンスター</span><span>25枚</span></div><ul class="recipe-list"><li><span>混絶獄神ヴィードリウム</span><span class="qty">×3</span></li>
+            <li><span>獄神影獣－ネルヴェド</span><span class="qty">×3</span></li>
+            <li><span>獄神影機－ゼグレド</span><span class="qty">×3</span></li>
+            <li><span>獄神影精－ジュノルド</span><span class="qty">×3</span></li>
+            <li><span>無垢なる者 メディウス</span><span class="qty">×3</span></li>
+            <li><span>神芸なる知恵の乙女</span><span class="qty">×1</span></li>
+            <li><span>灰流うらら</span><span class="qty">×2</span></li>
+            <li><span>増殖するG</span><span class="qty">×1</span></li>
+            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
+            <li><span>エフェクト・ヴェーラー</span><span class="qty">×2</span></li>
+            <li><span>原始生命態ニビル</span><span class="qty">×1</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：魔法・罠</span><span>15枚</span></div><ul class="recipe-list"><li><span>絶解なる獄神門－テルミナス</span><span class="qty">×3</span></li>
+            <li><span>絶無なる獄神界－ヴィードリア</span><span class="qty">×3</span></li>
+            <li><span>無垢なる予幻視</span><span class="qty">×3</span></li>
+            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
+            <li><span>三戦の才</span><span class="qty">×1</span></li>
+            <li><span>無限泡影</span><span class="qty">×3</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div><ul class="recipe-list"><li><span>調獄神ジュノーラ</span><span class="qty">×1</span></li>
+            <li><span>壊獄神ユピテル</span><span class="qty">×1</span></li>
+            <li><span>終戒超獸－ヴァルドラス</span><span class="qty">×2</span></li>
+            <li><span>超弩級砲塔列車グスタフ・マックス</span><span class="qty">×1</span></li>
+            <li><span>超弩級砲塔列車ジャガーノート・リーベ</span><span class="qty">×1</span></li>
+            <li><span>天霆號アーゼウス</span><span class="qty">×1</span></li>
+            <li><span>ヘビーメタルフォーゼ・エレクトラム</span><span class="qty">×1</span></li>
+            <li><span>軌跡の魔術師</span><span class="qty">×2</span></li>
+            <li><span>奇跡の魔導剣士</span><span class="qty">×1</span></li>
+            <li><span>I：Pマスカレーナ</span><span class="qty">×1</span></li>
+            <li><span>S：Pリトルナイト</span><span class="qty">×1</span></li>
+            <li><span>召命の神弓－アポロウーサ</span><span class="qty">×1</span></li>
+            <li><span>アクセスコード・トーカー</span><span class="qty">×1</span></li></ul></div>
+      </div>
+      <h3>採用候補・入れ替え枠</h3>
+      <ul><li><strong>《アストログラフ・マジシャン》</strong>：獄神の自壊効果に反応して特殊召喚＆同名サーチを行えるペンデュラム最強の相棒。</li>
+        <li><strong>《覇王龍の魂》や《ドゥームズ》出張セット</strong>：環境に応じて妨害の質を自在に変えられます。</li></ul>
+    </section>
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header"><span class="sec-num">05</span><h2>1枚初動展開（基本ルート）</h2></div>
+      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
+      <div class="tab-buttons" role="tablist">        <button class="tab-btn active" data-tab="combo-1" role="tab">テルミナス 1枚</button>
+        <button class="tab-btn" data-tab="combo-2" role="tab">ヴィードリア＋手札1枚</button></div>
+            <div id="combo-1" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：絶解なる獄神門－テルミナス 1枚</span>
+          <span class="combo-tag">基本ランク10＆P展開</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《絶解なる獄神門－テルミナス》を発動し、デッキから《獄神影獣－ネルヴェド》を墓地へ送り《混絶獄神ヴィードリウム》をサーチ。</li>
+          <li>《ヴィードリウム》をPスケールに発動し、P効果で自身を破壊して墓地の《ネルヴェド》を蘇生。EXへ表側で加わった《ヴィードリウム》効果で《獄神影精－ジュノルド》（または魔法）をサーチ。</li>
+          <li>《ジュノルド》や《メディウス》を絡めて《軌跡の魔術師》をリンク召喚し、上下スケールを揃えてEXデッキからレベル10獄神たちを一斉P召喚。</li>
+          <li>レベル10×2で《終戒超獸－ヴァルドラス》をX召喚し、余剰リンク値で《アポロウーサ》や《I：Pマスカレーナ》を並べます。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《終戒超獸－ヴァルドラス》（万能無効＋破壊）＋《アポロウーサ》（または《マスカレーナ》）＋《ジュノルド》による2ドローで引き込んだ手札誘発
+        </div>
+      </div>
+      <div id="combo-2" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：絶無なる獄神界－ヴィードリア＋手札1枚</span>
+          <span class="combo-tag">EX参照初動</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《絶無なる獄神界－ヴィードリア》を発動し、手札1枚を裏側除外してEXデッキの《調獄神ジュノーラ》または《壊獄神ユピテル》を見せ、対応する《ジュノルド》や《ゼグレド》を呼び出す。</li>
+          <li>呼び出した獄神のEX送り効果で《テルミナス》へアクセスし、上記ルートへ合流します。</li>
+        </ol>
+        <div class="endboard">
+          <strong>ポイント：</strong>《テルミナス》を素引きしていなくても《ヴィードリア》から確実に獄神ループへ接続できます。
+        </div>
+      </div>
+    </section>
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header"><span class="sec-num">06</span><h2>手札誘発の受け方・ケア</h2></div>
+      <p>実戦で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
+            <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：《ジュノルド》の2ドローで誘発を引き込みつつ、最小限の特殊召喚で《ヴァルドラス》や《ジュノーラ》に着地する。</strong></p>
+          <ul>
+            <li>《ジュノルド》のモンスター効果ならデッキ上3枚裏側除外だけで即座に《調獄神ジュノーラ》を着地でき、少ないドローで高い圧力をかけられます。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>灰流うらら / 無限泡影 の貫通</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>《テルミナス》《ヴィードリア》《メディウス》の複数初動で誘発を踏み越える。</strong></p>
+          <ul>
+            <li>《ゼグレド》の破壊効果に相手が破壊でチェーンしてもEX表側送り時のサーチが起動するため、非常にいやらしい攻め方が可能です。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header"><span class="sec-num">07</span><h2>後攻の捲り・ワンキル方針</h2></div>
+      <p>後攻では《ゼグレド》のスケール破壊、《調獄神ジュノーラ》の相手盤面全無効、そして《ヴァルドラス》→《アーゼウス》や《ジャガーノート・リーベ》の超打点で一気に捲ります。</p>
+      <ul><li><strong>《調獄神ジュノーラ》の全体無効</strong>：着地するだけで相手フィールドの表側表示カードすべての効果を無力化します。</li>
+        <li><strong>ランク10列車ワンキル</strong>：《グスタフ・マックス》（2000バーン）→《ジャガーノート・リーベ》（ATK6000連続攻撃）で簡単にゲームを終わらせられます。</li></ul>
+    </section>
+  </main>
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+  <footer><p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p></footer>
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+      document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => trigger.parentElement.classList.toggle("open"));
+      });
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+        let currentId = "";
+        sections.forEach((sec) => { if (scrollY >= sec.offsetTop - 90) currentId = sec.id; });
+        if (currentId) {
+          tocLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + currentId));
+        }
+      });
+      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

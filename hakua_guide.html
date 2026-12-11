@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】白鴉（はくあ）完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --accent: #475569;
+      --accent-dark: #1e293b;
+      --accent-soft: #f1f5f9;
+      --accent-border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-bar { background: var(--black); color: #fff; padding: 10px 20px; font-size: 13px; border-bottom: 1px solid #2b2d33; }
+    .top-bar-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .top-bar a { color: #d6dbe2; font-weight: 700; }
+    .top-bar a:hover { color: #fff; }
+    .hero { background: var(--black); color: #fff; border-bottom: 4px solid var(--accent); padding: 40px 20px 36px; }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-dark { background: #272a30; color: #e2e5ea; }
+    .hero h1 { font-size: clamp(24px, 4.2vw, 38px); font-weight: 900; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
+    .toc-nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); }
+    .toc-inner { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link { white-space: nowrap; padding: 12px 12px; font-size: 13px; font-weight: 700; color: var(--text-muted); border-bottom: 3px solid transparent; transition: color 0.18s, border-color 0.18s; }
+    .toc-link:hover { color: var(--black); text-decoration: none; }
+    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    section.article-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; margin-bottom: 28px; box-shadow: var(--shadow); scroll-margin-top: 64px; }
+    .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--black); }
+    .sec-num { background: var(--accent); color: #fff; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; }
+    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
+    h3 { font-size: 17px; font-weight: 800; color: var(--black); margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .box-pros { border-top: 3px solid var(--accent); }
+    .box-cons { border-top: 3px solid var(--black); }
+    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+    .card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card-item { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
+    .card-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
+    .type-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
+    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
+    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .pill-pen { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+    .callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 18px 20px; margin-top: 20px; }
+    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--black); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .recipe-box-head { background: var(--black); color: #fff; padding: 10px 14px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
+    .recipe-box-head.ex { background: var(--accent); }
+    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
+    .recipe-list li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eaedf1; margin: 0; }
+    .recipe-list li:last-child { border-bottom: none; }
+    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.18s; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel { display: none; border: 1px solid var(--border); border-radius: 10px; padding: 20px; background: #fcfcfd; }
+    .tab-panel.active { display: block; }
+    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
+    .combo-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--black); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .endboard { margin-top: 16px; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; border: 1px solid var(--accent-border); font-size: 14px; }
+    .accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; background: #fff; }
+    .accordion-trigger { width: 100%; text-align: left; background: var(--bg); border: none; padding: 15px 18px; font-size: 15px; font-weight: 800; font-family: inherit; color: var(--black); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .accordion-trigger:hover { background: #eef0f4; }
+    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content { display: none; padding: 16px 18px; border-top: 1px solid var(--border); font-size: 14.5px; }
+    .accordion-item.open .accordion-content { display: block; }
+    .back-to-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: #fff; border: 2px solid var(--accent); font-size: 18px; font-weight: 900; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+    footer { text-align: center; padding: 28px 20px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
+    @media (max-width: 640px) { section.article-section { padding: 20px 16px; } .hero { padding: 28px 16px 24px; } .container { padding: 20px 12px 64px; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG テーマ解説</span>
+    </div>
+  </div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-accent">2026年最新テーマ</span>
+        <span class="badge badge-dark">融合・シンクロ</span>
+        <span class="badge badge-dark">幻想魔族・炎族 / 罪宝連携</span>
+      </div>
+      <h1>白鴉（はくあ）完全解説</h1>
+      <p>2026年10月『IMMORTAL PHOENIX』で登場した「罪宝」と繋がる幻想魔族テーマ。EXデッキ融合罠《白鴉の魔女の幻姿》と《白鴉の森の女主人ディアベルゼ》の大量バウンスで相手盤面を制圧します。</p>
+    </div>
+  </header>
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+  <main class="container">
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header"><span class="sec-num">01</span><h2>テーマの紹介</h2></div>
+      <p><strong>「白鴉（はくあ）」</strong>は、幻想魔族のチューナー・融合・シンクロモンスターと、レベル1・炎属性の《白鴉の森の炎魔》を軸に、「罪宝」や「アザミナ」「白き森」と強力に連動するテーマです。</p>
+      <p>最大の特徴は、自分のモンスターを永続魔法ゾーンへ置いて再利用するトリッキーな動きと、EXデッキのモンスターを直接融合素材にできる通常罠《白鴉の魔女の幻姿》による相手ターン妨害にあります。</p>
+      <div class="grid-2">
+        <div class="box box-pros"><div class="box-title">強み（メリット）</div><ul><li>《白鴉の森の炎魔》がレベル1・炎属性のため、《原罪宝－スネークアイ》や《黒魔女ディアベルスター》とシームレスに繋がる</li>
+            <li>《白鴉の魔女の幻姿》で相手ターンにEX融合を行い、《聖アザミナ》や《ディアベルゼ》を奇襲着地できる</li>
+            <li>《白鴉の森の女主人ディアベルゼ》の複数枚バウンスにより、破壊耐性持ちにも強い</li>
+            <li>「アザミナ」「白き森」「アシュトラ」など複数テーマとの拡張性が極めて高い</li></ul></div>
+        <div class="box box-cons"><div class="box-title">弱み（課題）</div><ul><li>《白鴉の魔女の幻姿》発動後は幻想魔族以外の手札・墓地モンスター効果が使えなくなる</li>
+            <li>魔法＆罠ゾーンの圧迫が激しく、配置管理に慣れが必要</li>
+            <li>墓地・サーチ封じ（《ドロール＆ロックバード》等）に対するケア手順を覚える必要がある</li></ul></div>
+      </div>
+    </section>
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header"><span class="sec-num">02</span><h2>各キーカード紹介＆注意点</h2></div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">白鴉の森の炎魔</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>場に白鴉カードがあれば自己特殊召喚し、白鴉魔法・罠か「罪宝」カードをサーチする最強の架け橋。魔法＆罠ゾーンの白鴉やレベル7・8モンスターを場に出す効果も優秀。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">白鴉の騎士マルト</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>手札・場のカード1枚を墓地へ送って展開・サーチへ繋ぐ幻想魔族の下級軸。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">白鴉の騎士アン</span>
+            <span class="type-pill pill-mon">チューナー</span>
+          </div>
+          <p>手札から見せて別の白鴉モンスターを特殊召喚できるレベル4幻想魔族チューナー。自分・相手メインフェイズの補助効果も備える。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">白鴉の深き森</span>
+            <span class="type-pill pill-spl">フィールド魔法</span>
+          </div>
+          <p>発動時に白鴉モンスター（主に《炎魔》）をサーチ。自身が白鴉カードのためそのまま《炎魔》を特殊召喚でき、エンドフェイズに《白鴉の魔女の幻姿》をセット可能。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">白鴉の森の女主人ディアベルゼ</span>
+            <span class="type-pill pill-fus">融合 Lv8</span>
+          </div>
+          <p>特殊召喚時に自陣モンスターを永続魔法ゾーンへ置き、自分の魔法・罠カードの数まで場のカードを手札に戻す切り札。打点も魔法・罠の数×700アップ。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">白鴉の騎士ザルティス</span>
+            <span class="type-pill pill-syn">シンクロ Lv5</span>
+          </div>
+          <p>特殊召喚時に魔法・罠を2枚までバウンス。場から墓地へ行くと白鴉罠をセット、EXから直接墓地へ行くと墓地の白鴉カードを回収する超優秀な中継Sモンスター。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">白鴉の魔女の幻姿</span>
+            <span class="type-pill pill-trp">通常罠</span>
+          </div>
+          <p>EXデッキ・場のモンスターを素材に幻想魔族を融合召喚するパワーカード。相手ターンに《ディアベルゼ》や《聖アザミナ》→《シルヴィア》を呼べます。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">白鴉の魔女の光彩</span>
+            <span class="type-pill pill-spl">速攻魔法</span>
+          </div>
+          <p>手札・墓地からの白鴉蘇生、手札・EX・場からのディアベル融合召喚、ディアベル存在時の表側無効の3効果を使い分ける万能魔法。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">背信聖徒シルヴィア</span>
+            <span class="type-pill pill-fus">融合 Lv6</span>
+          </div>
+          <p>《罪宝の欺き》や《聖アザミナ》から呼び出せる万能無効。白鴉展開の誘発ケアと妨害のかさ増しに必須級。</p>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-title">【重要コラム】《白鴉の魔女の幻姿》の制約に注意</div>
+        <p style="margin-bottom: 8px;">相手ターンに強力なEX融合を行える反面、発動タイミングを間違えると自分の誘発が腐ります。</p>
+        <ul style="margin-bottom: 0;"><li><strong>幻想魔族以外の手札・墓地効果ロック</strong>：《白鴉の魔女の幻姿》を発動すると、そのターン終了時まで「幻想魔族以外の手札・墓地のモンスター効果」を発動できなくなります。</li>
+          <li><strong>対策</strong>：手札に《灰流うらら》や《エフェクト・ヴェーラー》がある場合は、それらを先に使い切ってから《幻姿》を開くか、場発動の効果を中心に妨害を組み立てましょう。</li></ul>
+      </div>
+    </section>
+    <section id="sec-types" class="article-section">
+      <div class="sec-header"><span class="sec-num">03</span><h2>デッキのパターン（構築タイプ比較）</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>構築タイプ</th><th>特徴・強み</th><th>弱点・注意点</th><th>こんな人におすすめ</th></tr></thead>
+          <tbody>            <tr>
+              <td><strong>白鴉アザミナ（罪宝軸）</strong></td>
+              <td>《白鴉の森の炎魔》から《罪宝の欺き》《黒魔女ディアベルスター》へ直結し、万能無効＋バウンスの硬い盤面を作る王道型。</td>
+              <td>EXデッキの枠が融合・シンクロでタイトになりやすい。</td>
+              <td>白鴉のテーマ性と罪宝の安定感を両立したい人</td>
+            </tr>
+            <tr>
+              <td><strong>白鴉白き森型</strong></td>
+              <td>幻想魔族・魔法使い族シンクロのシナジーを最大化し、手札コストを魔法・罠で賄いながら超展開を狙う。</td>
+              <td>手順が長く、ドロー系誘発の受けがやや難しくなる。</td>
+              <td>シンクロと融合のコンボ展開を楽しみたい人</td>
+            </tr>
+            <tr>
+              <td><strong>白鴉アシュトラ型</strong></td>
+              <td>《鬼神童鵄タマヨリ》（炎・レベル1）を共有し、相手ターンに罠からシンクロ＆融合を重ねるコントロール型。</td>
+              <td>《タマヨリ》の縛りターンに《幻姿》が使えないなど制約管理がシビア。</td>
+              <td>罠コントロールと相手ターン展開が好きな人</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header"><span class="sec-num">04</span><h2>サンプルレシピ（白鴉アザミナ・罪宝軸・40枚＋EX15枚）</h2></div>
+      <p>《白鴉の深き森》《白鴉の森の炎魔》《罪宝の欺き》の豊富な初動から、相手ターンの《幻姿》《光彩》と《シルヴィア》で制圧する標準構築です。</p>
+      <div class="recipe-grid">
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：モンスター</span><span>23枚</span></div><ul class="recipe-list"><li><span>白鴉の森の炎魔</span><span class="qty">×3</span></li>
+            <li><span>白鴉の騎士マルト</span><span class="qty">×3</span></li>
+            <li><span>白鴉の騎士アン</span><span class="qty">×3</span></li>
+            <li><span>黒魔女ディアベルスター</span><span class="qty">×2</span></li>
+            <li><span>白き森の聖徒リゼット</span><span class="qty">×2</span></li>
+            <li><span>灰流うらら</span><span class="qty">×2</span></li>
+            <li><span>増殖するG</span><span class="qty">×1</span></li>
+            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
+            <li><span>エフェクト・ヴェーラー</span><span class="qty">×2</span></li>
+            <li><span>原始生命態ニビル</span><span class="qty">×2</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：魔法・罠</span><span>17枚</span></div><ul class="recipe-list"><li><span>白鴉の深き森</span><span class="qty">×3</span></li>
+            <li><span>白鴉の魔女の光彩</span><span class="qty">×2</span></li>
+            <li><span>罪宝の欺き</span><span class="qty">×3</span></li>
+            <li><span>罪宝狩りの悪魔</span><span class="qty">×1</span></li>
+            <li><span>原罪宝－スネークアイ</span><span class="qty">×1</span></li>
+            <li><span>聖なる薊花</span><span class="qty">×1</span></li>
+            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
+            <li><span>白鴉の魔女の幻姿</span><span class="qty">×2</span></li>
+            <li><span>無限泡影</span><span class="qty">×2</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div><ul class="recipe-list"><li><span>白鴉の森の女主人ディアベルゼ</span><span class="qty">×2</span></li>
+            <li><span>白鴉の騎士ザルティス</span><span class="qty">×2</span></li>
+            <li><span>聖アザミナ</span><span class="qty">×1</span></li>
+            <li><span>背信聖徒シルヴィア</span><span class="qty">×1</span></li>
+            <li><span>告死聖徒ルシエラーゴ</span><span class="qty">×1</span></li>
+            <li><span>白き森の魔性ルシエラ</span><span class="qty">×1</span></li>
+            <li><span>白き森の妖魔ディアベル</span><span class="qty">×1</span></li>
+            <li><span>カオス・アンヘル－混沌の双翼－</span><span class="qty">×1</span></li>
+            <li><span>フルール・ド・バロネス</span><span class="qty">×1</span></li>
+            <li><span>エニグマスター・パックビット</span><span class="qty">×1</span></li>
+            <li><span>I：Pマスカレーナ</span><span class="qty">×1</span></li>
+            <li><span>S：Pリトルナイト</span><span class="qty">×1</span></li>
+            <li><span>アクセスコード・トーカー</span><span class="qty">×1</span></li></ul></div>
+      </div>
+      <h3>採用候補・入れ替え枠</h3>
+      <ul><li><strong>《霊王の波動（ドミナス・インパルス）》</strong>：罠ビート寄りの構築にする場合の強力な手札誘発候補。</li>
+        <li><strong>《超魔導竜騎士－ドラグーン・オブ・レッドアイズ》</strong>：融合ルートを伸ばした際の強力な着地点候補。</li>
+        <li><strong>《調和ノ天救竜》</strong>：レベル7チューナーとして、《炎魔》（Lv1）と合わせてレベル8シンクロへ繋ぐ構築も人気です。</li></ul>
+    </section>
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header"><span class="sec-num">05</span><h2>1枚初動展開（基本ルート）</h2></div>
+      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
+      <div class="tab-buttons" role="tablist">        <button class="tab-btn active" data-tab="combo-1" role="tab">白鴉の深き森 1枚</button>
+        <button class="tab-btn" data-tab="combo-2" role="tab">白鴉の騎士アン＋白鴉</button></div>
+            <div id="combo-1" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：白鴉の深き森 1枚</span>
+          <span class="combo-tag">基本1枚初動</span>
+        </div>
+        <ol class="combo-steps">
+          <li>《白鴉の深き森》を発動し、効果で《白鴉の森の炎魔》をサーチ。</li>
+          <li>場に白鴉カードがあるため《炎魔》を自己特殊召喚し、効果で《罪宝狩りの悪魔》（または《罪宝の欺き》）をサーチ。</li>
+          <li>《罪宝》ギミックで《黒魔女ディアベルスター》や《背信聖徒シルヴィア》を展開しつつ、リンク・シンクロ素材を並べる。</li>
+          <li>エンドフェイズに《白鴉の深き森》の効果で《白鴉の魔女の幻姿》をセット。相手ターンにEX融合で《ディアベルゼ》または《聖アザミナ》を着地させます。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《背信聖徒シルヴィア》（万能無効）＋《白鴉の深き森》＋伏せ《白鴉の魔女の幻姿》（相手ターン《ディアベルゼ》複数バウンス）＋《白鴉の魔女の光彩》
+        </div>
+      </div>
+      <div id="combo-2" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：アン＋白鴉モンスター</span>
+          <span class="combo-tag">シンクロ経由ルート</span>
+        </div>
+        <ol class="combo-steps">
+          <li>手札の《白鴉の騎士アン》を見せて別の白鴉モンスター（《炎魔》等）を特殊召喚。</li>
+          <li>《炎魔》効果で《白鴉の深き森》または《白鴉の魔女の光彩》をサーチ。</li>
+          <li>《アン》（Lv4チューナー）＋《炎魔》（Lv1）で《白鴉の騎士ザルティス》（Lv5）をS召喚し、さらにリンク・融合へ繋げて墓地効果で白鴉罠をセットします。</li>
+        </ol>
+        <div class="endboard">
+          <strong>ポイント：</strong>《ザルティス》をEXから直接《幻姿》の融合素材に落とすことで、墓地の白鴉カード回収効果も無駄なく起動できます。
+        </div>
+      </div>
+    </section>
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header"><span class="sec-num">06</span><h2>手札誘発の受け方・ケア</h2></div>
+      <p>実戦で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
+            <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：最小限の特殊召喚で《白鴉の深き森》→《白鴉の魔女の幻姿》セットまで繋いで止まる。</strong></p>
+          <ul>
+            <li>《白鴉の深き森》＋《幻姿》セットだけなら1ドロー以下で相手ターンに《ディアベルゼ》の大量バウンスを構えられます。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>灰流うらら / 無限泡影 の貫通</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>《白鴉》と《罪宝・アザミナ》の2軸で誘発を分散させる。</strong></p>
+          <ul>
+            <li>《炎魔》への無効系は《白鴉の魔女の光彩》や《黒魔女ディアベルスター》の素引きで容易に貫通できます。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header"><span class="sec-num">07</span><h2>後攻の捲り・ワンキル方針</h2></div>
+      <p>後攻では《白鴉の森の女主人ディアベルゼ》の複数バウンスと《ザルティス》の魔法・罠バウンスで破壊耐性を無視して盤面を剥がします。</p>
+      <ul><li><strong>《ディアベルゼ》の複数バウンス＆高打点</strong>：自分の魔法＆罠ゾーンのカード枚数を稼いでから着地すれば、相手盤面を一気に手札へ戻しつつ高打点でワンキルを狙えます。</li>
+        <li><strong>《白鴉の魔女の光彩》の表側無効</strong>：速攻魔法のため、バトルフェイズや展開途中に相手の厄介な置物モンスターを黙らせられます。</li></ul>
+    </section>
+  </main>
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+  <footer><p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p></footer>
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+      document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => trigger.parentElement.classList.toggle("open"));
+      });
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+        let currentId = "";
+        sections.forEach((sec) => { if (scrollY >= sec.offsetTop - 90) currentId = sec.id; });
+        if (currentId) {
+          tocLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + currentId));
+        }
+      });
+      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>

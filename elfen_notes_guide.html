@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【遊戯王OCG】エルフェンノーツ完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5a6069;
+      --border: #e2e5ea;
+      --black: #141518;
+      --accent: #0d9488;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-bar { background: var(--black); color: #fff; padding: 10px 20px; font-size: 13px; border-bottom: 1px solid #2b2d33; }
+    .top-bar-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .top-bar a { color: #d6dbe2; font-weight: 700; }
+    .top-bar a:hover { color: #fff; }
+    .hero { background: var(--black); color: #fff; border-bottom: 4px solid var(--accent); padding: 40px 20px 36px; }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-dark { background: #272a30; color: #e2e5ea; }
+    .hero h1 { font-size: clamp(24px, 4.2vw, 38px); font-weight: 900; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
+    .toc-nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); }
+    .toc-inner { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link { white-space: nowrap; padding: 12px 12px; font-size: 13px; font-weight: 700; color: var(--text-muted); border-bottom: 3px solid transparent; transition: color 0.18s, border-color 0.18s; }
+    .toc-link:hover { color: var(--black); text-decoration: none; }
+    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    section.article-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; margin-bottom: 28px; box-shadow: var(--shadow); scroll-margin-top: 64px; }
+    .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--black); }
+    .sec-num { background: var(--accent); color: #fff; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; }
+    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
+    h3 { font-size: 17px; font-weight: 800; color: var(--black); margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .box-pros { border-top: 3px solid var(--accent); }
+    .box-cons { border-top: 3px solid var(--black); }
+    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+    .card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card-item { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
+    .card-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
+    .type-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
+    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
+    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
+    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
+    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .pill-pen { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
+    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
+    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+    .callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 18px 20px; margin-top: 20px; }
+    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--black); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .recipe-box-head { background: var(--black); color: #fff; padding: 10px 14px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
+    .recipe-box-head.ex { background: var(--accent); }
+    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
+    .recipe-list li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eaedf1; margin: 0; }
+    .recipe-list li:last-child { border-bottom: none; }
+    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.18s; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-panel { display: none; border: 1px solid var(--border); border-radius: 10px; padding: 20px; background: #fcfcfd; }
+    .tab-panel.active { display: block; }
+    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
+    .combo-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--black); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .endboard { margin-top: 16px; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; border: 1px solid var(--accent-border); font-size: 14px; }
+    .accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; background: #fff; }
+    .accordion-trigger { width: 100%; text-align: left; background: var(--bg); border: none; padding: 15px 18px; font-size: 15px; font-weight: 800; font-family: inherit; color: var(--black); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .accordion-trigger:hover { background: #eef0f4; }
+    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content { display: none; padding: 16px 18px; border-top: 1px solid var(--border); font-size: 14.5px; }
+    .accordion-item.open .accordion-content { display: block; }
+    .back-to-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: #fff; border: 2px solid var(--accent); font-size: 18px; font-weight: 900; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+    footer { text-align: center; padding: 28px 20px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
+    @media (max-width: 640px) { section.article-section { padding: 20px 16px; } .hero { padding: 28px 16px 24px; } .container { padding: 20px 12px 64px; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html">← テーマ一覧へ戻る</a>
+      <span>YU-GI-OH! OCG テーマ解説</span>
+    </div>
+  </div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-accent">2026年12月環境Tier2</span>
+        <span class="badge badge-dark">シンクロ召喚</span>
+        <span class="badge badge-dark">中央ゾーン軸 / 獄神連携</span>
+      </div>
+      <h1>エルフェンノーツ（2026年環境上位）完全解説</h1>
+      <p>「中央のメインモンスターゾーン」を舞台に戦う2026年環境屈指のシンクロテーマ。《耀聖の風詩レギナ》と《獄神影精－ジュノルド》の新規強化により、シンプルな操作感と圧倒的な妨害の質を兼ね備えます。</p>
+    </div>
+  </header>
+  <nav class="toc-nav" aria-label="記事の目次">
+    <div class="toc-inner">
+      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
+      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
+      <a class="toc-link" href="#sec-types">3. デッキの型</a>
+      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
+      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
+      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
+      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
+    </div>
+  </nav>
+  <main class="container">
+    <section id="sec-intro" class="article-section">
+      <div class="sec-header"><span class="sec-num">01</span><h2>テーマの紹介</h2></div>
+      <p><strong>「エルフェンノーツ」</strong>は、レベル6の「耀聖」モンスターたちを自分の中央メインモンスターゾーンへ次々と特殊召喚し、永続魔法・罠のバフと《燿ける聖詩の獄神精》のレベル変動を駆使して大型シンクロモンスターを並べるテーマです。</p>
+      <p>2026年『BLAZING DOMINION』で登場した《耀聖の風詩レギナ》（相手ターン誘発兼リクルーター）と《獄神影精－ジュノルド》（2ドロー＆回収）によって弱点が完全に解消され、大会環境の上位（Tier2）に定着しています。</p>
+      <div class="grid-2">
+        <div class="box box-pros"><div class="box-title">強み（メリット）</div><ul><li>《耀聖の花詩ルキナ》《波詩ディーナ》《無垢なる者 メディウス》など1枚初動が非常に太い</li>
+            <li>中央ゾーンへの自己特殊召喚＋永続魔法罠の直接配置により、召喚権を温存しながら動ける</li>
+            <li>《フルール・ド・バロネス》《調獄神ジュノーラ》《狂奏のラプソディア》など無効系妨害が多く扱いやすい</li>
+            <li>《耀聖の風詩レギナ》により後攻0ターン目から相手ターンに展開・妨害を仕掛けられる</li></ul></div>
+        <div class="box box-cons"><div class="box-title">弱み（課題）</div><ul><li>《獄花の大燿聖ストリチア》や《パラレリズム》使用後はSモンスター縛りが付く（デモンスミス併用時は順序注意）</li>
+            <li>中央メインモンスターゾーンを空ける・入れ替える位置管理のミスに注意が必要</li>
+            <li>永続魔法・罠をまとめて割るカード（《ハーピィの羽根帚》《大嵐》）にはケア札を用意したい</li></ul></div>
+      </div>
+    </section>
+    <section id="sec-cards" class="article-section">
+      <div class="sec-header"><span class="sec-num">02</span><h2>各キーカード紹介＆注意点</h2></div>
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">耀聖の花詩ルキナ</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>手札から中央ゾーンへ自己特殊召喚し、エルフェンノーツモンスター（主に《獄神精》）をサーチ。相手ターンには位置入れ替えで相手レベル6以下をバウンス。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">耀聖の波詩ディーナ</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>中央ゾーンへ特殊召喚し、デッキからエルフェンノーツ永続魔法（《廻郷のパラレリズム》）を表側で配置。相手ターンには位置入れ替えでランダム1枚ハンデス（エンドまで除外）。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">耀聖の月詩フォルトナ</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>中央ゾーンへ特殊召喚し、デッキからエルフェンノーツ永続罠（《狂奏のラプソディア》等）を直接配置。相手ターンは表側魔法・罠をバウンス。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">耀聖の風詩レギナ</span>
+            <span class="type-pill pill-mon">効果モンスター</span>
+          </div>
+          <p>2026年新規の革命児。自分・相手ターンにエルフェンノーツカードを墓地へ送って特殊召喚でき、中央に出ればデッキから別のエルフェンノーツをリクルート。S素材になると手札回収。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">燿ける聖詩の獄神精</span>
+            <span class="type-pill pill-mon">チューナー</span>
+          </div>
+          <p>レベル1チューナー。中央モンスターのレベルを3上げる効果でレベル6の耀聖たちと即座に《バロネス》（Lv10）をS召喚可能。墓地送り時のサーチ効果も強力。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">獄神影精－ジュノルド</span>
+            <span class="type-pill pill-pen">ペンデュラム</span>
+          </div>
+          <p>ルール上エルフェンノーツ扱い。P効果で2ドロー1捨て、EXへ表側で加わると墓地・EXのエルフェンノーツ/獄神を回収でき、永続魔法罠の再利用も可能に。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">獄花の大燿聖ストリチア</span>
+            <span class="type-pill pill-syn">シンクロ Lv7</span>
+          </div>
+          <p>中央にいる限りATK3000。自分・相手メインフェイズに手札・墓地からレベル6以下のエルフェンノーツを蘇生できる展開＆妨害の中核。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">調獄神ジュノーラ</span>
+            <span class="type-pill pill-syn">シンクロ Lv10</span>
+          </div>
+          <p>中央のモンスターをチューナー扱いでS召喚可能。S召喚時に相手場の表側カード全無効、さらに同じ縦列の相手モンスターの素材化を封じるエース。</p>
+        </div>
+
+        <div class="card-item">
+          <div class="card-item-head">
+            <span class="card-name">エルフェンノーツ～廻郷のパラレリズム～</span>
+            <span class="type-pill pill-spl">永続魔法</span>
+          </div>
+          <p>中央モンスターに効果破壊耐性を付与し、手札・場のモンスター1体を墓地へ送って別属性のエルフェンノーツをデッキからリクルートします。</p>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-title">【重要コラム】中央ゾーンの位置管理とシンクロ縛り</div>
+        <p style="margin-bottom: 8px;">エルフェンノーツを綺麗に回すための2つの鉄則です。</p>
+        <ul style="margin-bottom: 0;"><li><strong>《ストリチア》は中央以外にS召喚する</strong>：序盤の《ルキナ》＋《獄神精》で作る《ストリチア》は、後続の《ディーナ》や《フォルトナ》を中央へ出すために<strong>必ず中央以外のゾーン</strong>に出しましょう。</li>
+          <li><strong>シンクロ縛りの順序</strong>：《ストリチア》の蘇生効果や《パラレリズム》の②効果を使うと、そのターンEXからSモンスターしか出せなくなります。デモンスミスや《S：Pリトルナイト》を使う場合は必ず先に済ませましょう。</li></ul>
+      </div>
+    </section>
+    <section id="sec-types" class="article-section">
+      <div class="sec-header"><span class="sec-num">03</span><h2>デッキのパターン（構築タイプ比較）</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>構築タイプ</th><th>特徴・強み</th><th>弱点・注意点</th><th>こんな人におすすめ</th></tr></thead>
+          <tbody>            <tr>
+              <td><strong>純エルフェンノーツ（獄神・ジュノルド軸）</strong></td>
+              <td>《レギナ》《ジュノルド》《テルミナス》を採用し、シンクロ縛り対応の強力誘発をフル搭載する2026年主流型。</td>
+              <td>外部ギミックなしの分、盤面の多様性はやや素直。</td>
+              <td>扱いやすさと大会環境での安定勝率を重視する人</td>
+            </tr>
+            <tr>
+              <td><strong>デモンスミス混合型</strong></td>
+              <td>《無垢なる者 メディウス》からデモンスミスへ繋ぎ、《シーザー》＋《バロネス》＋《ストリチア》の5〜6妨害を敷く。</td>
+              <td>シンクロ縛りとの兼ね合いで手順がやや複雑。</td>
+              <td>先攻の最大妨害数を追求したい人</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="sec-recipe" class="article-section">
+      <div class="sec-header"><span class="sec-num">04</span><h2>サンプルレシピ（純エルフェンノーツ・2026年新規軸・40枚＋EX15枚）</h2></div>
+      <p>《レギナ》《ジュノルド》《テルミナス》《メディウス》で初動とリソースを盤石にした、扱いやすく強力な環境構築です。</p>
+      <div class="recipe-grid">
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：モンスター</span><span>27枚</span></div><ul class="recipe-list"><li><span>耀聖の花詩ルキナ</span><span class="qty">×3</span></li>
+            <li><span>耀聖の波詩ディーナ</span><span class="qty">×3</span></li>
+            <li><span>耀聖の月詩フォルトナ</span><span class="qty">×2</span></li>
+            <li><span>耀聖の風詩レギナ</span><span class="qty">×3</span></li>
+            <li><span>燿ける聖詩の獄神精</span><span class="qty">×2</span></li>
+            <li><span>獄神影精－ジュノルド</span><span class="qty">×2</span></li>
+            <li><span>無垢なる者 メディウス</span><span class="qty">×3</span></li>
+            <li><span>灰流うらら</span><span class="qty">×2</span></li>
+            <li><span>増殖するG</span><span class="qty">×1</span></li>
+            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
+            <li><span>エフェクト・ヴェーラー</span><span class="qty">×2</span></li>
+            <li><span>原始生命態ニビル</span><span class="qty">×1</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：魔法・罠</span><span>13枚</span></div><ul class="recipe-list"><li><span>エルフェンノーツ～廻郷のパラレリズム～</span><span class="qty">×2</span></li>
+            <li><span>無垢なる予幻視</span><span class="qty">×3</span></li>
+            <li><span>絶解なる獄神門－テルミナス</span><span class="qty">×2</span></li>
+            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
+            <li><span>エルフェンノーツ～狂奏のラプソディア～</span><span class="qty">×1</span></li>
+            <li><span>エルフェンノーツ～託選のアリスティア～</span><span class="qty">×1</span></li>
+            <li><span>無限泡影</span><span class="qty">×2</span></li></ul></div>
+        <div class="recipe-box"><div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div><ul class="recipe-list"><li><span>獄花の大燿聖ストリチア</span><span class="qty">×2</span></li>
+            <li><span>調獄神ジュノーラ</span><span class="qty">×1</span></li>
+            <li><span>フルール・ド・バロネス</span><span class="qty">×1</span></li>
+            <li><span>クリスタルウィング・シンクロ・ドラゴン</span><span class="qty">×1</span></li>
+            <li><span>カオス・アンヘル－混沌の双翼－</span><span class="qty">×1</span></li>
+            <li><span>ブラック・ローズ・ドラゴン</span><span class="qty">×1</span></li>
+            <li><span>アクセルシンクロ・スターダスト・ドラゴン</span><span class="qty">×1</span></li>
+            <li><span>スターダスト・ドラゴン</span><span class="qty">×1</span></li>
+            <li><span>ヴァレルロード・S・ドラゴン</span><span class="qty">×1</span></li>
+            <li><span>月華竜 ブラック・ローズ</span><span class="qty">×1</span></li>
+            <li><span>幻層の守護者アルマデス</span><span class="qty">×1</span></li>
+            <li><span>I：Pマスカレーナ</span><span class="qty">×1</span></li>
+            <li><span>S：Pリトルナイト</span><span class="qty">×1</span></li>
+            <li><span>アクセスコード・トーカー</span><span class="qty">×1</span></li></ul></div>
+      </div>
+      <h3>採用候補・入れ替え枠</h3>
+      <ul><li><strong>《デモンスミス》パッケージ</strong>：《メディウス》1枚から《DDD怒涛大王エグゼクティブ・シーザー》を追加したい場合の最有力出張枠。</li>
+        <li><strong>《混絶獄神ヴィードリウム》</strong>：《テルミナス》から《獄神精》や《ジュノルド》の展開をさらに太くする採用候補。</li></ul>
+    </section>
+    <section id="sec-combos" class="article-section">
+      <div class="sec-header"><span class="sec-num">05</span><h2>1枚初動展開（基本ルート）</h2></div>
+      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
+      <div class="tab-buttons" role="tablist">        <button class="tab-btn active" data-tab="combo-1" role="tab">耀聖の花詩ルキナ 1枚</button>
+        <button class="tab-btn" data-tab="combo-2" role="tab">耀聖の風詩レギナ＋エルフェンノーツ</button></div>
+            <div id="combo-1" class="tab-panel active">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：耀聖の花詩ルキナ 1枚</span>
+          <span class="combo-tag">基本4妨害ルート</span>
+        </div>
+        <ol class="combo-steps">
+          <li>手札から《耀聖の花詩ルキナ》を中央のメインモンスターゾーンに特殊召喚し、効果で《燿ける聖詩の獄神精》をサーチ。</li>
+          <li>《獄神精》を通常召喚し、《ルキナ》＋《獄神精》で《獄花の大燿聖ストリチア》（Lv7）を<strong>中央以外</strong>のゾーンにS召喚。</li>
+          <li>墓地の《獄神精》効果で《耀聖の波詩ディーナ》をサーチ→中央ゾーンへ特殊召喚し、《エルフェンノーツ～廻郷のパラレリズム～》を場に置く。</li>
+          <li>《パラレリズム》効果で《ディーナ》を墓地へ送り、デッキから《耀聖の月詩フォルトナ》を中央ゾーンに特殊召喚→効果で《エルフェンノーツ～狂奏のラプソディア～》を場に置く。</li>
+          <li>《ストリチア》効果で墓地の《獄神精》を蘇生→《獄神精》効果で中央の《フォルトナ》のレベルを9に変更。</li>
+          <li>《獄神精》（Lv1）＋《フォルトナ》（Lv9）で《フルール・ド・バロネス》（Lv10）を中央ゾーンにS召喚してターンエンド。</li>
+        </ol>
+        <div class="endboard">
+          <strong>最終盤面：</strong>《フルール・ド・バロネス》（中央・効果破壊耐性＋万能無効）＋《獄花の大燿聖ストリチア》（相手ターン墓地から耀聖を蘇生して妨害）＋《パラレリズム》＋《狂奏のラプソディア》（蘇生＆表側無効）の計4妨害
+        </div>
+      </div>
+      <div id="combo-2" class="tab-panel">
+        <div class="combo-meta">
+          <span class="combo-tag">必要札：レギナ＋エルフェンノーツカード</span>
+          <span class="combo-tag">相手ターン0ターン目妨害</span>
+        </div>
+        <ol class="combo-steps">
+          <li>相手ターンに《耀聖の風詩レギナ》の効果を発動し、手札のエルフェンノーツカードを墓地へ送って中央ゾーンへ特殊召喚。</li>
+          <li>中央へ着地した《レギナ》効果でデッキから《ルキナ》や《獄神精》を特殊召喚し、相手の展開に合わせてバウンスや妨害を仕掛けます。</li>
+        </ol>
+        <div class="endboard">
+          <strong>ポイント：</strong>後攻でも相手の先攻展開中に干渉できるため、汎用誘発と合わせて後攻勝率を大きく引き上げます。
+        </div>
+      </div>
+    </section>
+    <section id="sec-handtraps" class="article-section">
+      <div class="sec-header"><span class="sec-num">06</span><h2>手札誘発の受け方・ケア</h2></div>
+      <p>実戦で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
+            <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>基本方針：最小限の特殊召喚で《狂奏のラプソディア》＋《ジュノルド》2ドローや《ストリチア》着地で止まる。</strong></p>
+          <ul>
+            <li>《ルキナ》や《ディーナ》の手札からの特殊召喚は《フワロス》に反応しないため、EX展開を1回に抑えて《ストリチア》＋《ラプソディア》を構えれば最小ドローで返せます。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>灰流うらら / 無限泡影 の貫通</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>《ディーナ》《フォルトナ》は「デッキから表側で置く」ため《灰流うらら》を受けません。</strong></p>
+          <ul>
+            <li>《ルキナ》に無効系をもらっても、手札の《レギナ》や《メディウス》《パラレリズム》から容易に貫通できます。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="sec-goingsecond" class="article-section">
+      <div class="sec-header"><span class="sec-num">07</span><h2>後攻の捲り・ワンキル方針</h2></div>
+      <p>後攻では《耀聖の風詩レギナ》と誘発で妨害を減らし、《調獄神ジュノーラ》の全無効や《ブラック・ローズ・ドラゴン》の全破壊で一気に盤面を捲ります。</p>
+      <ul><li><strong>《調獄神ジュノーラ》の盤面全無効</strong>：相手の制圧モンスターをまとめて無力化し、そのまま高打点でワンキルへ持ち込みます。</li>
+        <li><strong>《ルキナ》1枚からの《ブラック・ローズ・ドラゴン》</strong>：中央に《ルキナ》→《獄神精》召喚だけでレベル7《ブラック・ローズ》で盤面をリセットできます。</li></ul>
+    </section>
+  </main>
+  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
+  <footer><p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p></footer>
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          tabPanels.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(targetId);
+          if (target) target.classList.add("active");
+        });
+      });
+      document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => trigger.parentElement.classList.toggle("open"));
+      });
+      const sections = document.querySelectorAll("section.article-section");
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        backToTop.classList.toggle("show", scrollY > 400);
+        let currentId = "";
+        sections.forEach((sec) => { if (scrollY >= sec.offsetTop - 90) currentId = sec.id; });
+        if (currentId) {
+          tocLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + currentId));
+        }
+      });
+      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>
