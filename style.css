@@ -508,3 +508,63 @@ body.custom-background {
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   YGO Article Summary & Author Comment Boxes
+   ========================================================================== */
+.ygo-summary-box {
+  background: #ffffff;
+  border: 1px solid #cfdbe9;
+  border-top: 4px solid #19448e;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 1.4em;
+}
+.ygo-summary-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #19448e;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ygo-summary-box p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  margin: 0 0 6px !important;
+  color: #2c3542;
+}
+.ygo-summary-box ul {
+  margin: 4px 0 0 !important;
+  padding-left: 1.4em !important;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #2c3542;
+}
+.ygo-summary-box li {
+  margin: 2px 0 !important;
+}
+.ygo-comment-box {
+  background: #fff9f2;
+  border: 1px solid #f0d4b2;
+  border-left: 5px solid #d97706;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 1.8em;
+}
+.ygo-comment-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #b45309;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ygo-comment-box p {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #374151;
+  margin: 0 !important;
+}
