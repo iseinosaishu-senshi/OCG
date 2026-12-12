@@ -229,6 +229,39 @@
       .container { padding: 20px 16px 48px; }
       .controls { padding: 16px; }
     }
+  
+    .card-banner {
+      width: calc(100% + 44px);
+      margin: -22px -22px 16px -22px;
+      height: 132px;
+      background: linear-gradient(135deg, #181a20, #2c313d);
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .theme-card:hover .card-banner img {
+      transform: scale(1.04);
+    }
+    .card-banner-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
   </style>
 </head>
 <body>
@@ -283,6 +316,9 @@
         data-category="fusion synchro link"
         data-keywords="アマゾネス ハーピィ 呪印の舞い 蹴殺の舞い 戦士長 羅刹の陣 救出劇 剣聖 ナチュル・ビースト 地属性 風属性 Tier1 環境"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #15803d);" data-en-name="Amazoness Princess">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-fusion">融合・S・L</span>
           <span class="tag">地・風 / 戦士・鳥獣</span>
@@ -305,6 +341,9 @@
         data-category="synchro pendulum"
         data-keywords="エルフェンノーツ ルキナ ディーナ フォルトナ レギナ 獄神精 ジュノルド ストリチア ジュノーラ バロネス シンクロ 中央ゾーン Tier2 環境"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #0d9488);" data-en-name="Baronne de Fleur">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-synchro">シンクロ</span>
           <span class="tag">中央ゾーン軸 / 獄神</span>
@@ -327,6 +366,9 @@
         data-category="fusion synchro"
         data-keywords="白鴉 はくあ 炎魔 マルト アン ディアベルゼ ザルティス 白鴉の深き森 魔女の幻姿 罪宝 アザミナ 幻想魔族 新テーマ"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #475569);" data-en-name="Azamina Ilia Silvia">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-fusion">融合・シンクロ</span>
           <span class="tag">幻想魔族・罪宝連携</span>
@@ -349,6 +391,9 @@
         data-category="fusion"
         data-keywords="暗黒の太陽神 太陽神 ラーの翼神竜 闇マリク 闇へ誘う太陽神 不死なる太陽神 ヘルポエマー マキュラ 神・スライム 神属性 幻神獣族 融合"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #ca8a04);" data-en-name="The Winged Dragon of Ra">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-fusion">融合・神属性</span>
           <span class="tag">幻神獣族 / 闇マリク</span>
@@ -371,6 +416,9 @@
         data-category="pendulum xyz synchro"
         data-keywords="獄神 Power Patron ヴィードリウム ネルヴェド ゼグレド ジュノルド テルミナス ヴィードリア ジュノーラ ユピテル ヴァルドラス ペンデュラム ランク10"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #6d28d9);" data-en-name="Varudras, the Final Bringer of the End Times">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-pendulum">ペンデュラム</span>
           <span class="tag">闇属性 / レベル10軸</span>
@@ -393,6 +441,9 @@
         data-category="link ritual"
         data-keywords="マリンセス 海晶乙女 アズリー ウルピス リヴァイアサン 礁湖 ブルークリスタルハート トゥルースハート アルゴノート 闘海 波動 霊王の波動 水属性 サイバース リンク 儀式"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #0284c7);" data-en-name="Marincess Aqua Argonaut">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-link">リンク・儀式</span>
           <span class="tag">水属性・サイバース族</span>
@@ -415,6 +466,9 @@
         data-category="fusion link"
         data-keywords="三幻魔 ハモン ラビエル ウリア 罪禍 無窮 劫火 殉教者 操世者 混沌の三幻魔 三幻魔解放 霹靂 合殺 失楽園 超雷龍 神鳴り 融合"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #b91c1c);" data-en-name="Armityle the Chaos Phantasm">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-fusion">融合・リンク</span>
           <span class="tag">レベル10 / 超雷龍軸</span>
@@ -437,6 +491,9 @@
         data-category="synchro fusion"
         data-keywords="白き森 アステーリャ リゼット 聖徒リゼット シルヴィ ルシエラ シルウィア 妖魔ディアベル いいつたえ わざわいなり アザミナ 罪宝 シンクロ 融合 魔法使い 幻想魔族"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #059669);" data-en-name="Diabell, Queen of the White Forest">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-synchro">シンクロ・融合</span>
           <span class="tag">光 / 魔法使い・幻想魔</span>
@@ -459,6 +516,9 @@
         data-category="fusion link"
         data-keywords="ユベル Yubel スピリット・オブ・ユベル ロータス ファントム・オブ・ユベル ナイトメア・スローン ナイトメア・ペイン デモンスミス 破械 悪魔族 融合 リンク"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #7e22ce);" data-en-name="Phantom of Yubel">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-fusion">融合・リンク</span>
           <span class="tag">闇属性・悪魔族</span>
@@ -481,6 +541,9 @@
         data-category="synchro"
         data-keywords="天盃龍 てんぱいりゅう パイドラ チュンドラ ファドラ 幻禄 燦幻荘 燦幻開門 バイデント トランセンド ドラギオン 後攻ワンキル 炎属性 ドラゴン族 シンクロ"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #ea580c);" data-en-name="Sangenpai Transcendent Dragion">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-synchro">シンクロ</span>
           <span class="tag">炎・ドラゴン / 後攻特化</span>
@@ -503,6 +566,9 @@
         data-category="xyz"
         data-keywords="ライゼオル Ryzeal デッドネーダー デュオドライブ ランク4 エクシーズ 時空の七皇 セブンス・タキオン 炎族 雷族 環境"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #0b63ce);" data-en-name="Ryzeal Detonator">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-xyz">エクシーズ</span>
           <span class="tag">炎・光 / ランク4</span>
@@ -525,6 +591,9 @@
         data-category="link"
         data-keywords="M∀LICE マリス サイバース 闇属性 リンク 除外 ドーマウス ホワイトラビット アトラクター 封印の黄金櫃 環境"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #c2185b);" data-en-name="Maliss <Q> Hearts Crypter">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-link">リンク</span>
           <span class="tag">闇属性・サイバース族</span>
@@ -547,6 +616,9 @@
         data-category="synchro fusion"
         data-keywords="青眼 ブルーアイズ 原石青眼 原石の皇脈 アナザー・ベリル 精霊龍 究極霊龍 スターダスト・シフル シンクロ 光属性 ドラゴン族 環境"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #1d4ed8);" data-en-name="Blue-Eyes Ultimate Spirit Dragon">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-synchro">シンクロ</span>
           <span class="tag">光属性・ドラゴン族</span>
@@ -569,6 +641,9 @@
         data-category="link fusion"
         data-keywords="スネークアイ 罪宝 ディアベルスター アザミナ デモンスミス エクセル ポプルス フランベルジュ 賜炎の咎姫 リンク 融合 炎属性 環境"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #d9480f);" data-en-name="Snake-Eyes Flamberge Dragon">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-fusion">リンク・融合</span>
           <span class="tag">炎属性・罪宝/デモンスミス</span>
@@ -591,6 +666,9 @@
         data-category="ritual"
         data-keywords="粛声 しゅくせい ロー ローガーディアン サフィラ サウラヴィス 儀式 宣告者の神巫 天底の使徒 光属性 環境"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #4338ca);" data-en-name="Skull Guardian, Protector of the Voiceless Voice">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-ritual">儀式</span>
           <span class="tag">光属性・ドラゴン/戦士/天使</span>
@@ -613,6 +691,9 @@
         data-category="synchro"
         data-keywords="レッド・デーモンズ・ドラゴン リゾネーター ジャック・アトラス シンクロ 闇属性 ドラゴン族 悪魔族 ビーステッド"
       >
+                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #c81d25);" data-en-name="Hot Red Dragon Archfiend Abyss">
+          <span class="card-banner-label">LOADING ART...</span>
+        </div>
         <div class="card-meta">
           <span class="tag tag-synchro">シンクロ</span>
           <span class="tag">闇属性・ドラゴン/悪魔</span>
@@ -685,5 +766,41 @@
       applyFilters();
     })();
   </script>
+
+  <script>
+    (function () {
+      const CACHE_PREFIX = "ygopro_crop_v1_";
+      const banners = document.querySelectorAll(".card-banner[data-en-name]");
+      banners.forEach(async (banner) => {
+        const enName = banner.dataset.enName;
+        if (!enName) return;
+        const cacheKey = CACHE_PREFIX + enName;
+        let imgUrl = null;
+        try { imgUrl = localStorage.getItem(cacheKey); } catch (e) {}
+        if (!imgUrl) {
+          try {
+            const res = await fetch("https://db.ygoprodeck.com/api/v7/cardinfo.php?name=" + encodeURIComponent(enName));
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.data && data.data[0] && data.data[0].card_images && data.data[0].card_images[0]) {
+                imgUrl = data.data[0].card_images[0].image_url_cropped || data.data[0].card_images[0].image_url_small;
+                try { localStorage.setItem(cacheKey, imgUrl); } catch (e) {}
+              }
+            }
+          } catch (e) {}
+        }
+        if (imgUrl) {
+          const img = document.createElement("img");
+          img.src = imgUrl;
+          img.alt = enName;
+          img.loading = "lazy";
+          img.onerror = () => { img.remove(); };
+          banner.innerHTML = "";
+          banner.appendChild(img);
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>
