@@ -2,805 +2,526 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>遊戯王OCG デッキ解説アーカイブ | テーマ紹介・展開・レシピ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --text: #1c1e21;
-      --text-muted: #5a6069;
-      --border: #e2e5ea;
-      --black: #141518;
-      --crimson: #c81d25;
-      --crimson-dark: #9e141b;
-      --crimson-soft: #fdf2f3;
-      --radius: 12px;
-      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .site-header {
-      background: var(--black);
-      color: #ffffff;
-      border-bottom: 4px solid var(--crimson);
-      padding: 40px 20px 36px;
-    }
-
-    .header-inner { max-width: 1080px; margin: 0 auto; }
-
-    .site-badge {
-      display: inline-block;
-      background: var(--crimson);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-    }
-
-    .site-title {
-      font-size: clamp(24px, 4vw, 36px);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    .site-desc { color: #c7ccd4; font-size: 15px; max-width: 680px; }
-
-    .container { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
-
-    .controls {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 28px;
-    }
-
-    .search-row { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
-
-    .search-input {
-      flex: 1;
-      width: 100%;
-      padding: 12px 16px;
-      font-size: 15px;
-      font-family: inherit;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .search-input:focus { border-color: var(--crimson); }
-
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    .filter-btn {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .filter-btn:hover { border-color: var(--black); }
-
-    .filter-btn.active {
-      background: var(--black);
-      color: #ffffff;
-      border-color: var(--black);
-    }
-
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .count-num { color: var(--crimson); font-weight: 900; font-size: 16px; }
-
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    .theme-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--black);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s ease, border-top-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .theme-card:hover {
-      transform: translateY(-3px);
-      border-top-color: var(--crimson);
-      box-shadow: 0 10px 24px rgba(20, 21, 24, 0.1);
-    }
-
-    .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-
-    .tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: #eef0f4;
-      color: var(--black);
-    }
-
-    .tag-synchro { background: #fdf2f3; color: #c81d25; border: 1px solid #f4c7ca; }
-    .tag-xyz { background: #eef6ff; color: #0b63ce; border: 1px solid #bfd9fc; }
-    .tag-link { background: #fdf2f7; color: #c2185b; border: 1px solid #f5bdd5; }
-    .tag-fusion { background: #fff4ef; color: #d9480f; border: 1px solid #ffd0bc; }
-    .tag-ritual { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
-    .tag-pendulum { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
-
-    .tag-date {
-      margin-left: auto;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 500;
-      padding-right: 0;
-    }
-
-    .card-title {
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1.35;
-      margin-bottom: 8px;
-      color: var(--black);
-    }
-
-    .card-excerpt {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      flex: 1;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .card-link-label { color: var(--crimson); }
-
-    .empty-state {
-      display: none;
-      text-align: center;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 48px 20px;
-      color: var(--text-muted);
-    }
-
-    .empty-state.visible { display: block; }
-
-    .site-footer {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 28px 20px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    @media (max-width: 600px) {
-      .site-header { padding: 28px 16px 24px; }
-      .container { padding: 20px 16px 48px; }
-      .controls { padding: 16px; }
-    }
-  
-    .card-banner {
-      width: calc(100% + 44px);
-      margin: -22px -22px 16px -22px;
-      height: 132px;
-      background: linear-gradient(135deg, #181a20, #2c313d);
-      overflow: hidden;
-      position: relative;
-      border-bottom: 1px solid var(--border);
-    }
-    .card-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-    .theme-card:hover .card-banner img {
-      transform: scale(1.04);
-    }
-    .card-banner-label {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: rgba(255, 255, 255, 0.45);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Glogコピー | ゲーマーのゲーマーによるゲーマーのためのブログ（遊戯王OCGアーカイブ）</title>
 </head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <span class="site-badge">YU-GI-OH! OCG DECK ARCHIVE</span>
-      <h1 class="site-title">遊戯王OCG テーマ解説＆展開アーカイブ</h1>
-      <p class="site-desc">
-        最新環境デッキから話題の新規・人気テーマまで、キーカード解説・構築パターン・サンプルレシピ・1枚初動展開・誘発受けを1ページで網羅した実戦ガイド集です。
-      </p>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="controls" aria-label="記事の検索と絞り込み">
-      <div class="search-row">
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="テーマ名・キーワードで検索（例：アマゾネス、白鴉、エルフェンノーツ、太陽神、シンクロ）"
-          aria-label="テーマ名・キーワードで検索"
-        />
+<body class="home blog custom-background wp-theme-cocoon-master wp-child-theme-cocoon-child-master body front-top-page public-page page-body ff-noto-sans-jp fz-16px fw-400 hlt-center-logo-wrap ect-entry-card-wrap rect-entry-card-wrap scrollable-sidebar no-scrollable-main sidebar-right mblt-footer-mobile-buttons scrollable-mobile-buttons author-guest mobile-button-fmb no-mobile-sidebar no-sp-snippet font-awesome-4 thumb-wide" itemscope itemtype="https://schema.org/WebPage">
+  <div id="container" class="container cf">
+    <div id="header-container" class="header-container">
+      <div id="header-container-in" class="header-container-in hlt-center-logo">
+        <header id="header" class="header cf" itemscope itemtype="https://schema.org/WPHeader">
+          <div id="header-in" class="header-in wrap cf" itemscope itemtype="https://schema.org/WebSite">
+            <div class="tagline" itemprop="alternativeHeadline">ゲーマーのゲーマーによるゲーマーのためのブログ（遊戯王OCGアーカイブ）</div>
+            <h1 class="logo logo-header logo-text">
+              <a href="index.html" class="site-name site-name-text-link" itemprop="url">
+                <span class="site-name-text" itemprop="name about">Glogコピー</span>
+              </a>
+            </h1>
+          </div>
+        </header>
+        <nav id="navi" class="navi cf" itemscope itemtype="https://schema.org/SiteNavigationElement">
+          <div id="navi-in" class="navi-in wrap cf">
+            <ul id="menu-global" class="menu-top menu-header menu-pc">
+              <li class="menu-item"><a href="index.html" class="cocoon-cat-filter" data-filter="all"><div class="caption-wrap"><div class="item-label">ホーム</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-fusion" class="cocoon-cat-filter" data-filter="fusion"><div class="caption-wrap"><div class="item-label">融合</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-synchro" class="cocoon-cat-filter" data-filter="synchro"><div class="caption-wrap"><div class="item-label">シンクロ</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-xyz" class="cocoon-cat-filter" data-filter="xyz"><div class="caption-wrap"><div class="item-label">エクシーズ</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-link" class="cocoon-cat-filter" data-filter="link"><div class="caption-wrap"><div class="item-label">リンク</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-ritual" class="cocoon-cat-filter" data-filter="ritual"><div class="caption-wrap"><div class="item-label">儀式</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-pendulum" class="cocoon-cat-filter" data-filter="pendulum"><div class="caption-wrap"><div class="item-label">ペンデュラム</div></div></a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <div class="filter-row" role="group" aria-label="召喚法フィルター">
-        <button class="filter-btn active" data-filter="all">すべて</button>
-        <button class="filter-btn" data-filter="fusion">融合</button>
-        <button class="filter-btn" data-filter="synchro">シンクロ</button>
-        <button class="filter-btn" data-filter="xyz">エクシーズ</button>
-        <button class="filter-btn" data-filter="link">リンク</button>
-        <button class="filter-btn" data-filter="ritual">儀式</button>
-        <button class="filter-btn" data-filter="pendulum">ペンデュラム</button>
+    </div>
+
+    <div id="content" class="content cf">
+      <div id="content-in" class="content-in wrap">
+        <main id="main" class="main" itemscope itemtype="https://schema.org/Blog">
+          <div class="ygo-filter-bar">
+            <strong id="ygoStatusLabel">新着・遊戯王OCGデッキ解説一覧</strong>
+            <div>
+              掲載：<strong id="ygoVisibleCount">16</strong> 件
+              <button type="button" id="ygoResetBtn" class="ygo-reset-btn">絞り込み解除</button>
+            </div>
+          </div>
+
+          <div id="list" class="list ect-entry-card front-page-type-index">
+          <a href="amazoness_harpie_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】アマゾネス・ハーピィ完全解説｜17枚初動＆18枚誘発の環境Tier1構築" data-category="fusion synchro link" data-keywords="アマゾネス ハーピィ 呪印の舞い 蹴殺の舞い 戦士長 羅刹の陣 救出劇 剣聖 ナチュル・ビースト 地属性 風属性 環境Tier1 1枚初動 G受け">
+            <article id="post-1001" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Amazoness Princess" data-img-mode="crop">
+                <span class="cat-label cat-label-103">融合・S・L</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】アマゾネス・ハーピィ完全解説｜17枚初動＆18枚誘発の環境Tier1構築</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">2026年新規で両テーマが完全合体し環境トップへ躍り出た最強ミッドレンジ。17枚の初動と18枚の汎用誘発を両立し、《剣聖》《羅刹の陣》《ナチュル・ビースト》で前後に妨害を散らすレシピと展開ルートを解説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.12</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">環境Tier1</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="elfen_notes_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】エルフェンノーツ完全解説｜中央ゾーン展開と新規《レギナ》《ジュノルド》の回し方" data-category="synchro pendulum" data-keywords="エルフェンノーツ ルキナ ディーナ フォルトナ レギナ 獄神精 ジュノルド ストリチア ジュノーラ バロネス シンクロ 中央ゾーン 環境Tier2 2026新規">
+            <article id="post-1002" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Baronne de Fleur" data-img-mode="crop">
+                <span class="cat-label cat-label-103">シンクロ</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】エルフェンノーツ完全解説｜中央ゾーン展開と新規《レギナ》《ジュノルド》の回し方</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">中央メインモンスターゾーンを舞台に戦う2026年環境上位のシンクロテーマ。《耀聖の風詩レギナ》による相手ターン展開と《獄神影精－ジュノルド》の2ドロー・回収を軸にしたレシピ・1枚初動を網羅。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.12</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">環境Tier2</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="hakua_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】白鴉（はくあ）完全解説｜罪宝・アザミナ連携と《白鴉の魔女の幻姿》EX融合展開" data-category="fusion synchro" data-keywords="白鴉 はくあ 炎魔 マルト アン ディアベルゼ ザルティス 白鴉の深き森 魔女の幻姿 罪宝 アザミナ 幻想魔族 2026新テーマ">
+            <article id="post-1003" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Azamina Ilia Silvia" data-img-mode="crop">
+                <span class="cat-label cat-label-103">融合・シンクロ</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】白鴉（はくあ）完全解説｜罪宝・アザミナ連携と《白鴉の魔女の幻姿》EX融合展開</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">『IMMORTAL PHOENIX』で登場した罪宝連動の幻想魔族テーマ。EXデッキ融合罠《白鴉の魔女の幻姿》と《白鴉の森の女主人ディアベルゼ》の大量バウンスによる制圧ルート、制約の注意点を詳しく解説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.12</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">2026新テーマ</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="dark_sun_god_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】暗黒の太陽神（ラーの翼神竜）完全解説｜完全耐性＆強制墓地送りとドミナス罠軸レシピ" data-category="fusion" data-keywords="暗黒の太陽神 太陽神 ラーの翼神竜 闇マリク 闇へ誘う太陽神 不死なる太陽神 ヘルポエマー マキュラ 神・スライム 神属性 幻神獣族 融合 2026新テーマ ドミナス">
+            <article id="post-1004" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="The Winged Dragon of Ra" data-img-mode="crop">
+                <span class="cat-label cat-label-103">融合・神属性</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】暗黒の太陽神（ラーの翼神竜）完全解説｜完全耐性＆強制墓地送りとドミナス罠軸レシピ</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">闇マリク＆《ラーの翼神竜》が「太陽神」として本格テーマ化。完全耐性＆プレイヤー強制墓地送りを持つ《暗黒の太陽神－ラーの翼神竜》の最短降臨ルートと、《霊王の波動》との完璧なシナジーを解説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.12</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">2026新テーマ</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="gokushin_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】獄神（Power Patron）完全解説｜《テルミナス》1枚初動とランク10＆P召喚ループ" data-category="pendulum xyz synchro" data-keywords="獄神 Power Patron ヴィードリウム ネルヴェド ゼグレド ジュノルド テルミナス ヴィードリア ジュノーラ ユピテル ヴァルドラス ペンデュラム ランク10 2026新テーマ">
+            <article id="post-1005" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Varudras, the Final Bringer of the End Times" data-img-mode="crop">
+                <span class="cat-label cat-label-103">ペンデュラム</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】獄神（Power Patron）完全解説｜《テルミナス》1枚初動とランク10＆P召喚ループ</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">アルトメギア・ドゥームズ・エルフェンノーツを束ねるレベル10・闇属性ペンデュラムテーマ。《絶解なる獄神門－テルミナス》1枚からのEX表側送りループと《終戒超獸－ヴァルドラス》着地ルートを徹底解説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.12</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">2026新テーマ</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="marincess_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】マリンセス（海晶乙女）完全解説｜2026年11月新規7枚で進化した儀式リンク構築" data-category="link ritual" data-keywords="マリンセス 海晶乙女 アズリー ウルピス リヴァイアサン 礁湖 ブルークリスタルハート トゥルースハート アルゴノート 闘海 波動 霊王の波動 水属性 サイバース リンク 儀式 2026新規">
+            <article id="post-1006" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Marincess Aqua Argonaut" data-img-mode="crop">
+                <span class="cat-label cat-label-103">リンク・儀式</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】マリンセス（海晶乙女）完全解説｜2026年11月新規7枚で進化した儀式リンク構築</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">2026年11月の新規7枚で「リンク＋相手ターン儀式召喚」を獲得した水属性サイバーステーマ。《海晶乙女アズリー》1枚初動と、《霊王の波動》を含む20枚前後の手札誘発で戦う最新レシピを紹介。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.12</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">2026新規強化</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="sacred_beasts_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】三幻魔（2026年新規対応）完全解説｜リメイク三幻魔と《超雷龍》ロック展開" data-category="fusion link" data-keywords="三幻魔 ハモン ラビエル ウリア 罪禍 無窮 劫火 殉教者 操世者 混沌の三幻魔 三幻魔解放 霹靂 合殺 失楽園 超雷龍 神鳴り 融合 2026新規">
+            <article id="post-1007" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Armityle the Chaos Phantasm" data-img-mode="crop">
+                <span class="cat-label cat-label-103">融合・リンク</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】三幻魔（2026年新規対応）完全解説｜リメイク三幻魔と《超雷龍》ロック展開</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">新規リメイク三幻魔3種と《三幻魔解放》《混沌の三幻魔》でロマン枠から実戦級へ劇的進化。雷族シナジーからの《超雷龍－サンダー・ドラゴン》着地と《三幻魔の失楽園》2ドロー展開を網羅。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.12</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">2026新規強化</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="red_dragon_archfiend_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】圧倒的火力と多層妨害！「レッド・デーモンズ・ドラゴン」デッキレシピ＆展開ルート解説" data-category="synchro" data-keywords="レッド・デーモンズ・ドラゴン リゾネーター ジャック・アトラス シンクロ 闇属性 ドラゴン族 悪魔族 ビーステッド センチュリオン 1枚初動 G受け">
+            <article id="post-1008" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Scarred Dragon Archfiend" data-img-mode="crop">
+                <span class="cat-label cat-label-103">シンクロ</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】圧倒的火力と多層妨害！「レッド・デーモンズ・ドラゴン」デッキレシピ＆展開ルート解説</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">豊富な1枚初動から《琰魔竜 レッド・デーモン・アビス》や《スカーレッド・ゾーン》の多層妨害を敷く王道シンクロテーマ。誓約の注意点、G・フワロス受け、センチュリオン・ビーステッド混合型まで徹底解説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.12</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">人気テーマ</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="ryzeal_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】ライゼオル（Ryzeal）完全解説｜《デッドネーダー》＆七皇採用型の1枚初動と誘発受け" data-category="xyz" data-keywords="ライゼオル Ryzeal デッドネーダー デュオドライブ ランク4 エクシーズ 時空の七皇 セブンス・タキオン 炎族 雷族 環境常連 G受け 1枚初動">
+            <article id="post-1009" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Ryzeal Detonator" data-img-mode="crop">
+                <span class="cat-label cat-label-103">エクシーズ</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】ライゼオル（Ryzeal）完全解説｜《デッドネーダー》＆七皇採用型の1枚初動と誘発受け</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">圧倒的な安定感とG・フワロス・ニビル耐性で環境を牽引するランク4エクシーズテーマ。《ライゼオル・デッドネーダー》の多段破壊と《クロス》の処理時無効、七皇タッチ構築を解説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.11</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">環境常連</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="maliss_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】M∀LICE（マリス）完全解説｜除外帰還リンク展開・アトラクター適性＆ロンギヌス対策" data-category="link" data-keywords="M∀LICE マリス サイバース 闇属性 リンク 除外 ドーマウス ホワイトラビット アトラクター 封印の黄金櫃 環境常連 1枚初動">
+            <article id="post-1010" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Maliss &lt;Q&gt; Hearts Crypter" data-img-mode="crop">
+                <span class="cat-label cat-label-103">リンク</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】M∀LICE（マリス）完全解説｜除外帰還リンク展開・アトラクター適性＆ロンギヌス対策</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">除外されると300LPを払って帰還する独自ギミックでリンク値を爆発させる闇属性サイバーステーマ。Dormouse・黄金櫃1枚初動から、最大の天敵《ロンギヌス》の対策まで網羅。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.11</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">環境常連</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="blue_eyes_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】原石青眼（ブルーアイズ）完全解説｜シフル・究極霊龍展開と《原石の穿光》リソース戦" data-category="synchro fusion" data-keywords="青眼 ブルーアイズ 原石青眼 原石の皇脈 アナザー・ベリル 精霊龍 究極霊龍 スターダスト・シフル シンクロ 光属性 ドラゴン族 環境上位 G受け">
+            <article id="post-1011" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Blue-Eyes Ultimate Spirit Dragon" data-img-mode="crop">
+                <span class="cat-label cat-label-103">シンクロ</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】原石青眼（ブルーアイズ）完全解説｜シフル・究極霊龍展開と《原石の穿光》リソース戦</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">ストラク新規と「原石」ギミックが奇跡の融合を果たした王道ミッドレンジ。《青眼の精霊龍》からのシフル・究極霊龍展開と、毎ターン回収される《原石の穿光》《アナザー・ベリル》の運用を解説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.11</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">環境上位</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="snake_eye_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】スネークアイ（罪宝・デモンスミス軸）完全解説｜三重エンジンによる誘発貫通＆ニビルケア" data-category="link fusion" data-keywords="スネークアイ 罪宝 ディアベルスター アザミナ デモンスミス エクセル ポプルス フランベルジュ 賜炎の咎姫 リンク 融合 炎属性 環境常連">
+            <article id="post-1012" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Snake-Eyes Flamberge Dragon" data-img-mode="crop">
+                <span class="cat-label cat-label-103">リンク・融合</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】スネークアイ（罪宝・デモンスミス軸）完全解説｜三重エンジンによる誘発貫通＆ニビルケア</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">スネークアイ・アザミナ・デモンスミスの三重エンジンで圧倒的な貫通力を誇るリンクテーマ。《背信聖徒シルヴィア》の先出しニビルケアと《賜炎の咎姫》の縛り管理を詳説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.10</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">環境常連</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="voiceless_voice_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】粛声（しゅくせい）完全解説｜G・フワロス0〜2ドロー受け＆ATK4100対象耐性ロック" data-category="ritual" data-keywords="粛声 しゅくせい ロー ローガーディアン サフィラ サウラヴィス 儀式 宣告者の神巫 天底の使徒 光属性 環境上位 G受け">
+            <article id="post-1013" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Skull Guardian, Protector of the Voiceless Voice" data-img-mode="crop">
+                <span class="cat-label cat-label-103">儀式</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】粛声（しゅくせい）完全解説｜G・フワロス0〜2ドロー受け＆ATK4100対象耐性ロック</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">増殖するG・マルチャミー・フワロス・ニビルを苦にしない現代最強の儀式コントロール。《粛声なる結界》の対象耐性ロックとATK4100《ローガーディアン》の鉄壁盤面・《神巫》1枚初動を解説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.10</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">環境上位</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="white_forest_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】白き森（アザミナ・罪宝軸）完全解説｜魔法・罠コスト再セットと相手ターン《シルウィア》" data-category="synchro fusion" data-keywords="白き森 アステーリャ リゼット 聖徒リゼット シルヴィ ルシエラ シルウィア 妖魔ディアベル いいつたえ わざわいなり アザミナ 罪宝 シンクロ 融合">
+            <article id="post-1014" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Diabell, Queen of the White Forest" data-img-mode="crop">
+                <span class="cat-label cat-label-103">シンクロ・融合</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】白き森（アザミナ・罪宝軸）完全解説｜魔法・罠コスト再セットと相手ターン《シルウィア》</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">魔法・罠コストの再セット効果で実質ノーコスト展開を行うテクニカルシンクロテーマ。《背信聖徒シルヴィア》＋《妖魔ディアベル》＋相手ターン《シルウィア》全体裏側化ルートを詳説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.09</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">実力テーマ</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="yubel_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】ユベル（デモンスミス・破械軸）完全解説｜《ファントム》ニビルケアと反射ダメージワンキル" data-category="fusion link" data-keywords="ユベル Yubel スピリット・オブ・ユベル ロータス ファントム・オブ・ユベル ナイトメア・スローン ナイトメア・ペイン デモンスミス 破械 悪魔族 融合 リンク">
+            <article id="post-1015" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Phantom of Yubel" data-img-mode="crop">
+                <span class="cat-label cat-label-103">融合・リンク</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】ユベル（デモンスミス・破械軸）完全解説｜《ファントム》ニビルケアと反射ダメージワンキル</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">《ファントム・オブ・ユベル》の効果書き換えによるニビルケアと、破械・デモンスミスを統合した悪魔族多層盤面、《ナイトメア・ペイン》＋《超融合》の強力な後攻捲りを解説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.09</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">実力テーマ</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          <a href="tenpai_dragon_guide.html" class="entry-card-wrap a-wrap border-element cf" title="【遊戯王OCG】天盃龍（後攻ワンキル特化）完全解説｜大量捲り札＆バトルフェイズ連続シンクロ30000打点" data-category="synchro" data-keywords="天盃龍 てんぱいりゅう パイドラ チュンドラ ファドラ 幻禄 燦幻荘 燦幻開門 バイデント トランセンド ドラギオン 後攻ワンキル 炎属性 ドラゴン族 シンクロ">
+            <article id="post-1016" class="entry-card e-card cf post type-post status-publish format-standard has-post-thumbnail">
+              <figure class="entry-card-thumb card-thumb e-card-thumb" data-en-name="Sangenpai Transcendent Dragion" data-img-mode="crop">
+                <span class="cat-label cat-label-103">シンクロ</span>
+              </figure>
+              <div class="entry-card-content card-content e-card-content">
+                <h2 class="entry-card-title card-title e-card-title" itemprop="headline">【遊戯王OCG】天盃龍（後攻ワンキル特化）完全解説｜大量捲り札＆バトルフェイズ連続シンクロ30000打点</h2>
+                <div class="entry-card-snippet card-snippet e-card-snippet">じゃんけんに勝っても後攻を選ぶ現代最強の後攻特化シンクロテーマ。大量の誘発・捲り札で盤面を解体し、《パイドラ》1枚からバトルフェイズ中の連続シンクロで確実にワンキルする手順を解説。</div>
+                <div class="entry-card-meta card-meta e-card-meta">
+                  <div class="entry-card-info e-card-info">
+                    <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date">2026.12.09</span></span>
+                  </div>
+                  <div class="entry-card-categorys e-card-categorys">
+                    <span class="entry-category cat-label-103">後攻最強</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </a>
+          </div>
+
+          <div id="cocoonPaginationNext" class="pagination-next"></div>
+          <div id="cocoonPagination" class="pagination"></div>
+        </main>
+
+        <div id="sidebar" class="sidebar nwa cf" role="complementary">
+          <aside id="popular_entries-5" class="widget widget-sidebar widget-sidebar-standard widget_popular_entries">
+            <h3 class="widget-sidebar-title widget-title">人気記事</h3>
+          <div class="popular-entry-cards widget-entry-cards no-icon cf">
+            <a href="amazoness_harpie_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-1" title="【遊戯王OCG】アマゾネス・ハーピィ完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Amazoness Princess" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】アマゾネス・ハーピィ完全解説｜環境Tier1構築</div>
+                </div>
+              </div>
+            </a>
+            <a href="red_dragon_archfiend_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-2" title="【遊戯王OCG】レッド・デーモンズ・ドラゴン完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Scarred Dragon Archfiend" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】レッド・デーモンズ・ドラゴン完全解説｜レシピ＆展開</div>
+                </div>
+              </div>
+            </a>
+            <a href="ryzeal_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-3" title="【遊戯王OCG】ライゼオル（Ryzeal）完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Ryzeal Detonator" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】ライゼオル（Ryzeal）完全解説｜1枚初動＆誘発受け</div>
+                </div>
+              </div>
+            </a>
+            <a href="maliss_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-4" title="【遊戯王OCG】M∀LICE（マリス）完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Maliss &lt;Q&gt; Hearts Crypter" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】M∀LICE（マリス）完全解説｜除外リンク展開</div>
+                </div>
+              </div>
+            </a>
+            <a href="blue_eyes_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-5" title="【遊戯王OCG】原石青眼（ブルーアイズ）完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Blue-Eyes Ultimate Spirit Dragon" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】原石青眼（ブルーアイズ）完全解説｜シフル展開</div>
+                </div>
+              </div>
+            </a>
+          </div>
+          </aside>
+
+          <aside id="block-2" class="widget widget-sidebar widget-sidebar-standard widget_block widget_search">
+            <form id="cocoonSearchForm" role="search" method="get" action="#" class="wp-block-search__button-outside wp-block-search__text-button wp-block-search">
+              <label class="wp-block-search__label" for="wp-block-search__input-1">検索</label>
+              <div class="wp-block-search__inside-wrapper">
+                <input class="wp-block-search__input" id="wp-block-search__input-1" placeholder="テーマ名・カード名で検索" value="" type="search" name="s" />
+                <button aria-label="検索" class="wp-block-search__button wp-element-button" type="submit">検索</button>
+              </div>
+            </form>
+          </aside>
+
+          <div id="sidebar-scroll" class="sidebar-scroll">
+            <aside id="block-5" class="widget widget-sidebar widget-sidebar-scroll widget_block">
+              <div class="wp-block-group is-layout-flow wp-block-group-is-layout-flow">
+                <h2 class="wp-block-heading">アーカイブ</h2>
+                <ul class="wp-block-archives-list wp-block-archives">
+                  <li><a href="index.html" class="cocoon-cat-filter" data-filter="all"><span class="list-item-caption">2026年12月（16）</span></a></li>
+                </ul>
+              </div>
+            </aside>
+
+            <aside id="block-6" class="widget widget-sidebar widget-sidebar-scroll widget_block">
+              <div class="wp-block-group is-layout-flow wp-block-group-is-layout-flow">
+                <h2 class="wp-block-heading">カテゴリー</h2>
+                <ul class="wp-block-categories-list wp-block-categories-taxonomy-category wp-block-categories">
+                  <li class="cat-item"><a href="index.html" class="cocoon-cat-filter" data-filter="all"><span class="list-item-caption">すべてのテーマ（16）</span></a></li>
+                  <li class="cat-item"><a href="#" class="cocoon-cat-filter" data-filter="fusion"><span class="list-item-caption">融合（8）</span></a></li>
+                  <li class="cat-item"><a href="#" class="cocoon-cat-filter" data-filter="synchro"><span class="list-item-caption">シンクロ（8）</span></a></li>
+                  <li class="cat-item"><a href="#" class="cocoon-cat-filter" data-filter="xyz"><span class="list-item-caption">エクシーズ（2）</span></a></li>
+                  <li class="cat-item"><a href="#" class="cocoon-cat-filter" data-filter="link"><span class="list-item-caption">リンク（6）</span></a></li>
+                  <li class="cat-item"><a href="#" class="cocoon-cat-filter" data-filter="ritual"><span class="list-item-caption">儀式（2）</span></a></li>
+                  <li class="cat-item"><a href="#" class="cocoon-cat-filter" data-filter="pendulum"><span class="list-item-caption">ペンデュラム（2）</span></a></li>
+                </ul>
+              </div>
+            </aside>
+
+            <aside id="tag_cloud-4" class="widget widget-sidebar widget-sidebar-scroll widget_tag_cloud">
+              <h3 class="widget-sidebar-scroll-title widget-title">タグ</h3>
+              <div class="tagcloud">
+                <a href="index.html" class="tag-cloud-link cocoon-tag-filter" data-tag="環境Tier1"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>環境Tier1</span></a>
+                <a href="index.html" class="tag-cloud-link cocoon-tag-filter" data-tag="2026新テーマ"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>2026新テーマ</span></a>
+                <a href="index.html" class="tag-cloud-link cocoon-tag-filter" data-tag="2026新規"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>2026新規強化</span></a>
+                <a href="index.html" class="tag-cloud-link cocoon-tag-filter" data-tag="環境常連"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>環境常連</span></a>
+                <a href="index.html" class="tag-cloud-link cocoon-tag-filter" data-tag="G受け"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>G・フワロス受け</span></a>
+                <a href="index.html" class="tag-cloud-link cocoon-tag-filter" data-tag="罪宝"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>罪宝・アザミナ</span></a>
+                <a href="index.html" class="tag-cloud-link cocoon-tag-filter" data-tag="デモンスミス"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>デモンスミス</span></a>
+                <a href="index.html" class="tag-cloud-link cocoon-tag-filter" data-tag="ドラゴン族"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>ドラゴン族</span></a>
+                <a href="index.html" class="tag-cloud-link cocoon-tag-filter" data-tag="悪魔族"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>悪魔族</span></a>
+                <a href="index.html" class="tag-cloud-link cocoon-tag-filter" data-tag="後攻ワンキル"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>後攻ワンキル</span></a>
+              </div>
+            </aside>
+          </div>
+        </div>
       </div>
-    </section>
-
-    <div class="status-bar">
-      <div>掲載テーマ：<span id="visibleCount" class="count-num">16</span> 件</div>
-      <div>2026年OCG最新環境対応</div>
     </div>
 
-    <!-- =========================================================
-         ★記事の順番を変更する方法★
-         下の <a ... class="theme-card"> から </a> までの1ブロックを
-         丸ごと切り取って、並べたい位置（上や下）へ貼り替えるだけで
-         トップページの表示順が変わります。
-         ========================================================= -->
-    <section class="theme-grid" id="themeGrid">
-      <!-- 1. アマゾネス・ハーピィ -->
-      <a
-        href="amazoness_harpie_guide.html"
-        class="theme-card"
-        data-category="fusion synchro link"
-        data-keywords="アマゾネス ハーピィ 呪印の舞い 蹴殺の舞い 戦士長 羅刹の陣 救出劇 剣聖 ナチュル・ビースト 地属性 風属性 Tier1 環境"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #15803d);" data-en-name="Amazoness Princess">
-          <span class="card-banner-label">LOADING ART...</span>
+    <footer id="footer" class="footer footer-container nwa" itemscope itemtype="https://schema.org/WPFooter">
+      <div id="footer-in" class="footer-in wrap cf">
+        <div class="footer-bottom fdt-logo fnm-text-width cf">
+          <div class="footer-bottom-logo">
+            <div class="logo logo-footer logo-text">
+              <a href="index.html" class="site-name site-name-text-link" itemprop="url">
+                <span class="site-name-text" itemprop="name about">Glogコピー</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer-bottom-content">
+            <div class="source-org copyright">&copy; 2026 Glogコピー.</div>
+          </div>
         </div>
-        <div class="card-meta">
-          <span class="tag tag-fusion">融合・S・L</span>
-          <span class="tag">地・風 / 戦士・鳥獣</span>
-          <span class="tag tag-date">環境Tier1</span>
-        </div>
-        <h2 class="card-title">アマゾネス・ハーピィ</h2>
-        <p class="card-excerpt">
-          2026年新規で両テーマが完全合体した環境トップミッドレンジ。17枚の初動と18枚の汎用誘発を両立し、前後に散らした多層妨害で相手を制圧。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
+      </div>
+    </footer>
 
-      <!-- 2. エルフェンノーツ -->
-      <a
-        href="elfen_notes_guide.html"
-        class="theme-card"
-        data-category="synchro pendulum"
-        data-keywords="エルフェンノーツ ルキナ ディーナ フォルトナ レギナ 獄神精 ジュノルド ストリチア ジュノーラ バロネス シンクロ 中央ゾーン Tier2 環境"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #0d9488);" data-en-name="Baronne de Fleur">
-          <span class="card-banner-label">LOADING ART...</span>
+    <ul class="mobile-footer-menu-buttons mobile-menu-buttons">
+      <li class="home-menu-button menu-button">
+        <a href="index.html" class="menu-button-in">
+          <span class="home-menu-icon menu-icon"><span class="fa fa-home" aria-hidden="true"></span></span>
+          <span class="home-menu-caption menu-caption">ホーム</span>
+        </a>
+      </li>
+      <li class="search-menu-button menu-button">
+        <input id="search-menu-input" type="checkbox" class="display-none" />
+        <label id="search-menu-open" class="menu-open menu-button-in" for="search-menu-input">
+          <span class="search-menu-icon menu-icon"><span class="fa fa-search" aria-hidden="true"></span></span>
+          <span class="search-menu-caption menu-caption">検索</span>
+        </label>
+        <label class="display-none" id="search-menu-close" for="search-menu-input"></label>
+        <div id="search-menu-content" class="search-menu-content">
+          <form id="mobSearchForm" class="search-box input-box" method="get" action="index.html">
+            <input id="mobSearchInput" type="text" placeholder="サイト内を検索" name="s" class="search-edit" aria-label="input" value="" />
+            <button type="submit" class="search-submit" aria-label="button"><span class="fa fa-search" aria-hidden="true"></span></button>
+          </form>
         </div>
-        <div class="card-meta">
-          <span class="tag tag-synchro">シンクロ</span>
-          <span class="tag">中央ゾーン軸 / 獄神</span>
-          <span class="tag tag-date">環境Tier2</span>
-        </div>
-        <h2 class="card-title">エルフェンノーツ</h2>
-        <p class="card-excerpt">
-          中央メインモンスターゾーンを軸に戦うシンクロテーマ。《レギナ》の相手ターン展開と《ジュノルド》の2ドロー・回収で扱いやすさと強さを両立。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
+      </li>
+      <li class="top-menu-button menu-button">
+        <a href="#" class="go-to-top-common top-menu-a menu-button-in">
+          <span class="top-menu-icon menu-icon"><span class="fa fa-arrow-up" aria-hidden="true"></span></span>
+          <span class="top-menu-caption menu-caption">トップ</span>
+        </a>
+      </li>
+      <li class="sidebar-menu-button menu-button">
+        <a href="#sidebar" class="menu-button-in">
+          <span class="sidebar-menu-icon menu-icon"><span class="fa fa-outdent" aria-hidden="true"></span></span>
+          <span class="sidebar-menu-caption menu-caption">サイドバー</span>
+        </a>
+      </li>
+    </ul>
 
-      <!-- 3. 白鴉（はくあ） -->
-      <a
-        href="hakua_guide.html"
-        class="theme-card"
-        data-category="fusion synchro"
-        data-keywords="白鴉 はくあ 炎魔 マルト アン ディアベルゼ ザルティス 白鴉の深き森 魔女の幻姿 罪宝 アザミナ 幻想魔族 新テーマ"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #475569);" data-en-name="Azamina Ilia Silvia">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-fusion">融合・シンクロ</span>
-          <span class="tag">幻想魔族・罪宝連携</span>
-          <span class="tag tag-date">2026新テーマ</span>
-        </div>
-        <h2 class="card-title">白鴉（はくあ）</h2>
-        <p class="card-excerpt">
-          『IMMORTAL PHOENIX』登場の罪宝連動テーマ。EX融合罠《白鴉の魔女の幻姿》と《ディアベルゼ》の大量バウンスで破壊耐性持ちも一掃。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 4. 暗黒の太陽神（太陽神） -->
-      <a
-        href="dark_sun_god_guide.html"
-        class="theme-card"
-        data-category="fusion"
-        data-keywords="暗黒の太陽神 太陽神 ラーの翼神竜 闇マリク 闇へ誘う太陽神 不死なる太陽神 ヘルポエマー マキュラ 神・スライム 神属性 幻神獣族 融合"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #ca8a04);" data-en-name="The Winged Dragon of Ra">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-fusion">融合・神属性</span>
-          <span class="tag">幻神獣族 / 闇マリク</span>
-          <span class="tag tag-date">2026新テーマ</span>
-        </div>
-        <h2 class="card-title">暗黒の太陽神（太陽神）</h2>
-        <p class="card-excerpt">
-          闇マリク＆《ラーの翼神竜》が本格テーマ化。完全耐性＆強制墓地送りの《暗黒の太陽神－ラーの翼神竜》とドミナス罠の好相性を徹底解説。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 5. 獄神（Power Patron） -->
-      <a
-        href="gokushin_guide.html"
-        class="theme-card"
-        data-category="pendulum xyz synchro"
-        data-keywords="獄神 Power Patron ヴィードリウム ネルヴェド ゼグレド ジュノルド テルミナス ヴィードリア ジュノーラ ユピテル ヴァルドラス ペンデュラム ランク10"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #6d28d9);" data-en-name="Varudras, the Final Bringer of the End Times">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-pendulum">ペンデュラム</span>
-          <span class="tag">闇属性 / レベル10軸</span>
-          <span class="tag tag-date">2026新テーマ</span>
-        </div>
-        <h2 class="card-title">獄神（Power Patron）</h2>
-        <p class="card-excerpt">
-          アルトメギア・ドゥームズ・エルフェンノーツを束ねる大型Pテーマ。《テルミナス》1枚からのEX表側ループとランク10《ヴァルドラス》展開を解説。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 6. マリンセス -->
-      <a
-        href="marincess_guide.html"
-        class="theme-card"
-        data-category="link ritual"
-        data-keywords="マリンセス 海晶乙女 アズリー ウルピス リヴァイアサン 礁湖 ブルークリスタルハート トゥルースハート アルゴノート 闘海 波動 霊王の波動 水属性 サイバース リンク 儀式"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #0284c7);" data-en-name="Marincess Aqua Argonaut">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-link">リンク・儀式</span>
-          <span class="tag">水属性・サイバース族</span>
-          <span class="tag tag-date">2026新規強化</span>
-        </div>
-        <h2 class="card-title">マリンセス（海晶乙女）</h2>
-        <p class="card-excerpt">
-          2026年11月の新規7枚で「リンク＋相手ターン儀式召喚」を獲得。《アズリー》1枚初動と20枚前後の手札誘発（《霊王の波動》等）で戦う実力派。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 7. 三幻魔 -->
-      <a
-        href="sacred_beasts_guide.html"
-        class="theme-card"
-        data-category="fusion link"
-        data-keywords="三幻魔 ハモン ラビエル ウリア 罪禍 無窮 劫火 殉教者 操世者 混沌の三幻魔 三幻魔解放 霹靂 合殺 失楽園 超雷龍 神鳴り 融合"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #b91c1c);" data-en-name="Armityle the Chaos Phantasm">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-fusion">融合・リンク</span>
-          <span class="tag">レベル10 / 超雷龍軸</span>
-          <span class="tag tag-date">2026新規強化</span>
-        </div>
-        <h2 class="card-title">三幻魔（2026年新規対応）</h2>
-        <p class="card-excerpt">
-          新規リメイク三幻魔3種と《三幻魔解放》《混沌の三幻魔》で劇的進化。雷族シナジーからの《超雷龍》着地と《失楽園》2ドロー展開を網羅。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 8. 白き森 -->
-      <a
-        href="white_forest_guide.html"
-        class="theme-card"
-        data-category="synchro fusion"
-        data-keywords="白き森 アステーリャ リゼット 聖徒リゼット シルヴィ ルシエラ シルウィア 妖魔ディアベル いいつたえ わざわいなり アザミナ 罪宝 シンクロ 融合 魔法使い 幻想魔族"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #059669);" data-en-name="Diabell, Queen of the White Forest">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-synchro">シンクロ・融合</span>
-          <span class="tag">光 / 魔法使い・幻想魔</span>
-          <span class="tag tag-date">実力テーマ</span>
-        </div>
-        <h2 class="card-title">白き森（アザミナ・罪宝軸）</h2>
-        <p class="card-excerpt">
-          魔法・罠コストの再セット効果で実質ノーコスト展開を行うテクニカルテーマ。《背信聖徒シルヴィア》＋相手ターン《シルウィア》全体裏側化を詳説。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 9. ユベル -->
-      <a
-        href="yubel_guide.html"
-        class="theme-card"
-        data-category="fusion link"
-        data-keywords="ユベル Yubel スピリット・オブ・ユベル ロータス ファントム・オブ・ユベル ナイトメア・スローン ナイトメア・ペイン デモンスミス 破械 悪魔族 融合 リンク"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #7e22ce);" data-en-name="Phantom of Yubel">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-fusion">融合・リンク</span>
-          <span class="tag">闇属性・悪魔族</span>
-          <span class="tag tag-date">実力テーマ</span>
-        </div>
-        <h2 class="card-title">ユベル（デモンスミス・破械軸）</h2>
-        <p class="card-excerpt">
-          《ファントム・オブ・ユベル》の効果書き換えによるニビルケアと、破械・デモンスミスの悪魔族多層盤面、《ナイトメア・ペイン》反射ワンキルを解説。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 10. 天盃龍 -->
-      <a
-        href="tenpai_dragon_guide.html"
-        class="theme-card"
-        data-category="synchro"
-        data-keywords="天盃龍 てんぱいりゅう パイドラ チュンドラ ファドラ 幻禄 燦幻荘 燦幻開門 バイデント トランセンド ドラギオン 後攻ワンキル 炎属性 ドラゴン族 シンクロ"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #ea580c);" data-en-name="Sangenpai Transcendent Dragion">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-synchro">シンクロ</span>
-          <span class="tag">炎・ドラゴン / 後攻特化</span>
-          <span class="tag tag-date">後攻最強</span>
-        </div>
-        <h2 class="card-title">天盃龍（後攻ワンキル特化）</h2>
-        <p class="card-excerpt">
-          大量の捲り札・誘発で盤面を解体し、バトルフェイズ中の連続シンクロで30000超えダメージを叩き出す後攻特化テーマ。ダメステのルールも解説。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 11. ライゼオル -->
-      <a
-        href="ryzeal_guide.html"
-        class="theme-card"
-        data-category="xyz"
-        data-keywords="ライゼオル Ryzeal デッドネーダー デュオドライブ ランク4 エクシーズ 時空の七皇 セブンス・タキオン 炎族 雷族 環境"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #0b63ce);" data-en-name="Ryzeal Detonator">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-xyz">エクシーズ</span>
-          <span class="tag">炎・光 / ランク4</span>
-          <span class="tag tag-date">環境常連</span>
-        </div>
-        <h2 class="card-title">ライゼオル（Ryzeal）</h2>
-        <p class="card-excerpt">
-          圧倒的な安定感とG・フワロス耐性で環境を牽引するランク4エクシーズテーマ。《デッドネーダー》の多段破壊と《クロス》の無効化、七皇採用型まで徹底解説。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 12. M∀LICE（マリス） -->
-      <a
-        href="maliss_guide.html"
-        class="theme-card"
-        data-category="link"
-        data-keywords="M∀LICE マリス サイバース 闇属性 リンク 除外 ドーマウス ホワイトラビット アトラクター 封印の黄金櫃 環境"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #c2185b);" data-en-name="Maliss <Q> Hearts Crypter">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-link">リンク</span>
-          <span class="tag">闇属性・サイバース族</span>
-          <span class="tag tag-date">環境常連</span>
-        </div>
-        <h2 class="card-title">M∀LICE（マリス）</h2>
-        <p class="card-excerpt">
-          除外されると帰還する独自ギミックでリンク値を爆発させるサイバーステーマ。アトラクター適性、ロンギヌス対策、Dormouse・黄金櫃1枚初動を網羅。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 13. 原石青眼（ブルーアイズ） -->
-      <a
-        href="blue_eyes_guide.html"
-        class="theme-card"
-        data-category="synchro fusion"
-        data-keywords="青眼 ブルーアイズ 原石青眼 原石の皇脈 アナザー・ベリル 精霊龍 究極霊龍 スターダスト・シフル シンクロ 光属性 ドラゴン族 環境"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #1d4ed8);" data-en-name="Blue-Eyes Ultimate Spirit Dragon">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-synchro">シンクロ</span>
-          <span class="tag">光属性・ドラゴン族</span>
-          <span class="tag tag-date">環境上位</span>
-        </div>
-        <h2 class="card-title">原石青眼（ブルーアイズ）</h2>
-        <p class="card-excerpt">
-          新規強化と「原石」ギミックが融合した王道ミッドレンジ。《青眼の精霊龍》からのシフル・究極霊龍展開と、《原石の穿光》による尽きないリソース戦を解説。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 14. スネークアイ -->
-      <a
-        href="snake_eye_guide.html"
-        class="theme-card"
-        data-category="link fusion"
-        data-keywords="スネークアイ 罪宝 ディアベルスター アザミナ デモンスミス エクセル ポプルス フランベルジュ 賜炎の咎姫 リンク 融合 炎属性 環境"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #d9480f);" data-en-name="Snake-Eyes Flamberge Dragon">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-fusion">リンク・融合</span>
-          <span class="tag">炎属性・罪宝/デモンスミス</span>
-          <span class="tag tag-date">環境常連</span>
-        </div>
-        <h2 class="card-title">スネークアイ（罪宝・デモンスミス軸）</h2>
-        <p class="card-excerpt">
-          アザミナ・デモンスミスとの三重エンジンで誘発を貫通する超展開リンクテーマ。《背信聖徒シルヴィア》によるニビルケアや《賜炎の咎姫》の運用を詳説。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 15. 粛声 -->
-      <a
-        href="voiceless_voice_guide.html"
-        class="theme-card"
-        data-category="ritual"
-        data-keywords="粛声 しゅくせい ロー ローガーディアン サフィラ サウラヴィス 儀式 宣告者の神巫 天底の使徒 光属性 環境"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #4338ca);" data-en-name="Skull Guardian, Protector of the Voiceless Voice">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-ritual">儀式</span>
-          <span class="tag">光属性・ドラゴン/戦士/天使</span>
-          <span class="tag tag-date">環境上位</span>
-        </div>
-        <h2 class="card-title">粛声（しゅくせい）</h2>
-        <p class="card-excerpt">
-          G・フワロス・ニビルを苦にしない現代最強の儀式コントロール。《粛声なる結界》の対象耐性ロックとATK4100《ローガーディアン》の鉄壁盤面を解説。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-
-      <!-- 16. レッド・デーモンズ・ドラゴン -->
-      <a
-        href="red_dragon_archfiend_guide.html"
-        class="theme-card"
-        data-category="synchro"
-        data-keywords="レッド・デーモンズ・ドラゴン リゾネーター ジャック・アトラス シンクロ 闇属性 ドラゴン族 悪魔族 ビーステッド"
-      >
-                <div class="card-banner" style="background: linear-gradient(135deg, #141518, #c81d25);" data-en-name="Hot Red Dragon Archfiend Abyss">
-          <span class="card-banner-label">LOADING ART...</span>
-        </div>
-        <div class="card-meta">
-          <span class="tag tag-synchro">シンクロ</span>
-          <span class="tag">闇属性・ドラゴン/悪魔</span>
-          <span class="tag tag-date">人気テーマ</span>
-        </div>
-        <h2 class="card-title">レッド・デーモンズ・ドラゴン（リゾネーター）</h2>
-        <p class="card-excerpt">
-          豊富な1枚初動から高打点・多妨害の闇属性シンクロ盤面を築く王道シンクロテーマ。誓約の注意点、純構築・ビーステッド型の比較、G・フワロス受けまで完全解説。
-        </p>
-        <div class="card-footer">
-          <span>レシピ・1枚初動・誘発受け</span>
-          <span class="card-link-label">記事を読む →</span>
-        </div>
-      </a>
-    </section>
-
-    <div id="emptyState" class="empty-state">
-      <p>条件に一致するテーマ記事が見つかりませんでした。<br />検索ワードや召喚法フィルターを変更してお試しください。</p>
+    <div id="go-to-top" class="go-to-top">
+      <button class="go-to-top-button go-to-top-common go-to-top-hide go-to-top-button-icon-font" aria-label="トップへ戻る">
+        <span class="fa fa-angle-double-up"></span>
+      </button>
     </div>
-  </main>
-
-  <footer class="site-footer">
-    <p>遊戯王OCG テーマ解説＆展開アーカイブ</p>
-  </footer>
-
-  <script>
-    (function () {
-      const searchInput = document.getElementById("searchInput");
-      const filterButtons = document.querySelectorAll(".filter-btn");
-      const cards = document.querySelectorAll(".theme-card");
-      const visibleCountEl = document.getElementById("visibleCount");
-      const emptyState = document.getElementById("emptyState");
-
-      let currentFilter = "all";
-
-      function applyFilters() {
-        const query = searchInput.value.trim().toLowerCase();
-        let visibleCount = 0;
-
-        cards.forEach((card) => {
-          const category = card.dataset.category || "";
-          const keywords = (card.dataset.keywords || "").toLowerCase();
-          const text = card.textContent.toLowerCase();
-
-          const matchesFilter = currentFilter === "all" || category.split(" ").includes(currentFilter);
-          const matchesQuery = !query || keywords.includes(query) || text.includes(query);
-
-          if (matchesFilter && matchesQuery) {
-            card.style.display = "flex";
-            visibleCount++;
-          } else {
-            card.style.display = "none";
-          }
-        });
-
-        visibleCountEl.textContent = String(visibleCount);
-        emptyState.classList.toggle("visible", visibleCount === 0);
-      }
-
-      filterButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterButtons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentFilter = btn.dataset.filter;
-          applyFilters();
-        });
-      });
-
-      searchInput.addEventListener("input", applyFilters);
-      applyFilters();
-    })();
-  </script>
-
-  <script>
-    (function () {
-      const CACHE_PREFIX = "ygopro_crop_v1_";
-      const banners = document.querySelectorAll(".card-banner[data-en-name]");
-      banners.forEach(async (banner) => {
-        const enName = banner.dataset.enName;
-        if (!enName) return;
-        const cacheKey = CACHE_PREFIX + enName;
-        let imgUrl = null;
-        try { imgUrl = localStorage.getItem(cacheKey); } catch (e) {}
-        if (!imgUrl) {
-          try {
-            const res = await fetch("https://db.ygoprodeck.com/api/v7/cardinfo.php?name=" + encodeURIComponent(enName));
-            if (res.ok) {
-              const data = await res.json();
-              if (data && data.data && data.data[0] && data.data[0].card_images && data.data[0].card_images[0]) {
-                imgUrl = data.data[0].card_images[0].image_url_cropped || data.data[0].card_images[0].image_url_small;
-                try { localStorage.setItem(cacheKey, imgUrl); } catch (e) {}
-              }
-            }
-          } catch (e) {}
-        }
-        if (imgUrl) {
-          const img = document.createElement("img");
-          img.src = imgUrl;
-          img.alt = enName;
-          img.loading = "lazy";
-          img.onerror = () => { img.remove(); };
-          banner.innerHTML = "";
-          banner.appendChild(img);
-        }
-      });
-    })();
-  </script>
-
+  </div>
+  <script src="common.js"></script>
 </body>
 </html>

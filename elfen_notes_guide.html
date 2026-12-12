@@ -2,253 +2,396 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>【遊戯王OCG】エルフェンノーツ完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --text: #1c1e21;
-      --text-muted: #5a6069;
-      --border: #e2e5ea;
-      --black: #141518;
-      --accent: #0d9488;
-      --accent-dark: #115e59;
-      --accent-soft: #f0fdfa;
-      --accent-border: #99f6e4;
-      --radius: 12px;
-      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .top-bar { background: var(--black); color: #fff; padding: 10px 20px; font-size: 13px; border-bottom: 1px solid #2b2d33; }
-    .top-bar-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .top-bar a { color: #d6dbe2; font-weight: 700; }
-    .top-bar a:hover { color: #fff; }
-    .hero { background: var(--black); color: #fff; border-bottom: 4px solid var(--accent); padding: 40px 20px 36px; }
-    .hero-inner { max-width: 980px; margin: 0 auto; }
-    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
-    .badge-accent { background: var(--accent); color: #fff; }
-    .badge-dark { background: #272a30; color: #e2e5ea; }
-    .hero h1 { font-size: clamp(24px, 4.2vw, 38px); font-weight: 900; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.02em; }
-    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
-    .toc-nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); }
-    .toc-inner { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-    .toc-inner::-webkit-scrollbar { display: none; }
-    .toc-link { white-space: nowrap; padding: 12px 12px; font-size: 13px; font-weight: 700; color: var(--text-muted); border-bottom: 3px solid transparent; transition: color 0.18s, border-color 0.18s; }
-    .toc-link:hover { color: var(--black); text-decoration: none; }
-    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
-    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
-    section.article-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; margin-bottom: 28px; box-shadow: var(--shadow); scroll-margin-top: 64px; }
-    .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--black); }
-    .sec-num { background: var(--accent); color: #fff; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; }
-    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
-    h3 { font-size: 17px; font-weight: 800; color: var(--black); margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
-    p { margin-bottom: 14px; }
-    ul, ol { padding-left: 22px; margin-bottom: 14px; }
-    li { margin-bottom: 6px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
-    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
-    .box-pros { border-top: 3px solid var(--accent); }
-    .box-cons { border-top: 3px solid var(--black); }
-    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
-    .card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .card-item { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
-    .card-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
-    .type-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
-    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
-    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
-    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
-    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
-    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
-    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-    .pill-pen { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
-    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
-    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
-    .callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 18px 20px; margin-top: 20px; }
-    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
-    .table-wrap { overflow-x: auto; margin: 14px 0; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
-    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
-    th { background: var(--black); color: #fff; font-weight: 700; }
-    tbody tr:nth-child(even) { background: #fafbfc; }
-    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
-    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .recipe-box-head { background: var(--black); color: #fff; padding: 10px 14px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
-    .recipe-box-head.ex { background: var(--accent); }
-    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
-    .recipe-list li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eaedf1; margin: 0; }
-    .recipe-list li:last-child { border-bottom: none; }
-    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
-    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .tab-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.18s; }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .tab-panel { display: none; border: 1px solid var(--border); border-radius: 10px; padding: 20px; background: #fcfcfd; }
-    .tab-panel.active { display: block; }
-    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
-    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
-    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
-    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
-    .combo-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--black); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-    .endboard { margin-top: 16px; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; border: 1px solid var(--accent-border); font-size: 14px; }
-    .accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; background: #fff; }
-    .accordion-trigger { width: 100%; text-align: left; background: var(--bg); border: none; padding: 15px 18px; font-size: 15px; font-weight: 800; font-family: inherit; color: var(--black); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .accordion-trigger:hover { background: #eef0f4; }
-    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
-    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
-    .accordion-content { display: none; padding: 16px 18px; border-top: 1px solid var(--border); font-size: 14.5px; }
-    .accordion-item.open .accordion-content { display: block; }
-    .back-to-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: #fff; border: 2px solid var(--accent); font-size: 18px; font-weight: 900; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; }
-    .back-to-top.show { opacity: 1; pointer-events: auto; }
-    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
-    footer { text-align: center; padding: 28px 20px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
-    @media (max-width: 640px) { section.article-section { padding: 20px 16px; } .hero { padding: 28px 16px 24px; } .container { padding: 20px 12px 64px; } }
-  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <title>【遊戯王OCG】エルフェンノーツ完全解説｜展開・誘発受け・サンプルレシピ | Glogコピー</title>
 </head>
-<body>
-  <div class="top-bar">
-    <div class="top-bar-inner">
-      <a href="index.html">← テーマ一覧へ戻る</a>
-      <span>YU-GI-OH! OCG テーマ解説</span>
-    </div>
-  </div>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-badges">
-        <span class="badge badge-accent">2026年12月環境Tier2</span>
-        <span class="badge badge-dark">シンクロ召喚</span>
-        <span class="badge badge-dark">中央ゾーン軸 / 獄神連携</span>
+<body class="single single-post custom-background wp-theme-cocoon-master wp-child-theme-cocoon-child-master body public-page page-body ff-noto-sans-jp fz-16px fw-400 hlt-center-logo-wrap scrollable-sidebar no-scrollable-main sidebar-right mblt-footer-mobile-buttons scrollable-mobile-buttons author-guest mobile-button-fmb no-mobile-sidebar font-awesome-4" itemscope itemtype="https://schema.org/WebPage">
+  <div id="container" class="container cf">
+    <div id="header-container" class="header-container">
+      <div id="header-container-in" class="header-container-in hlt-center-logo">
+        <header id="header" class="header cf" itemscope itemtype="https://schema.org/WPHeader">
+          <div id="header-in" class="header-in wrap cf" itemscope itemtype="https://schema.org/WebSite">
+            <div class="tagline" itemprop="alternativeHeadline">ゲーマーのゲーマーによるゲーマーのためのブログ（遊戯王OCGアーカイブ）</div>
+            <div class="logo logo-header logo-text">
+              <a href="index.html" class="site-name site-name-text-link" itemprop="url">
+                <span class="site-name-text" itemprop="name about">Glogコピー</span>
+              </a>
+            </div>
+          </div>
+        </header>
+        <nav id="navi" class="navi cf" itemscope itemtype="https://schema.org/SiteNavigationElement">
+          <div id="navi-in" class="navi-in wrap cf">
+            <ul id="menu-global" class="menu-top menu-header menu-pc">
+              <li class="menu-item"><a href="index.html" class="cocoon-cat-filter" data-filter="all"><div class="caption-wrap"><div class="item-label">ホーム</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-fusion" class="cocoon-cat-filter" data-filter="fusion"><div class="caption-wrap"><div class="item-label">融合</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-synchro" class="cocoon-cat-filter" data-filter="synchro"><div class="caption-wrap"><div class="item-label">シンクロ</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-xyz" class="cocoon-cat-filter" data-filter="xyz"><div class="caption-wrap"><div class="item-label">エクシーズ</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-link" class="cocoon-cat-filter" data-filter="link"><div class="caption-wrap"><div class="item-label">リンク</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-ritual" class="cocoon-cat-filter" data-filter="ritual"><div class="caption-wrap"><div class="item-label">儀式</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-pendulum" class="cocoon-cat-filter" data-filter="pendulum"><div class="caption-wrap"><div class="item-label">ペンデュラム</div></div></a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <h1>エルフェンノーツ（2026年環境上位）完全解説</h1>
-      <p>「中央のメインモンスターゾーン」を舞台に戦う2026年環境屈指のシンクロテーマ。《耀聖の風詩レギナ》と《獄神影精－ジュノルド》の新規強化により、シンプルな操作感と圧倒的な妨害の質を兼ね備えます。</p>
     </div>
-  </header>
-  <nav class="toc-nav" aria-label="記事の目次">
-    <div class="toc-inner">
-      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
-      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
-      <a class="toc-link" href="#sec-types">3. デッキの型</a>
-      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
-      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
-      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
-      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
-    </div>
-  </nav>
-  <main class="container">
-    <section id="sec-intro" class="article-section">
-      <div class="sec-header"><span class="sec-num">01</span><h2>テーマの紹介</h2></div>
-      <p><strong>「エルフェンノーツ」</strong>は、レベル6の「耀聖」モンスターたちを自分の中央メインモンスターゾーンへ次々と特殊召喚し、永続魔法・罠のバフと《燿ける聖詩の獄神精》のレベル変動を駆使して大型シンクロモンスターを並べるテーマです。</p>
-      <p>2026年『BLAZING DOMINION』で登場した《耀聖の風詩レギナ》（相手ターン誘発兼リクルーター）と《獄神影精－ジュノルド》（2ドロー＆回収）によって弱点が完全に解消され、大会環境の上位（Tier2）に定着しています。</p>
+
+    <div id="content" class="content cf">
+      <div id="content-in" class="content-in wrap">
+        <main id="main" class="main" itemscope itemtype="https://schema.org/Blog">
+          <div id="breadcrumb" class="breadcrumb breadcrumb-category sbp-main-before">
+            <div class="breadcrumb-home"><span class="fa fa-home fa-fw" aria-hidden="true"></span><a href="index.html">ホーム</a><span class="sp"><span class="fa fa-angle-right" aria-hidden="true"></span></span></div>
+            <div class="breadcrumb-item"><span class="fa fa-folder fa-fw" aria-hidden="true"></span><a href="index.html">シンクロ / 環境Tier2</a></div>
+          </div>
+
+          <article id="post-single" class="article post type-post status-publish format-standard has-post-thumbnail">
+            <header class="article-header entry-header">
+              <div class="eye-catch-wrap">
+                <figure class="eye-catch" data-en-name="Baronne de Fleur" data-img-mode="crop">
+                  <span class="cat-label cat-label-103">シンクロ / 環境Tier2</span>
+                </figure>
+              </div>
+              <h1 class="entry-title" itemprop="headline">【遊戯王OCG】エルフェンノーツ（2026年環境上位）完全解説｜デッキレシピ・1枚初動展開・誘発受け</h1>
+              <div class="date-tags">
+                <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><time class="entry-date date published" datetime="2026-12-12">2026.12.12</time></span>
+              </div>
+            </header>
+
+            <!-- ▼ ここから game-blog.net（Cocoon）の投稿画面へそのまま貼れる記事本文部品 ▼ -->
+            <div class="entry-content cf" itemprop="mainEntityOfPage">
+<p>「中央のメインモンスターゾーン」を舞台に戦う2026年環境屈指のシンクロテーマ。《耀聖の風詩レギナ》と《獄神影精－ジュノルド》の新規強化により、シンプルな操作感と圧倒的な妨害の質を兼ね備えます。</p>
+      <p><strong>「エルフェンノーツ」</strong>は、レベル6の「耀聖」モンスターたちを自分の中央メインモンスターゾーンへ次々と特殊召喚し、永続魔法・罠のバフと《燿ける聖詩の獄神精》のレベル変動を駆使して大型シンクロモンスターを並べるテーマです。</p><p>2026年『BLAZING DOMINION』で登場した《耀聖の風詩レギナ》（相手ターン誘発兼リクルーター）と《獄神影精－ジュノルド》（2ドロー＆回収）によって弱点が完全に解消され、大会環境の上位（Tier2）に定着しています。</p>
+
+      <div class="toc tnt-number">
+  <input id="toc-checkbox-1" class="toc-checkbox" type="checkbox" checked />
+  <label for="toc-checkbox-1" class="toc-title">目次</label>
+  <div class="toc-content">
+    <ol class="toc-list">
+          <li><a href="#recipe">サンプルレシピ（純エルフェンノーツ・2026年新規軸・40枚＋EX15枚）</a></li>
+          <li><a href="#strength">デッキの強みと弱み・注意点</a></li>
+          <li><a href="#cards">各キーカードの解説</a></li>
+          <li><a href="#combos">1枚初動の展開ルート</a></li>
+          <li><a href="#handtraps">G・フワロスなど手札誘発の受け方</a></li>
+          <li><a href="#goingsecond">後攻の捲り・ワンキル方針</a></li>
+          <li><a href="#patterns">デッキの型と採用候補カード</a></li>
+        </ol>
+  </div>
+</div>
+
+      <h2 id="recipe">サンプルレシピ（純エルフェンノーツ・2026年新規軸・40枚＋EX15枚）</h2>
+      <p>《レギナ》《ジュノルド》《テルミナス》《メディウス》で初動とリソースを盤石にした、扱いやすく強力な環境構築です。 カード画像をタップすると遊戯王公式データベース（日本語）へ移動できます。</p>
+
+      <div class="ygo-deck-visual">
+        <div class="ygo-deck-label">
+          <span>メインデッキ（40枚）</span>
+          <span>メイン：モンスター 27枚 / メイン：魔法・罠 13枚</span>
+        </div>
+        <div class="ygo-vgrid">
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E8%8A%B1%E8%A9%A9%E3%83%AB%E3%82%AD%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" title="耀聖の花詩ルキナ（×3）"><div class="ygo-vcard-img"><span class="ygo-vfallback">耀聖の花詩ルキナ</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E6%B3%A2%E8%A9%A9%E3%83%87%E3%82%A3%E3%83%BC%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" title="耀聖の波詩ディーナ（×3）"><div class="ygo-vcard-img"><span class="ygo-vfallback">耀聖の波詩ディーナ</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E6%9C%88%E8%A9%A9%E3%83%95%E3%82%A9%E3%83%AB%E3%83%88%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" title="耀聖の月詩フォルトナ（×2）"><div class="ygo-vcard-img"><span class="ygo-vfallback">耀聖の月詩フォルトナ</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E9%A2%A8%E8%A9%A9%E3%83%AC%E3%82%AE%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" title="耀聖の風詩レギナ（×3）"><div class="ygo-vcard-img"><span class="ygo-vfallback">耀聖の風詩レギナ</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%87%BF%E3%81%91%E3%82%8B%E8%81%96%E8%A9%A9%E3%81%AE%E7%8D%84%E7%A5%9E%E7%B2%BE&request_locale=ja" target="_blank" rel="noopener noreferrer" title="燿ける聖詩の獄神精（×2）"><div class="ygo-vcard-img"><span class="ygo-vfallback">燿ける聖詩の獄神精</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%8D%84%E7%A5%9E%E5%BD%B1%E7%B2%BE%EF%BC%8D%E3%82%B8%E3%83%A5%E3%83%8E%E3%83%AB%E3%83%89&request_locale=ja" target="_blank" rel="noopener noreferrer" title="獄神影精－ジュノルド（×2）"><div class="ygo-vcard-img"><span class="ygo-vfallback">獄神影精－ジュノルド</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%84%A1%E5%9E%A2%E3%81%AA%E3%82%8B%E8%80%85%20%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A6%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer" title="無垢なる者 メディウス（×3）"><div class="ygo-vcard-img"><span class="ygo-vfallback">無垢なる者 メディウス</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%81%B0%E6%B5%81%E3%81%86%E3%82%89%E3%82%89&request_locale=ja" target="_blank" rel="noopener noreferrer" title="灰流うらら（×2）" data-en-name="Ash Blossom & Joyous Spring"><div class="ygo-vcard-img"><span class="ygo-vfallback">灰流うらら</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A2%97%E6%AE%96%E3%81%99%E3%82%8BG&request_locale=ja" target="_blank" rel="noopener noreferrer" title="増殖するG（×1）" data-en-name="Maxx &quot;C&quot;"><div class="ygo-vcard-img"><span class="ygo-vfallback">増殖するG</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A3%E3%83%9F%E3%83%BC%E3%83%BB%E3%83%95%E3%83%AF%E3%83%AD%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer" title="マルチャミー・フワロス（×3）" data-en-name="Mulcharmy Fuwalos"><div class="ygo-vcard-img"><span class="ygo-vfallback">マルチャミー・フワロス</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A8%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88%E3%83%BB%E3%83%B4%E3%82%A7%E3%83%BC%E3%83%A9%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer" title="エフェクト・ヴェーラー（×2）" data-en-name="Effect Veiler"><div class="ygo-vcard-img"><span class="ygo-vfallback">エフェクト・ヴェーラー</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%8E%9F%E5%A7%8B%E7%94%9F%E5%91%BD%E6%85%8B%E3%83%8B%E3%83%93%E3%83%AB&request_locale=ja" target="_blank" rel="noopener noreferrer" title="原始生命態ニビル（×1）" data-en-name="Nibiru, the Primal Being"><div class="ygo-vcard-img"><span class="ygo-vfallback">原始生命態ニビル</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A8%E3%83%AB%E3%83%95%E3%82%A7%E3%83%B3%E3%83%8E%E3%83%BC%E3%83%84%EF%BD%9E%E5%BB%BB%E9%83%B7%E3%81%AE%E3%83%91%E3%83%A9%E3%83%AC%E3%83%AA%E3%82%BA%E3%83%A0%EF%BD%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" title="エルフェンノーツ～廻郷のパラレリズム～（×2）"><div class="ygo-vcard-img"><span class="ygo-vfallback">エルフェンノーツ～廻郷のパラレリズム～</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%84%A1%E5%9E%A2%E3%81%AA%E3%82%8B%E4%BA%88%E5%B9%BB%E8%A6%96&request_locale=ja" target="_blank" rel="noopener noreferrer" title="無垢なる予幻視（×3）"><div class="ygo-vcard-img"><span class="ygo-vfallback">無垢なる予幻視</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%B5%B6%E8%A7%A3%E3%81%AA%E3%82%8B%E7%8D%84%E7%A5%9E%E9%96%80%EF%BC%8D%E3%83%86%E3%83%AB%E3%83%9F%E3%83%8A%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer" title="絶解なる獄神門－テルミナス（×2）"><div class="ygo-vcard-img"><span class="ygo-vfallback">絶解なる獄神門－テルミナス</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A2%93%E7%A9%B4%E3%81%AE%E6%8C%87%E5%90%8D%E8%80%85&request_locale=ja" target="_blank" rel="noopener noreferrer" title="墓穴の指名者（×2）" data-en-name="Called by the Grave"><div class="ygo-vcard-img"><span class="ygo-vfallback">墓穴の指名者</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A8%E3%83%AB%E3%83%95%E3%82%A7%E3%83%B3%E3%83%8E%E3%83%BC%E3%83%84%EF%BD%9E%E7%8B%82%E5%A5%8F%E3%81%AE%E3%83%A9%E3%83%97%E3%82%BD%E3%83%87%E3%82%A3%E3%82%A2%EF%BD%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" title="エルフェンノーツ～狂奏のラプソディア～（×1）"><div class="ygo-vcard-img"><span class="ygo-vfallback">エルフェンノーツ～狂奏のラプソディア～</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A8%E3%83%AB%E3%83%95%E3%82%A7%E3%83%B3%E3%83%8E%E3%83%BC%E3%83%84%EF%BD%9E%E8%A8%97%E9%81%B8%E3%81%AE%E3%82%A2%E3%83%AA%E3%82%B9%E3%83%86%E3%82%A3%E3%82%A2%EF%BD%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" title="エルフェンノーツ～託選のアリスティア～（×1）"><div class="ygo-vcard-img"><span class="ygo-vfallback">エルフェンノーツ～託選のアリスティア～</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%84%A1%E9%99%90%E6%B3%A1%E5%BD%B1&request_locale=ja" target="_blank" rel="noopener noreferrer" title="無限泡影（×2）" data-en-name="Infinite Impermanence"><div class="ygo-vcard-img"><span class="ygo-vfallback">無限泡影</span></div><span class="ygo-vbadge">×2</span></a>
+        </div>
+        <div class="ygo-deck-label">
+          <span>EXデッキ（15枚）</span>
+          <span>EXデッキ一覧</span>
+        </div>
+        <div class="ygo-vgrid">
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%8D%84%E8%8A%B1%E3%81%AE%E5%A4%A7%E7%87%BF%E8%81%96%E3%82%B9%E3%83%88%E3%83%AA%E3%83%81%E3%82%A2&request_locale=ja" target="_blank" rel="noopener noreferrer" title="獄花の大燿聖ストリチア（×2）"><div class="ygo-vcard-img"><span class="ygo-vfallback">獄花の大燿聖ストリチア</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%AA%BF%E7%8D%84%E7%A5%9E%E3%82%B8%E3%83%A5%E3%83%8E%E3%83%BC%E3%83%A9&request_locale=ja" target="_blank" rel="noopener noreferrer" title="調獄神ジュノーラ（×1）"><div class="ygo-vcard-img"><span class="ygo-vfallback">調獄神ジュノーラ</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%95%E3%83%AB%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%89%E3%83%BB%E3%83%90%E3%83%AD%E3%83%8D%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer" title="フルール・ド・バロネス（×1）" data-en-name="Baronne de Fleur"><div class="ygo-vcard-img"><span class="ygo-vfallback">フルール・ド・バロネス</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%AF%E3%83%AA%E3%82%B9%E3%82%BF%E3%83%AB%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%B0%E3%83%BB%E3%82%B7%E3%83%B3%E3%82%AF%E3%83%AD%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer" title="クリスタルウィング・シンクロ・ドラゴン（×1）" data-en-name="Crystal Wing Synchro Dragon"><div class="ygo-vcard-img"><span class="ygo-vfallback">クリスタルウィング・シンクロ・ドラゴン</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%AB%E3%82%AA%E3%82%B9%E3%83%BB%E3%82%A2%E3%83%B3%E3%83%98%E3%83%AB%EF%BC%8D%E6%B7%B7%E6%B2%8C%E3%81%AE%E5%8F%8C%E7%BF%BC%EF%BC%8D&request_locale=ja" target="_blank" rel="noopener noreferrer" title="カオス・アンヘル－混沌の双翼－（×1）" data-en-name="Chaos Angel"><div class="ygo-vcard-img"><span class="ygo-vfallback">カオス・アンヘル－混沌の双翼－</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%BB%E3%83%AD%E3%83%BC%E3%82%BA%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer" title="ブラック・ローズ・ドラゴン（×1）" data-en-name="Black Rose Dragon"><div class="ygo-vcard-img"><span class="ygo-vfallback">ブラック・ローズ・ドラゴン</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A2%E3%82%AF%E3%82%BB%E3%83%AB%E3%82%B7%E3%83%B3%E3%82%AF%E3%83%AD%E3%83%BB%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%80%E3%82%B9%E3%83%88%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer" title="アクセルシンクロ・スターダスト・ドラゴン（×1）" data-en-name="Accel Synchro Stardust Dragon"><div class="ygo-vcard-img"><span class="ygo-vfallback">アクセルシンクロ・スターダスト・ドラゴン</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%80%E3%82%B9%E3%83%88%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer" title="スターダスト・ドラゴン（×1）" data-en-name="Stardust Dragon"><div class="ygo-vcard-img"><span class="ygo-vfallback">スターダスト・ドラゴン</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%B4%E3%82%A1%E3%83%AC%E3%83%AB%E3%83%AD%E3%83%BC%E3%83%89%E3%83%BBS%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer" title="ヴァレルロード・S・ドラゴン（×1）" data-en-name="Borreload Savage Dragon"><div class="ygo-vcard-img"><span class="ygo-vfallback">ヴァレルロード・S・ドラゴン</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E6%9C%88%E8%8F%AF%E7%AB%9C%20%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%BB%E3%83%AD%E3%83%BC%E3%82%BA&request_locale=ja" target="_blank" rel="noopener noreferrer" title="月華竜 ブラック・ローズ（×1）" data-en-name="Black Rose Moonlight Dragon"><div class="ygo-vcard-img"><span class="ygo-vfallback">月華竜 ブラック・ローズ</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%B9%BB%E5%B1%A4%E3%81%AE%E5%AE%88%E8%AD%B7%E8%80%85%E3%82%A2%E3%83%AB%E3%83%9E%E3%83%87%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer" title="幻層の守護者アルマデス（×1）" data-en-name="Armades, Keeper of Boundaries"><div class="ygo-vcard-img"><span class="ygo-vfallback">幻層の守護者アルマデス</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=I%EF%BC%9AP%E3%83%9E%E3%82%B9%E3%82%AB%E3%83%AC%E3%83%BC%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" title="I：Pマスカレーナ（×1）" data-en-name="I:P Masquerena"><div class="ygo-vcard-img"><span class="ygo-vfallback">I：Pマスカレーナ</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=S%EF%BC%9AP%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88&request_locale=ja" target="_blank" rel="noopener noreferrer" title="S：Pリトルナイト（×1）" data-en-name="S:P Little Knight"><div class="ygo-vcard-img"><span class="ygo-vfallback">S：Pリトルナイト</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89%E3%83%BB%E3%83%88%E3%83%BC%E3%82%AB%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer" title="アクセスコード・トーカー（×1）" data-en-name="Accesscode Talker"><div class="ygo-vcard-img"><span class="ygo-vfallback">アクセスコード・トーカー</span></div><span class="ygo-vbadge">×1</span></a>
+        </div>
+      </div>
+
+      <div class="ygo-recipe-cols">
+        <div class="ygo-recipe-box">
+          <div class="ygo-recipe-head"><span>メイン：モンスター</span><span>27枚</span></div>
+          <ul class="ygo-recipe-ul">
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E8%8A%B1%E8%A9%A9%E3%83%AB%E3%82%AD%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer">耀聖の花詩ルキナ</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E6%B3%A2%E8%A9%A9%E3%83%87%E3%82%A3%E3%83%BC%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer">耀聖の波詩ディーナ</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E6%9C%88%E8%A9%A9%E3%83%95%E3%82%A9%E3%83%AB%E3%83%88%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer">耀聖の月詩フォルトナ</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E9%A2%A8%E8%A9%A9%E3%83%AC%E3%82%AE%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer">耀聖の風詩レギナ</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%87%BF%E3%81%91%E3%82%8B%E8%81%96%E8%A9%A9%E3%81%AE%E7%8D%84%E7%A5%9E%E7%B2%BE&request_locale=ja" target="_blank" rel="noopener noreferrer">燿ける聖詩の獄神精</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%8D%84%E7%A5%9E%E5%BD%B1%E7%B2%BE%EF%BC%8D%E3%82%B8%E3%83%A5%E3%83%8E%E3%83%AB%E3%83%89&request_locale=ja" target="_blank" rel="noopener noreferrer">獄神影精－ジュノルド</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%84%A1%E5%9E%A2%E3%81%AA%E3%82%8B%E8%80%85%20%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A6%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer">無垢なる者 メディウス</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%81%B0%E6%B5%81%E3%81%86%E3%82%89%E3%82%89&request_locale=ja" target="_blank" rel="noopener noreferrer">灰流うらら</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A2%97%E6%AE%96%E3%81%99%E3%82%8BG&request_locale=ja" target="_blank" rel="noopener noreferrer">増殖するG</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A3%E3%83%9F%E3%83%BC%E3%83%BB%E3%83%95%E3%83%AF%E3%83%AD%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer">マルチャミー・フワロス</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A8%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88%E3%83%BB%E3%83%B4%E3%82%A7%E3%83%BC%E3%83%A9%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer">エフェクト・ヴェーラー</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%8E%9F%E5%A7%8B%E7%94%9F%E5%91%BD%E6%85%8B%E3%83%8B%E3%83%93%E3%83%AB&request_locale=ja" target="_blank" rel="noopener noreferrer">原始生命態ニビル</a><span class="ygo-qty">1枚</span></li>
+          </ul>
+        </div>
+        <div class="ygo-recipe-box">
+          <div class="ygo-recipe-head"><span>メイン：魔法・罠</span><span>13枚</span></div>
+          <ul class="ygo-recipe-ul">
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A8%E3%83%AB%E3%83%95%E3%82%A7%E3%83%B3%E3%83%8E%E3%83%BC%E3%83%84%EF%BD%9E%E5%BB%BB%E9%83%B7%E3%81%AE%E3%83%91%E3%83%A9%E3%83%AC%E3%83%AA%E3%82%BA%E3%83%A0%EF%BD%9E&request_locale=ja" target="_blank" rel="noopener noreferrer">エルフェンノーツ～廻郷のパラレリズム～</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%84%A1%E5%9E%A2%E3%81%AA%E3%82%8B%E4%BA%88%E5%B9%BB%E8%A6%96&request_locale=ja" target="_blank" rel="noopener noreferrer">無垢なる予幻視</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%B5%B6%E8%A7%A3%E3%81%AA%E3%82%8B%E7%8D%84%E7%A5%9E%E9%96%80%EF%BC%8D%E3%83%86%E3%83%AB%E3%83%9F%E3%83%8A%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer">絶解なる獄神門－テルミナス</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A2%93%E7%A9%B4%E3%81%AE%E6%8C%87%E5%90%8D%E8%80%85&request_locale=ja" target="_blank" rel="noopener noreferrer">墓穴の指名者</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A8%E3%83%AB%E3%83%95%E3%82%A7%E3%83%B3%E3%83%8E%E3%83%BC%E3%83%84%EF%BD%9E%E7%8B%82%E5%A5%8F%E3%81%AE%E3%83%A9%E3%83%97%E3%82%BD%E3%83%87%E3%82%A3%E3%82%A2%EF%BD%9E&request_locale=ja" target="_blank" rel="noopener noreferrer">エルフェンノーツ～狂奏のラプソディア～</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A8%E3%83%AB%E3%83%95%E3%82%A7%E3%83%B3%E3%83%8E%E3%83%BC%E3%83%84%EF%BD%9E%E8%A8%97%E9%81%B8%E3%81%AE%E3%82%A2%E3%83%AA%E3%82%B9%E3%83%86%E3%82%A3%E3%82%A2%EF%BD%9E&request_locale=ja" target="_blank" rel="noopener noreferrer">エルフェンノーツ～託選のアリスティア～</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%84%A1%E9%99%90%E6%B3%A1%E5%BD%B1&request_locale=ja" target="_blank" rel="noopener noreferrer">無限泡影</a><span class="ygo-qty">2枚</span></li>
+          </ul>
+        </div>
+        <div class="ygo-recipe-box">
+          <div class="ygo-recipe-head"><span>EXデッキ</span><span>15枚</span></div>
+          <ul class="ygo-recipe-ul">
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%8D%84%E8%8A%B1%E3%81%AE%E5%A4%A7%E7%87%BF%E8%81%96%E3%82%B9%E3%83%88%E3%83%AA%E3%83%81%E3%82%A2&request_locale=ja" target="_blank" rel="noopener noreferrer">獄花の大燿聖ストリチア</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%AA%BF%E7%8D%84%E7%A5%9E%E3%82%B8%E3%83%A5%E3%83%8E%E3%83%BC%E3%83%A9&request_locale=ja" target="_blank" rel="noopener noreferrer">調獄神ジュノーラ</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%95%E3%83%AB%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%89%E3%83%BB%E3%83%90%E3%83%AD%E3%83%8D%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer">フルール・ド・バロネス</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%AF%E3%83%AA%E3%82%B9%E3%82%BF%E3%83%AB%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%B0%E3%83%BB%E3%82%B7%E3%83%B3%E3%82%AF%E3%83%AD%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer">クリスタルウィング・シンクロ・ドラゴン</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%AB%E3%82%AA%E3%82%B9%E3%83%BB%E3%82%A2%E3%83%B3%E3%83%98%E3%83%AB%EF%BC%8D%E6%B7%B7%E6%B2%8C%E3%81%AE%E5%8F%8C%E7%BF%BC%EF%BC%8D&request_locale=ja" target="_blank" rel="noopener noreferrer">カオス・アンヘル－混沌の双翼－</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%BB%E3%83%AD%E3%83%BC%E3%82%BA%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer">ブラック・ローズ・ドラゴン</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A2%E3%82%AF%E3%82%BB%E3%83%AB%E3%82%B7%E3%83%B3%E3%82%AF%E3%83%AD%E3%83%BB%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%80%E3%82%B9%E3%83%88%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer">アクセルシンクロ・スターダスト・ドラゴン</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%80%E3%82%B9%E3%83%88%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer">スターダスト・ドラゴン</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%B4%E3%82%A1%E3%83%AC%E3%83%AB%E3%83%AD%E3%83%BC%E3%83%89%E3%83%BBS%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer">ヴァレルロード・S・ドラゴン</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E6%9C%88%E8%8F%AF%E7%AB%9C%20%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%BB%E3%83%AD%E3%83%BC%E3%82%BA&request_locale=ja" target="_blank" rel="noopener noreferrer">月華竜 ブラック・ローズ</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%B9%BB%E5%B1%A4%E3%81%AE%E5%AE%88%E8%AD%B7%E8%80%85%E3%82%A2%E3%83%AB%E3%83%9E%E3%83%87%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer">幻層の守護者アルマデス</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=I%EF%BC%9AP%E3%83%9E%E3%82%B9%E3%82%AB%E3%83%AC%E3%83%BC%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer">I：Pマスカレーナ</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=S%EF%BC%9AP%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88&request_locale=ja" target="_blank" rel="noopener noreferrer">S：Pリトルナイト</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89%E3%83%BB%E3%83%88%E3%83%BC%E3%82%AB%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer">アクセスコード・トーカー</a><span class="ygo-qty">1枚</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="strength">デッキの強みと弱み・注意点</h2>
       <div class="grid-2">
-        <div class="box box-pros"><div class="box-title">強み（メリット）</div><ul><li>《耀聖の花詩ルキナ》《波詩ディーナ》《無垢なる者 メディウス》など1枚初動が非常に太い</li>
+        <div class="blank-box bb-key-color"><div style="font-weight:700;margin-bottom:8px;color:#19448e;">強み（メリット）</div><ul><li>《耀聖の花詩ルキナ》《波詩ディーナ》《無垢なる者 メディウス》など1枚初動が非常に太い</li>
             <li>中央ゾーンへの自己特殊召喚＋永続魔法罠の直接配置により、召喚権を温存しながら動ける</li>
             <li>《フルール・ド・バロネス》《調獄神ジュノーラ》《狂奏のラプソディア》など無効系妨害が多く扱いやすい</li>
             <li>《耀聖の風詩レギナ》により後攻0ターン目から相手ターンに展開・妨害を仕掛けられる</li></ul></div>
-        <div class="box box-cons"><div class="box-title">弱み（課題）</div><ul><li>《獄花の大燿聖ストリチア》や《パラレリズム》使用後はSモンスター縛りが付く（デモンスミス併用時は順序注意）</li>
+        <div class="blank-box"><div style="font-weight:700;margin-bottom:8px;color:#19448e;">弱み（課題）</div><ul><li>《獄花の大燿聖ストリチア》や《パラレリズム》使用後はSモンスター縛りが付く（デモンスミス併用時は順序注意）</li>
             <li>中央メインモンスターゾーンを空ける・入れ替える位置管理のミスに注意が必要</li>
             <li>永続魔法・罠をまとめて割るカード（《ハーピィの羽根帚》《大嵐》）にはケア札を用意したい</li></ul></div>
       </div>
-    </section>
-    <section id="sec-cards" class="article-section">
-      <div class="sec-header"><span class="sec-num">02</span><h2>各キーカード紹介＆注意点</h2></div>
-      <div class="card-list">
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">耀聖の花詩ルキナ</span>
-            <span class="type-pill pill-mon">効果モンスター</span>
-          </div>
-          <p>手札から中央ゾーンへ自己特殊召喚し、エルフェンノーツモンスター（主に《獄神精》）をサーチ。相手ターンには位置入れ替えで相手レベル6以下をバウンス。</p>
-        </div>
 
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">耀聖の波詩ディーナ</span>
-            <span class="type-pill pill-mon">効果モンスター</span>
-          </div>
-          <p>中央ゾーンへ特殊召喚し、デッキからエルフェンノーツ永続魔法（《廻郷のパラレリズム》）を表側で配置。相手ターンには位置入れ替えでランダム1枚ハンデス（エンドまで除外）。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">耀聖の月詩フォルトナ</span>
-            <span class="type-pill pill-mon">効果モンスター</span>
-          </div>
-          <p>中央ゾーンへ特殊召喚し、デッキからエルフェンノーツ永続罠（《狂奏のラプソディア》等）を直接配置。相手ターンは表側魔法・罠をバウンス。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">耀聖の風詩レギナ</span>
-            <span class="type-pill pill-mon">効果モンスター</span>
-          </div>
-          <p>2026年新規の革命児。自分・相手ターンにエルフェンノーツカードを墓地へ送って特殊召喚でき、中央に出ればデッキから別のエルフェンノーツをリクルート。S素材になると手札回収。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">燿ける聖詩の獄神精</span>
-            <span class="type-pill pill-mon">チューナー</span>
-          </div>
-          <p>レベル1チューナー。中央モンスターのレベルを3上げる効果でレベル6の耀聖たちと即座に《バロネス》（Lv10）をS召喚可能。墓地送り時のサーチ効果も強力。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">獄神影精－ジュノルド</span>
-            <span class="type-pill pill-pen">ペンデュラム</span>
-          </div>
-          <p>ルール上エルフェンノーツ扱い。P効果で2ドロー1捨て、EXへ表側で加わると墓地・EXのエルフェンノーツ/獄神を回収でき、永続魔法罠の再利用も可能に。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">獄花の大燿聖ストリチア</span>
-            <span class="type-pill pill-syn">シンクロ Lv7</span>
-          </div>
-          <p>中央にいる限りATK3000。自分・相手メインフェイズに手札・墓地からレベル6以下のエルフェンノーツを蘇生できる展開＆妨害の中核。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">調獄神ジュノーラ</span>
-            <span class="type-pill pill-syn">シンクロ Lv10</span>
-          </div>
-          <p>中央のモンスターをチューナー扱いでS召喚可能。S召喚時に相手場の表側カード全無効、さらに同じ縦列の相手モンスターの素材化を封じるエース。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">エルフェンノーツ～廻郷のパラレリズム～</span>
-            <span class="type-pill pill-spl">永続魔法</span>
-          </div>
-          <p>中央モンスターに効果破壊耐性を付与し、手札・場のモンスター1体を墓地へ送って別属性のエルフェンノーツをデッキからリクルートします。</p>
-        </div>
-      </div>
-      <div class="callout">
-        <div class="callout-title">【重要コラム】中央ゾーンの位置管理とシンクロ縛り</div>
-        <p style="margin-bottom: 8px;">エルフェンノーツを綺麗に回すための2つの鉄則です。</p>
-        <ul style="margin-bottom: 0;"><li><strong>《ストリチア》は中央以外にS召喚する</strong>：序盤の《ルキナ》＋《獄神精》で作る《ストリチア》は、後続の《ディーナ》や《フォルトナ》を中央へ出すために<strong>必ず中央以外のゾーン</strong>に出しましょう。</li>
+      <div class="caption-box cb-key-color"><div class="caption-box-label">【重要コラム】中央ゾーンの位置管理とシンクロ縛り</div><div class="caption-box-content">
+        <p style="margin-bottom:8px;">エルフェンノーツを綺麗に回すための2つの鉄則です。</p>
+        <ul><li><strong>《ストリチア》は中央以外にS召喚する</strong>：序盤の《ルキナ》＋《獄神精》で作る《ストリチア》は、後続の《ディーナ》や《フォルトナ》を中央へ出すために<strong>必ず中央以外のゾーン</strong>に出しましょう。</li>
           <li><strong>シンクロ縛りの順序</strong>：《ストリチア》の蘇生効果や《パラレリズム》の②効果を使うと、そのターンEXからSモンスターしか出せなくなります。デモンスミスや《S：Pリトルナイト》を使う場合は必ず先に済ませましょう。</li></ul>
+      </div></div>
+
+      <h2 id="cards">各キーカードの解説</h2>
+      <p>エルフェンノーツ（2026年環境上位）を回すうえで軸となる主要カードの役割と使い方を解説する。</p>
+      <div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E8%8A%B1%E8%A9%A9%E3%83%AB%E3%82%AD%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">耀聖の花詩ルキナ</a>
+              <span class="ygo-card-meta">効果モンスター</span>
+            </div>
+            <p>手札から中央ゾーンへ自己特殊召喚し、エルフェンノーツモンスター（主に《獄神精》）をサーチ。相手ターンには位置入れ替えで相手レベル6以下をバウンス。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E8%8A%B1%E8%A9%A9%E3%83%AB%E3%82%AD%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E6%B3%A2%E8%A9%A9%E3%83%87%E3%82%A3%E3%83%BC%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">耀聖の波詩ディーナ</a>
+              <span class="ygo-card-meta">効果モンスター</span>
+            </div>
+            <p>中央ゾーンへ特殊召喚し、デッキからエルフェンノーツ永続魔法（《廻郷のパラレリズム》）を表側で配置。相手ターンには位置入れ替えでランダム1枚ハンデス（エンドまで除外）。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E6%B3%A2%E8%A9%A9%E3%83%87%E3%82%A3%E3%83%BC%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E6%9C%88%E8%A9%A9%E3%83%95%E3%82%A9%E3%83%AB%E3%83%88%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">耀聖の月詩フォルトナ</a>
+              <span class="ygo-card-meta">効果モンスター</span>
+            </div>
+            <p>中央ゾーンへ特殊召喚し、デッキからエルフェンノーツ永続罠（《狂奏のラプソディア》等）を直接配置。相手ターンは表側魔法・罠をバウンス。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E6%9C%88%E8%A9%A9%E3%83%95%E3%82%A9%E3%83%AB%E3%83%88%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E9%A2%A8%E8%A9%A9%E3%83%AC%E3%82%AE%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">耀聖の風詩レギナ</a>
+              <span class="ygo-card-meta">効果モンスター</span>
+            </div>
+            <p>2026年新規の革命児。自分・相手ターンにエルフェンノーツカードを墓地へ送って特殊召喚でき、中央に出ればデッキから別のエルフェンノーツをリクルート。S素材になると手札回収。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%80%80%E8%81%96%E3%81%AE%E9%A2%A8%E8%A9%A9%E3%83%AC%E3%82%AE%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%87%BF%E3%81%91%E3%82%8B%E8%81%96%E8%A9%A9%E3%81%AE%E7%8D%84%E7%A5%9E%E7%B2%BE&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">燿ける聖詩の獄神精</a>
+              <span class="ygo-card-meta">チューナー</span>
+            </div>
+            <p>レベル1チューナー。中央モンスターのレベルを3上げる効果でレベル6の耀聖たちと即座に《バロネス》（Lv10）をS召喚可能。墓地送り時のサーチ効果も強力。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%87%BF%E3%81%91%E3%82%8B%E8%81%96%E8%A9%A9%E3%81%AE%E7%8D%84%E7%A5%9E%E7%B2%BE&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%8D%84%E7%A5%9E%E5%BD%B1%E7%B2%BE%EF%BC%8D%E3%82%B8%E3%83%A5%E3%83%8E%E3%83%AB%E3%83%89&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">獄神影精－ジュノルド</a>
+              <span class="ygo-card-meta">ペンデュラム</span>
+            </div>
+            <p>ルール上エルフェンノーツ扱い。P効果で2ドロー1捨て、EXへ表側で加わると墓地・EXのエルフェンノーツ/獄神を回収でき、永続魔法罠の再利用も可能に。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%8D%84%E7%A5%9E%E5%BD%B1%E7%B2%BE%EF%BC%8D%E3%82%B8%E3%83%A5%E3%83%8E%E3%83%AB%E3%83%89&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%8D%84%E8%8A%B1%E3%81%AE%E5%A4%A7%E7%87%BF%E8%81%96%E3%82%B9%E3%83%88%E3%83%AA%E3%83%81%E3%82%A2&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">獄花の大燿聖ストリチア</a>
+              <span class="ygo-card-meta">シンクロ Lv7</span>
+            </div>
+            <p>中央にいる限りATK3000。自分・相手メインフェイズに手札・墓地からレベル6以下のエルフェンノーツを蘇生できる展開＆妨害の中核。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%8D%84%E8%8A%B1%E3%81%AE%E5%A4%A7%E7%87%BF%E8%81%96%E3%82%B9%E3%83%88%E3%83%AA%E3%83%81%E3%82%A2&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%AA%BF%E7%8D%84%E7%A5%9E%E3%82%B8%E3%83%A5%E3%83%8E%E3%83%BC%E3%83%A9&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">調獄神ジュノーラ</a>
+              <span class="ygo-card-meta">シンクロ Lv10</span>
+            </div>
+            <p>中央のモンスターをチューナー扱いでS召喚可能。S召喚時に相手場の表側カード全無効、さらに同じ縦列の相手モンスターの素材化を封じるエース。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%AA%BF%E7%8D%84%E7%A5%9E%E3%82%B8%E3%83%A5%E3%83%8E%E3%83%BC%E3%83%A9&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A8%E3%83%AB%E3%83%95%E3%82%A7%E3%83%B3%E3%83%8E%E3%83%BC%E3%83%84%EF%BD%9E%E5%BB%BB%E9%83%B7%E3%81%AE%E3%83%91%E3%83%A9%E3%83%AC%E3%83%AA%E3%82%BA%E3%83%A0%EF%BD%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">エルフェンノーツ～廻郷のパラレリズム～</a>
+              <span class="ygo-card-meta">永続魔法</span>
+            </div>
+            <p>中央モンスターに効果破壊耐性を付与し、手札・場のモンスター1体を墓地へ送って別属性のエルフェンノーツをデッキからリクルートします。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A8%E3%83%AB%E3%83%95%E3%82%A7%E3%83%B3%E3%83%8E%E3%83%BC%E3%83%84%EF%BD%9E%E5%BB%BB%E9%83%B7%E3%81%AE%E3%83%91%E3%83%A9%E3%83%AC%E3%83%AA%E3%82%BA%E3%83%A0%EF%BD%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
       </div>
-    </section>
-    <section id="sec-types" class="article-section">
-      <div class="sec-header"><span class="sec-num">03</span><h2>デッキのパターン（構築タイプ比較）</h2></div>
-      <div class="table-wrap">
+
+      <h2 id="combos">1枚初動の展開ルート</h2>
+      <p>代表的な初動カードからの基本展開。タブを切り替えて確認してほしい。</p>
+      <div class="ygo-tabs" role="tablist">
+        <button class="ygo-tab-btn active" data-tab="combo-1" type="button">耀聖の花詩ルキナ 1枚</button>
+        <button class="ygo-tab-btn" data-tab="combo-2" type="button">耀聖の風詩レギナ＋エルフェンノーツ</button>
+      </div>
+      <div id="combo-1" class="ygo-tab-panel active">
+        <div class="blank-box bb-key-color">
+          <strong>【必要札：耀聖の花詩ルキナ 1枚 ｜ 基本4妨害ルート】</strong><br />
+          <strong>最終盤面：</strong>《フルール・ド・バロネス》（中央・効果破壊耐性＋万能無効）＋《獄花の大燿聖ストリチア》（相手ターン墓地から耀聖を蘇生して妨害）＋《パラレリズム》＋《狂奏のラプソディア》（蘇生＆表側無効）の計4妨害
+        </div>
+        <div class="blank-box">
+          <ol>
+            <li>手札から《耀聖の花詩ルキナ》を中央のメインモンスターゾーンに特殊召喚し、効果で《燿ける聖詩の獄神精》をサーチ。</li>
+            <li>《獄神精》を通常召喚し、《ルキナ》＋《獄神精》で《獄花の大燿聖ストリチア》（Lv7）を<strong>中央以外</strong>のゾーンにS召喚。</li>
+            <li>墓地の《獄神精》効果で《耀聖の波詩ディーナ》をサーチ→中央ゾーンへ特殊召喚し、《エルフェンノーツ～廻郷のパラレリズム～》を場に置く。</li>
+            <li>《パラレリズム》効果で《ディーナ》を墓地へ送り、デッキから《耀聖の月詩フォルトナ》を中央ゾーンに特殊召喚→効果で《エルフェンノーツ～狂奏のラプソディア～》を場に置く。</li>
+            <li>《ストリチア》効果で墓地の《獄神精》を蘇生→《獄神精》効果で中央の《フォルトナ》のレベルを9に変更。</li>
+            <li>《獄神精》（Lv1）＋《フォルトナ》（Lv9）で《フルール・ド・バロネス》（Lv10）を中央ゾーンにS召喚してターンエンド。</li>
+          </ol>
+        </div>
+      </div>
+      <div id="combo-2" class="ygo-tab-panel">
+        <div class="blank-box bb-key-color">
+          <strong>【必要札：レギナ＋エルフェンノーツカード ｜ 相手ターン0ターン目妨害】</strong><br />
+          <strong>ポイント：</strong>後攻でも相手の先攻展開中に干渉できるため、汎用誘発と合わせて後攻勝率を大きく引き上げます。
+        </div>
+        <div class="blank-box">
+          <ol>
+            <li>相手ターンに《耀聖の風詩レギナ》の効果を発動し、手札のエルフェンノーツカードを墓地へ送って中央ゾーンへ特殊召喚。</li>
+            <li>中央へ着地した《レギナ》効果でデッキから《ルキナ》や《獄神精》を特殊召喚し、相手の展開に合わせてバウンスや妨害を仕掛けます。</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2 id="handtraps">G・フワロスなど手札誘発の受け方</h2>
+      <p>環境で遭遇率の高い主要誘発への対処法。項目をタップして詳細を確認できる。</p>
+      <div class="ygo-acc-item open">
+        <button class="ygo-acc-btn" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="ygo-acc-icon">+</span>
+        </button>
+        <div class="ygo-acc-body">
+          <p><strong>基本方針：最小限の特殊召喚で《狂奏のラプソディア》＋《ジュノルド》2ドローや《ストリチア》着地で止まる。</strong></p>
+          <ul>
+            <li>《ルキナ》や《ディーナ》の手札からの特殊召喚は《フワロス》に反応しないため、EX展開を1回に抑えて《ストリチア》＋《ラプソディア》を構えれば最小ドローで返せます。</li>
+          </ul>
+        </div>
+      </div>
+<div class="ygo-acc-item">
+        <button class="ygo-acc-btn" type="button">
+          <span>灰流うらら / 無限泡影 の貫通</span>
+          <span class="ygo-acc-icon">+</span>
+        </button>
+        <div class="ygo-acc-body">
+          <p><strong>《ディーナ》《フォルトナ》は「デッキから表側で置く」ため《灰流うらら》を受けません。</strong></p>
+          <ul>
+            <li>《ルキナ》に無効系をもらっても、手札の《レギナ》や《メディウス》《パラレリズム》から容易に貫通できます。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="goingsecond">後攻の捲り・ワンキル方針</h2>
+      <p>後攻では《耀聖の風詩レギナ》と誘発で妨害を減らし、《調獄神ジュノーラ》の全無効や《ブラック・ローズ・ドラゴン》の全破壊で一気に盤面を捲ります。</p>
+      <ul><li><strong>《調獄神ジュノーラ》の盤面全無効</strong>：相手の制圧モンスターをまとめて無力化し、そのまま高打点でワンキルへ持ち込みます。</li>
+        <li><strong>《ルキナ》1枚からの《ブラック・ローズ・ドラゴン》</strong>：中央に《ルキナ》→《獄神精》召喚だけでレベル7《ブラック・ローズ》で盤面をリセットできます。</li></ul>
+
+      <h2 id="patterns">デッキの型と採用候補カード</h2>
+      <div class="scrollable-table">
         <table>
           <thead><tr><th>構築タイプ</th><th>特徴・強み</th><th>弱点・注意点</th><th>こんな人におすすめ</th></tr></thead>
           <tbody>            <tr>
@@ -265,153 +408,187 @@
             </tr></tbody>
         </table>
       </div>
-    </section>
-    <section id="sec-recipe" class="article-section">
-      <div class="sec-header"><span class="sec-num">04</span><h2>サンプルレシピ（純エルフェンノーツ・2026年新規軸・40枚＋EX15枚）</h2></div>
-      <p>《レギナ》《ジュノルド》《テルミナス》《メディウス》で初動とリソースを盤石にした、扱いやすく強力な環境構築です。</p>
-      <div class="recipe-grid">
-        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：モンスター</span><span>27枚</span></div><ul class="recipe-list"><li><span>耀聖の花詩ルキナ</span><span class="qty">×3</span></li>
-            <li><span>耀聖の波詩ディーナ</span><span class="qty">×3</span></li>
-            <li><span>耀聖の月詩フォルトナ</span><span class="qty">×2</span></li>
-            <li><span>耀聖の風詩レギナ</span><span class="qty">×3</span></li>
-            <li><span>燿ける聖詩の獄神精</span><span class="qty">×2</span></li>
-            <li><span>獄神影精－ジュノルド</span><span class="qty">×2</span></li>
-            <li><span>無垢なる者 メディウス</span><span class="qty">×3</span></li>
-            <li><span>灰流うらら</span><span class="qty">×2</span></li>
-            <li><span>増殖するG</span><span class="qty">×1</span></li>
-            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
-            <li><span>エフェクト・ヴェーラー</span><span class="qty">×2</span></li>
-            <li><span>原始生命態ニビル</span><span class="qty">×1</span></li></ul></div>
-        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：魔法・罠</span><span>13枚</span></div><ul class="recipe-list"><li><span>エルフェンノーツ～廻郷のパラレリズム～</span><span class="qty">×2</span></li>
-            <li><span>無垢なる予幻視</span><span class="qty">×3</span></li>
-            <li><span>絶解なる獄神門－テルミナス</span><span class="qty">×2</span></li>
-            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
-            <li><span>エルフェンノーツ～狂奏のラプソディア～</span><span class="qty">×1</span></li>
-            <li><span>エルフェンノーツ～託選のアリスティア～</span><span class="qty">×1</span></li>
-            <li><span>無限泡影</span><span class="qty">×2</span></li></ul></div>
-        <div class="recipe-box"><div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div><ul class="recipe-list"><li><span>獄花の大燿聖ストリチア</span><span class="qty">×2</span></li>
-            <li><span>調獄神ジュノーラ</span><span class="qty">×1</span></li>
-            <li><span>フルール・ド・バロネス</span><span class="qty">×1</span></li>
-            <li><span>クリスタルウィング・シンクロ・ドラゴン</span><span class="qty">×1</span></li>
-            <li><span>カオス・アンヘル－混沌の双翼－</span><span class="qty">×1</span></li>
-            <li><span>ブラック・ローズ・ドラゴン</span><span class="qty">×1</span></li>
-            <li><span>アクセルシンクロ・スターダスト・ドラゴン</span><span class="qty">×1</span></li>
-            <li><span>スターダスト・ドラゴン</span><span class="qty">×1</span></li>
-            <li><span>ヴァレルロード・S・ドラゴン</span><span class="qty">×1</span></li>
-            <li><span>月華竜 ブラック・ローズ</span><span class="qty">×1</span></li>
-            <li><span>幻層の守護者アルマデス</span><span class="qty">×1</span></li>
-            <li><span>I：Pマスカレーナ</span><span class="qty">×1</span></li>
-            <li><span>S：Pリトルナイト</span><span class="qty">×1</span></li>
-            <li><span>アクセスコード・トーカー</span><span class="qty">×1</span></li></ul></div>
-      </div>
       <h3>採用候補・入れ替え枠</h3>
       <ul><li><strong>《デモンスミス》パッケージ</strong>：《メディウス》1枚から《DDD怒涛大王エグゼクティブ・シーザー》を追加したい場合の最有力出張枠。</li>
         <li><strong>《混絶獄神ヴィードリウム》</strong>：《テルミナス》から《獄神精》や《ジュノルド》の展開をさらに太くする採用候補。</li></ul>
-    </section>
-    <section id="sec-combos" class="article-section">
-      <div class="sec-header"><span class="sec-num">05</span><h2>1枚初動展開（基本ルート）</h2></div>
-      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
-      <div class="tab-buttons" role="tablist">        <button class="tab-btn active" data-tab="combo-1" role="tab">耀聖の花詩ルキナ 1枚</button>
-        <button class="tab-btn" data-tab="combo-2" role="tab">耀聖の風詩レギナ＋エルフェンノーツ</button></div>
-            <div id="combo-1" class="tab-panel active">
-        <div class="combo-meta">
-          <span class="combo-tag">必要札：耀聖の花詩ルキナ 1枚</span>
-          <span class="combo-tag">基本4妨害ルート</span>
-        </div>
-        <ol class="combo-steps">
-          <li>手札から《耀聖の花詩ルキナ》を中央のメインモンスターゾーンに特殊召喚し、効果で《燿ける聖詩の獄神精》をサーチ。</li>
-          <li>《獄神精》を通常召喚し、《ルキナ》＋《獄神精》で《獄花の大燿聖ストリチア》（Lv7）を<strong>中央以外</strong>のゾーンにS召喚。</li>
-          <li>墓地の《獄神精》効果で《耀聖の波詩ディーナ》をサーチ→中央ゾーンへ特殊召喚し、《エルフェンノーツ～廻郷のパラレリズム～》を場に置く。</li>
-          <li>《パラレリズム》効果で《ディーナ》を墓地へ送り、デッキから《耀聖の月詩フォルトナ》を中央ゾーンに特殊召喚→効果で《エルフェンノーツ～狂奏のラプソディア～》を場に置く。</li>
-          <li>《ストリチア》効果で墓地の《獄神精》を蘇生→《獄神精》効果で中央の《フォルトナ》のレベルを9に変更。</li>
-          <li>《獄神精》（Lv1）＋《フォルトナ》（Lv9）で《フルール・ド・バロネス》（Lv10）を中央ゾーンにS召喚してターンエンド。</li>
-        </ol>
-        <div class="endboard">
-          <strong>最終盤面：</strong>《フルール・ド・バロネス》（中央・効果破壊耐性＋万能無効）＋《獄花の大燿聖ストリチア》（相手ターン墓地から耀聖を蘇生して妨害）＋《パラレリズム》＋《狂奏のラプソディア》（蘇生＆表側無効）の計4妨害
+            </div>
+            <!-- ▲ ここまで game-blog.net 記事本文部品 ▲ -->
+
+            <footer class="article-footer entry-footer">
+              <div class="entry-categories-tags ctdt-one-row">
+                <div class="entry-categories"><a class="cat-link" href="index.html"><span class="fa fa-folder tax-icon" aria-hidden="true"></span>シンクロ / 環境Tier2</a></div>
+                <div class="entry-tags">
+                  <a class="tag-link" href="index.html"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>遊戯王OCG</a>
+              <a class="tag-link" href="index.html"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>エルフェンノーツ（2026年環境上位）</a>
+              <a class="tag-link" href="index.html"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>シンクロ</a>
+              <a class="tag-link" href="index.html"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>デッキレシピ</a>
+              <a class="tag-link" href="index.html"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>1枚初動展開</a>
+                </div>
+              </div>
+            </footer>
+          </article>
+        </main>
+
+        <div id="sidebar" class="sidebar nwa cf" role="complementary">
+          <aside id="popular_entries-5" class="widget widget-sidebar widget-sidebar-standard widget_popular_entries">
+            <h3 class="widget-sidebar-title widget-title">人気記事</h3>
+          <div class="popular-entry-cards widget-entry-cards no-icon cf">
+            <a href="amazoness_harpie_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-1" title="【遊戯王OCG】アマゾネス・ハーピィ完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Amazoness Princess" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】アマゾネス・ハーピィ完全解説｜環境Tier1構築</div>
+                </div>
+              </div>
+            </a>
+            <a href="red_dragon_archfiend_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-2" title="【遊戯王OCG】レッド・デーモンズ・ドラゴン完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Scarred Dragon Archfiend" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】レッド・デーモンズ・ドラゴン完全解説｜レシピ＆展開</div>
+                </div>
+              </div>
+            </a>
+            <a href="ryzeal_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-3" title="【遊戯王OCG】ライゼオル（Ryzeal）完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Ryzeal Detonator" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】ライゼオル（Ryzeal）完全解説｜1枚初動＆誘発受け</div>
+                </div>
+              </div>
+            </a>
+            <a href="maliss_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-4" title="【遊戯王OCG】M∀LICE（マリス）完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Maliss &lt;Q&gt; Hearts Crypter" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】M∀LICE（マリス）完全解説｜除外リンク展開</div>
+                </div>
+              </div>
+            </a>
+            <a href="blue_eyes_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-5" title="【遊戯王OCG】原石青眼（ブルーアイズ）完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Blue-Eyes Ultimate Spirit Dragon" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】原石青眼（ブルーアイズ）完全解説｜シフル展開</div>
+                </div>
+              </div>
+            </a>
+          </div>
+          </aside>
+
+          <aside id="block-2" class="widget widget-sidebar widget-sidebar-standard widget_block widget_search">
+            <form id="cocoonSearchForm" role="search" method="get" action="index.html" class="wp-block-search__button-outside wp-block-search__text-button wp-block-search">
+              <label class="wp-block-search__label" for="wp-block-search__input-1">検索</label>
+              <div class="wp-block-search__inside-wrapper">
+                <input class="wp-block-search__input" id="wp-block-search__input-1" placeholder="テーマ名・カード名で検索" value="" type="search" name="s" />
+                <button aria-label="検索" class="wp-block-search__button wp-element-button" type="submit">検索</button>
+              </div>
+            </form>
+          </aside>
+
+          <div id="sidebar-scroll" class="sidebar-scroll">
+            <aside id="block-5" class="widget widget-sidebar widget-sidebar-scroll widget_block">
+              <div class="wp-block-group is-layout-flow wp-block-group-is-layout-flow">
+                <h2 class="wp-block-heading">アーカイブ</h2>
+                <ul class="wp-block-archives-list wp-block-archives">
+                  <li><a href="index.html" class="" data-filter="all"><span class="list-item-caption">2026年12月（16）</span></a></li>
+                </ul>
+              </div>
+            </aside>
+
+            <aside id="block-6" class="widget widget-sidebar widget-sidebar-scroll widget_block">
+              <div class="wp-block-group is-layout-flow wp-block-group-is-layout-flow">
+                <h2 class="wp-block-heading">カテゴリー</h2>
+                <ul class="wp-block-categories-list wp-block-categories-taxonomy-category wp-block-categories">
+                  <li class="cat-item"><a href="index.html" class="" data-filter="all"><span class="list-item-caption">すべてのテーマ（16）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-fusion" class="" data-filter="fusion"><span class="list-item-caption">融合（8）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-synchro" class="" data-filter="synchro"><span class="list-item-caption">シンクロ（8）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-xyz" class="" data-filter="xyz"><span class="list-item-caption">エクシーズ（2）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-link" class="" data-filter="link"><span class="list-item-caption">リンク（6）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-ritual" class="" data-filter="ritual"><span class="list-item-caption">儀式（2）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-pendulum" class="" data-filter="pendulum"><span class="list-item-caption">ペンデュラム（2）</span></a></li>
+                </ul>
+              </div>
+            </aside>
+
+            <aside id="tag_cloud-4" class="widget widget-sidebar widget-sidebar-scroll widget_tag_cloud">
+              <h3 class="widget-sidebar-scroll-title widget-title">タグ</h3>
+              <div class="tagcloud">
+                <a href="index.html" class="tag-cloud-link" data-tag="環境Tier1"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>環境Tier1</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="2026新テーマ"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>2026新テーマ</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="2026新規"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>2026新規強化</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="環境常連"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>環境常連</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="G受け"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>G・フワロス受け</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="罪宝"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>罪宝・アザミナ</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="デモンスミス"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>デモンスミス</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="ドラゴン族"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>ドラゴン族</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="悪魔族"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>悪魔族</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="後攻ワンキル"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>後攻ワンキル</span></a>
+              </div>
+            </aside>
+          </div>
         </div>
       </div>
-      <div id="combo-2" class="tab-panel">
-        <div class="combo-meta">
-          <span class="combo-tag">必要札：レギナ＋エルフェンノーツカード</span>
-          <span class="combo-tag">相手ターン0ターン目妨害</span>
-        </div>
-        <ol class="combo-steps">
-          <li>相手ターンに《耀聖の風詩レギナ》の効果を発動し、手札のエルフェンノーツカードを墓地へ送って中央ゾーンへ特殊召喚。</li>
-          <li>中央へ着地した《レギナ》効果でデッキから《ルキナ》や《獄神精》を特殊召喚し、相手の展開に合わせてバウンスや妨害を仕掛けます。</li>
-        </ol>
-        <div class="endboard">
-          <strong>ポイント：</strong>後攻でも相手の先攻展開中に干渉できるため、汎用誘発と合わせて後攻勝率を大きく引き上げます。
-        </div>
-      </div>
-    </section>
-    <section id="sec-handtraps" class="article-section">
-      <div class="sec-header"><span class="sec-num">06</span><h2>手札誘発の受け方・ケア</h2></div>
-      <p>実戦で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
-            <div class="accordion-item open">
-        <button class="accordion-trigger" type="button">
-          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
-          <span class="accordion-icon">+</span>
-        </button>
-        <div class="accordion-content">
-          <p><strong>基本方針：最小限の特殊召喚で《狂奏のラプソディア》＋《ジュノルド》2ドローや《ストリチア》着地で止まる。</strong></p>
-          <ul>
-            <li>《ルキナ》や《ディーナ》の手札からの特殊召喚は《フワロス》に反応しないため、EX展開を1回に抑えて《ストリチア》＋《ラプソディア》を構えれば最小ドローで返せます。</li>
-          </ul>
+    </div>
+
+    <footer id="footer" class="footer footer-container nwa" itemscope itemtype="https://schema.org/WPFooter">
+      <div id="footer-in" class="footer-in wrap cf">
+        <div class="footer-bottom fdt-logo fnm-text-width cf">
+          <div class="footer-bottom-logo">
+            <div class="logo logo-footer logo-text">
+              <a href="index.html" class="site-name site-name-text-link" itemprop="url">
+                <span class="site-name-text" itemprop="name about">Glogコピー</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer-bottom-content">
+            <div class="source-org copyright">&copy; 2026 Glogコピー.</div>
+          </div>
         </div>
       </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger" type="button">
-          <span>灰流うらら / 無限泡影 の貫通</span>
-          <span class="accordion-icon">+</span>
-        </button>
-        <div class="accordion-content">
-          <p><strong>《ディーナ》《フォルトナ》は「デッキから表側で置く」ため《灰流うらら》を受けません。</strong></p>
-          <ul>
-            <li>《ルキナ》に無効系をもらっても、手札の《レギナ》や《メディウス》《パラレリズム》から容易に貫通できます。</li>
-          </ul>
+    </footer>
+
+    <ul class="mobile-footer-menu-buttons mobile-menu-buttons">
+      <li class="home-menu-button menu-button">
+        <a href="index.html" class="menu-button-in">
+          <span class="home-menu-icon menu-icon"><span class="fa fa-home" aria-hidden="true"></span></span>
+          <span class="home-menu-caption menu-caption">ホーム</span>
+        </a>
+      </li>
+      <li class="search-menu-button menu-button">
+        <input id="search-menu-input" type="checkbox" class="display-none" />
+        <label id="search-menu-open" class="menu-open menu-button-in" for="search-menu-input">
+          <span class="search-menu-icon menu-icon"><span class="fa fa-search" aria-hidden="true"></span></span>
+          <span class="search-menu-caption menu-caption">検索</span>
+        </label>
+        <label class="display-none" id="search-menu-close" for="search-menu-input"></label>
+        <div id="search-menu-content" class="search-menu-content">
+          <form id="mobSearchForm" class="search-box input-box" method="get" action="index.html">
+            <input id="mobSearchInput" type="text" placeholder="サイト内を検索" name="s" class="search-edit" aria-label="input" value="" />
+            <button type="submit" class="search-submit" aria-label="button"><span class="fa fa-search" aria-hidden="true"></span></button>
+          </form>
         </div>
-      </div>
-    </section>
-    <section id="sec-goingsecond" class="article-section">
-      <div class="sec-header"><span class="sec-num">07</span><h2>後攻の捲り・ワンキル方針</h2></div>
-      <p>後攻では《耀聖の風詩レギナ》と誘発で妨害を減らし、《調獄神ジュノーラ》の全無効や《ブラック・ローズ・ドラゴン》の全破壊で一気に盤面を捲ります。</p>
-      <ul><li><strong>《調獄神ジュノーラ》の盤面全無効</strong>：相手の制圧モンスターをまとめて無力化し、そのまま高打点でワンキルへ持ち込みます。</li>
-        <li><strong>《ルキナ》1枚からの《ブラック・ローズ・ドラゴン》</strong>：中央に《ルキナ》→《獄神精》召喚だけでレベル7《ブラック・ローズ》で盤面をリセットできます。</li></ul>
-    </section>
-  </main>
-  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
-  <footer><p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p></footer>
-  <script>
-    (function () {
-      const tabButtons = document.querySelectorAll(".tab-btn");
-      const tabPanels = document.querySelectorAll(".tab-panel");
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const targetId = btn.dataset.tab;
-          tabButtons.forEach((b) => b.classList.remove("active"));
-          tabPanels.forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          const target = document.getElementById(targetId);
-          if (target) target.classList.add("active");
-        });
-      });
-      document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
-        trigger.addEventListener("click", () => trigger.parentElement.classList.toggle("open"));
-      });
-      const sections = document.querySelectorAll("section.article-section");
-      const tocLinks = document.querySelectorAll(".toc-link");
-      const backToTop = document.getElementById("backToTop");
-      window.addEventListener("scroll", () => {
-        const scrollY = window.scrollY;
-        backToTop.classList.toggle("show", scrollY > 400);
-        let currentId = "";
-        sections.forEach((sec) => { if (scrollY >= sec.offsetTop - 90) currentId = sec.id; });
-        if (currentId) {
-          tocLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + currentId));
-        }
-      });
-      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    })();
-  </script>
+      </li>
+      <li class="top-menu-button menu-button">
+        <a href="#" class="go-to-top-common top-menu-a menu-button-in">
+          <span class="top-menu-icon menu-icon"><span class="fa fa-arrow-up" aria-hidden="true"></span></span>
+          <span class="top-menu-caption menu-caption">トップ</span>
+        </a>
+      </li>
+      <li class="sidebar-menu-button menu-button">
+        <a href="#sidebar" class="menu-button-in">
+          <span class="sidebar-menu-icon menu-icon"><span class="fa fa-outdent" aria-hidden="true"></span></span>
+          <span class="sidebar-menu-caption menu-caption">サイドバー</span>
+        </a>
+      </li>
+    </ul>
+
+    <div id="go-to-top" class="go-to-top">
+      <button class="go-to-top-button go-to-top-common go-to-top-hide go-to-top-button-icon-font" aria-label="トップへ戻る">
+        <span class="fa fa-angle-double-up"></span>
+      </button>
+    </div>
+  </div>
+  <script src="common.js"></script>
 </body>
 </html>

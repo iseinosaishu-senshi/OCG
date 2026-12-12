@@ -2,253 +2,393 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>【遊戯王OCG】暗黒の太陽神（太陽神）完全解説｜展開・誘発受け・サンプルレシピ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --text: #1c1e21;
-      --text-muted: #5a6069;
-      --border: #e2e5ea;
-      --black: #141518;
-      --accent: #ca8a04;
-      --accent-dark: #854d0e;
-      --accent-soft: #fefce8;
-      --accent-border: #fde047;
-      --radius: 12px;
-      --shadow: 0 4px 16px rgba(20, 21, 24, 0.06);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .top-bar { background: var(--black); color: #fff; padding: 10px 20px; font-size: 13px; border-bottom: 1px solid #2b2d33; }
-    .top-bar-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .top-bar a { color: #d6dbe2; font-weight: 700; }
-    .top-bar a:hover { color: #fff; }
-    .hero { background: var(--black); color: #fff; border-bottom: 4px solid var(--accent); padding: 40px 20px 36px; }
-    .hero-inner { max-width: 980px; margin: 0 auto; }
-    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
-    .badge-accent { background: var(--accent); color: #fff; }
-    .badge-dark { background: #272a30; color: #e2e5ea; }
-    .hero h1 { font-size: clamp(24px, 4.2vw, 38px); font-weight: 900; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.02em; }
-    .hero p { color: #c7ccd4; font-size: 15px; max-width: 740px; }
-    .toc-nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); }
-    .toc-inner { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-    .toc-inner::-webkit-scrollbar { display: none; }
-    .toc-link { white-space: nowrap; padding: 12px 12px; font-size: 13px; font-weight: 700; color: var(--text-muted); border-bottom: 3px solid transparent; transition: color 0.18s, border-color 0.18s; }
-    .toc-link:hover { color: var(--black); text-decoration: none; }
-    .toc-link.active { color: var(--accent); border-bottom-color: var(--accent); }
-    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
-    section.article-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; margin-bottom: 28px; box-shadow: var(--shadow); scroll-margin-top: 64px; }
-    .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--black); }
-    .sec-num { background: var(--accent); color: #fff; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; }
-    .sec-header h2 { font-size: clamp(19px, 2.8vw, 24px); font-weight: 900; color: var(--black); }
-    h3 { font-size: 17px; font-weight: 800; color: var(--black); margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
-    p { margin-bottom: 14px; }
-    ul, ol { padding-left: 22px; margin-bottom: 14px; }
-    li { margin-bottom: 6px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
-    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
-    .box-pros { border-top: 3px solid var(--accent); }
-    .box-cons { border-top: 3px solid var(--black); }
-    .box-title { font-weight: 900; font-size: 15px; margin-bottom: 10px; color: var(--black); }
-    .card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .card-item { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
-    .card-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-    .card-name { font-weight: 900; font-size: 15px; color: var(--black); }
-    .type-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
-    .pill-mon { background: #fff0e6; color: #b54708; border: 1px solid #f7c7a8; }
-    .pill-syn { background: #f2f4f7; color: #1d2939; border: 1px solid #cfd4dc; }
-    .pill-xyz { background: #1f242d; color: #f8fafc; border: 1px solid #141518; }
-    .pill-lnk { background: #e6f0ff; color: #0b4db8; border: 1px solid #b4d0ff; }
-    .pill-fus { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
-    .pill-rit { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-    .pill-pen { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-    .pill-spl { background: #e8f7f0; color: #067647; border: 1px solid #a6e3c6; }
-    .pill-trp { background: #fcebf3; color: #a11657; border: 1px solid #f4bdd7; }
-    .card-item p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
-    .callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 18px 20px; margin-top: 20px; }
-    .callout-title { font-weight: 900; color: var(--accent-dark); margin-bottom: 8px; font-size: 15px; }
-    .table-wrap { overflow-x: auto; margin: 14px 0; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
-    th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
-    th { background: var(--black); color: #fff; font-weight: 700; }
-    tbody tr:nth-child(even) { background: #fafbfc; }
-    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
-    .recipe-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .recipe-box-head { background: var(--black); color: #fff; padding: 10px 14px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
-    .recipe-box-head.ex { background: var(--accent); }
-    .recipe-list { list-style: none; padding: 10px 14px; margin: 0; font-size: 13.5px; }
-    .recipe-list li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eaedf1; margin: 0; }
-    .recipe-list li:last-child { border-bottom: none; }
-    .qty { font-weight: 900; color: var(--accent); margin-left: 10px; }
-    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .tab-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.18s; }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .tab-panel { display: none; border: 1px solid var(--border); border-radius: 10px; padding: 20px; background: #fcfcfd; }
-    .tab-panel.active { display: block; }
-    .combo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; }
-    .combo-tag { background: var(--black); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
-    .combo-steps { counter-reset: step; list-style: none; padding-left: 0; }
-    .combo-steps li { position: relative; padding-left: 34px; margin-bottom: 10px; font-size: 14.5px; }
-    .combo-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--black); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-    .endboard { margin-top: 16px; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; border: 1px solid var(--accent-border); font-size: 14px; }
-    .accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; background: #fff; }
-    .accordion-trigger { width: 100%; text-align: left; background: var(--bg); border: none; padding: 15px 18px; font-size: 15px; font-weight: 800; font-family: inherit; color: var(--black); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .accordion-trigger:hover { background: #eef0f4; }
-    .accordion-icon { color: var(--accent); font-weight: 900; font-size: 18px; transition: transform 0.2s; }
-    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
-    .accordion-content { display: none; padding: 16px 18px; border-top: 1px solid var(--border); font-size: 14.5px; }
-    .accordion-item.open .accordion-content { display: block; }
-    .back-to-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: #fff; border: 2px solid var(--accent); font-size: 18px; font-weight: 900; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; }
-    .back-to-top.show { opacity: 1; pointer-events: auto; }
-    .back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
-    footer { text-align: center; padding: 28px 20px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
-    @media (max-width: 640px) { section.article-section { padding: 20px 16px; } .hero { padding: 28px 16px 24px; } .container { padding: 20px 12px 64px; } }
-  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <title>【遊戯王OCG】暗黒の太陽神（太陽神）完全解説｜展開・誘発受け・サンプルレシピ | Glogコピー</title>
 </head>
-<body>
-  <div class="top-bar">
-    <div class="top-bar-inner">
-      <a href="index.html">← テーマ一覧へ戻る</a>
-      <span>YU-GI-OH! OCG テーマ解説</span>
-    </div>
-  </div>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-badges">
-        <span class="badge badge-accent">2026年10月新テーマ</span>
-        <span class="badge badge-dark">融合召喚・神属性</span>
-        <span class="badge badge-dark">幻神獣族 / 闇マリク軸</span>
+<body class="single single-post custom-background wp-theme-cocoon-master wp-child-theme-cocoon-child-master body public-page page-body ff-noto-sans-jp fz-16px fw-400 hlt-center-logo-wrap scrollable-sidebar no-scrollable-main sidebar-right mblt-footer-mobile-buttons scrollable-mobile-buttons author-guest mobile-button-fmb no-mobile-sidebar font-awesome-4" itemscope itemtype="https://schema.org/WebPage">
+  <div id="container" class="container cf">
+    <div id="header-container" class="header-container">
+      <div id="header-container-in" class="header-container-in hlt-center-logo">
+        <header id="header" class="header cf" itemscope itemtype="https://schema.org/WPHeader">
+          <div id="header-in" class="header-in wrap cf" itemscope itemtype="https://schema.org/WebSite">
+            <div class="tagline" itemprop="alternativeHeadline">ゲーマーのゲーマーによるゲーマーのためのブログ（遊戯王OCGアーカイブ）</div>
+            <div class="logo logo-header logo-text">
+              <a href="index.html" class="site-name site-name-text-link" itemprop="url">
+                <span class="site-name-text" itemprop="name about">Glogコピー</span>
+              </a>
+            </div>
+          </div>
+        </header>
+        <nav id="navi" class="navi cf" itemscope itemtype="https://schema.org/SiteNavigationElement">
+          <div id="navi-in" class="navi-in wrap cf">
+            <ul id="menu-global" class="menu-top menu-header menu-pc">
+              <li class="menu-item"><a href="index.html" class="cocoon-cat-filter" data-filter="all"><div class="caption-wrap"><div class="item-label">ホーム</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-fusion" class="cocoon-cat-filter" data-filter="fusion"><div class="caption-wrap"><div class="item-label">融合</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-synchro" class="cocoon-cat-filter" data-filter="synchro"><div class="caption-wrap"><div class="item-label">シンクロ</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-xyz" class="cocoon-cat-filter" data-filter="xyz"><div class="caption-wrap"><div class="item-label">エクシーズ</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-link" class="cocoon-cat-filter" data-filter="link"><div class="caption-wrap"><div class="item-label">リンク</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-ritual" class="cocoon-cat-filter" data-filter="ritual"><div class="caption-wrap"><div class="item-label">儀式</div></div></a></li>
+              <li class="menu-item"><a href="index.html#cat-pendulum" class="cocoon-cat-filter" data-filter="pendulum"><div class="caption-wrap"><div class="item-label">ペンデュラム</div></div></a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <h1>暗黒の太陽神（ラーの翼神竜／太陽神）完全解説</h1>
-      <p>2026年10月『IMMORTAL PHOENIX』のパッケージを飾った闇マリク＆《ラーの翼神竜》の本格テーマ化。完全耐性＆非対象墓地送りの《暗黒の太陽神－ラーの翼神竜》で相手盤面を問答無用で焼き尽くします。</p>
     </div>
-  </header>
-  <nav class="toc-nav" aria-label="記事の目次">
-    <div class="toc-inner">
-      <a class="toc-link active" href="#sec-intro">1. テーマ紹介</a>
-      <a class="toc-link" href="#sec-cards">2. キーカード＆注意点</a>
-      <a class="toc-link" href="#sec-types">3. デッキの型</a>
-      <a class="toc-link" href="#sec-recipe">4. サンプルレシピ</a>
-      <a class="toc-link" href="#sec-combos">5. 1枚初動展開</a>
-      <a class="toc-link" href="#sec-handtraps">6. 誘発の受け方</a>
-      <a class="toc-link" href="#sec-goingsecond">7. 後攻捲り</a>
-    </div>
-  </nav>
-  <main class="container">
-    <section id="sec-intro" class="article-section">
-      <div class="sec-header"><span class="sec-num">01</span><h2>テーマの紹介</h2></div>
-      <p><strong>「暗黒の太陽神（太陽神）」</strong>は、原作バトルシティ編の闇マリクと神のカード《ラーの翼神竜》を「太陽神」カテゴリーとして体系化した2026年最新テーマです。</p>
-      <p>永続魔法《闇へ誘う太陽神》でデッキから《ラーの翼神竜》を墓地へ送りながら展開し、速攻魔法《不死なる太陽神》などで融合手順をショートカットして完全耐性エース<strong>《暗黒の太陽神－ラーの翼神竜》</strong>を降臨させます。下級の「太陽神」モンスターが墓地から手札へ戻ってくる共通効果を持つため、無限の手数とコスト供給を実現しています。</p>
+
+    <div id="content" class="content cf">
+      <div id="content-in" class="content-in wrap">
+        <main id="main" class="main" itemscope itemtype="https://schema.org/Blog">
+          <div id="breadcrumb" class="breadcrumb breadcrumb-category sbp-main-before">
+            <div class="breadcrumb-home"><span class="fa fa-home fa-fw" aria-hidden="true"></span><a href="index.html">ホーム</a><span class="sp"><span class="fa fa-angle-right" aria-hidden="true"></span></span></div>
+            <div class="breadcrumb-item"><span class="fa fa-folder fa-fw" aria-hidden="true"></span><a href="index.html">融合・神属性 / 2026新テーマ</a></div>
+          </div>
+
+          <article id="post-single" class="article post type-post status-publish format-standard has-post-thumbnail">
+            <header class="article-header entry-header">
+              <div class="eye-catch-wrap">
+                <figure class="eye-catch" data-en-name="The Winged Dragon of Ra" data-img-mode="crop">
+                  <span class="cat-label cat-label-103">融合・神属性 / 2026新テーマ</span>
+                </figure>
+              </div>
+              <h1 class="entry-title" itemprop="headline">【遊戯王OCG】暗黒の太陽神（ラーの翼神竜／太陽神）完全解説｜デッキレシピ・1枚初動展開・誘発受け</h1>
+              <div class="date-tags">
+                <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><time class="entry-date date published" datetime="2026-12-12">2026.12.12</time></span>
+              </div>
+            </header>
+
+            <!-- ▼ ここから game-blog.net（Cocoon）の投稿画面へそのまま貼れる記事本文部品 ▼ -->
+            <div class="entry-content cf" itemprop="mainEntityOfPage">
+<p>2026年10月『IMMORTAL PHOENIX』のパッケージを飾った闇マリク＆《ラーの翼神竜》の本格テーマ化。完全耐性＆非対象墓地送りの《暗黒の太陽神－ラーの翼神竜》で相手盤面を問答無用で焼き尽くします。</p>
+      <p><strong>「暗黒の太陽神（太陽神）」</strong>は、原作バトルシティ編の闇マリクと神のカード《ラーの翼神竜》を「太陽神」カテゴリーとして体系化した2026年最新テーマです。</p><p>永続魔法《闇へ誘う太陽神》でデッキから《ラーの翼神竜》を墓地へ送りながら展開し、速攻魔法《不死なる太陽神》などで融合手順をショートカットして完全耐性エース<strong>《暗黒の太陽神－ラーの翼神竜》</strong>を降臨させます。下級の「太陽神」モンスターが墓地から手札へ戻ってくる共通効果を持つため、無限の手数とコスト供給を実現しています。</p>
+
+      <div class="toc tnt-number">
+  <input id="toc-checkbox-1" class="toc-checkbox" type="checkbox" checked />
+  <label for="toc-checkbox-1" class="toc-title">目次</label>
+  <div class="toc-content">
+    <ol class="toc-list">
+          <li><a href="#recipe">サンプルレシピ（純太陽神・ドミナス軸・40枚＋EX15枚）</a></li>
+          <li><a href="#strength">デッキの強みと弱み・注意点</a></li>
+          <li><a href="#cards">各キーカードの解説</a></li>
+          <li><a href="#combos">1枚初動の展開ルート</a></li>
+          <li><a href="#handtraps">G・フワロスなど手札誘発の受け方</a></li>
+          <li><a href="#goingsecond">後攻の捲り・ワンキル方針</a></li>
+          <li><a href="#patterns">デッキの型と採用候補カード</a></li>
+        </ol>
+  </div>
+</div>
+
+      <h2 id="recipe">サンプルレシピ（純太陽神・ドミナス軸・40枚＋EX15枚）</h2>
+      <p>《真なる太陽神》《闇へ誘う太陽神》《ヘルポエマー》の豊富なアクセス手段と、《霊王の波動》等の誘発で攻守を固めた構築です。 カード画像をタップすると遊戯王公式データベース（日本語）へ移動できます。</p>
+
+      <div class="ygo-deck-visual">
+        <div class="ygo-deck-label">
+          <span>メインデッキ（40枚）</span>
+          <span>メイン：モンスター 21枚 / メイン：魔法・罠 19枚</span>
+        </div>
+        <div class="ygo-vgrid">
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C&request_locale=ja" target="_blank" rel="noopener noreferrer" title="ラーの翼神竜（×2）" data-en-name="The Winged Dragon of Ra"><div class="ygo-vcard-img"><span class="ygo-vfallback">ラーの翼神竜</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C%EF%BC%8D%E7%90%83%E4%BD%93%E5%BD%A2&request_locale=ja" target="_blank" rel="noopener noreferrer" title="ラーの翼神竜－球体形（×1）" data-en-name="The Winged Dragon of Ra - Sphere Mode"><div class="ygo-vcard-img"><span class="ygo-vfallback">ラーの翼神竜－球体形</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C%EF%BC%8D%E4%B8%8D%E6%AD%BB%E9%B3%A5&request_locale=ja" target="_blank" rel="noopener noreferrer" title="ラーの翼神竜－不死鳥（×1）" data-en-name="The Winged Dragon of Ra - Immortal Phoenix"><div class="ygo-vcard-img"><span class="ygo-vfallback">ラーの翼神竜－不死鳥</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E8%A9%A9%E8%A9%A0%E8%80%85%EF%BC%8D%E3%83%98%E3%83%AB%E3%83%9D%E3%82%A8%E3%83%9E%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer" title="太陽神の詩詠者－ヘルポエマー（×3）"><div class="ygo-vcard-img"><span class="ygo-vfallback">太陽神の詩詠者－ヘルポエマー</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E5%87%A6%E5%88%91%E4%BA%BA%EF%BC%8D%E3%83%9E%E3%82%AD%E3%83%A5%E3%83%A9&request_locale=ja" target="_blank" rel="noopener noreferrer" title="太陽神の処刑人－マキュラ（×3）"><div class="ygo-vcard-img"><span class="ygo-vfallback">太陽神の処刑人－マキュラ</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E4%BD%BF%E5%BE%92%EF%BC%8D%E3%83%AA%E3%83%90%E3%82%A4%E3%83%90%E3%83%AB%E3%83%BB%E3%82%B4%E3%83%BC%E3%83%AC%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer" title="太陽神の使徒－リバイバル・ゴーレム（×2）"><div class="ygo-vcard-img"><span class="ygo-vfallback">太陽神の使徒－リバイバル・ゴーレム</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%82%A2%E3%83%B3%E3%83%BB%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer" title="ガーディアン・スライム（×2）" data-en-name="Guardian Slime"><div class="ygo-vcard-img"><span class="ygo-vfallback">ガーディアン・スライム</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%81%B0%E6%B5%81%E3%81%86%E3%82%89%E3%82%89&request_locale=ja" target="_blank" rel="noopener noreferrer" title="灰流うらら（×2）" data-en-name="Ash Blossom & Joyous Spring"><div class="ygo-vcard-img"><span class="ygo-vfallback">灰流うらら</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A2%97%E6%AE%96%E3%81%99%E3%82%8BG&request_locale=ja" target="_blank" rel="noopener noreferrer" title="増殖するG（×1）" data-en-name="Maxx &quot;C&quot;"><div class="ygo-vcard-img"><span class="ygo-vfallback">増殖するG</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A3%E3%83%9F%E3%83%BC%E3%83%BB%E3%83%95%E3%83%AF%E3%83%AD%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer" title="マルチャミー・フワロス（×3）" data-en-name="Mulcharmy Fuwalos"><div class="ygo-vcard-img"><span class="ygo-vfallback">マルチャミー・フワロス</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%8E%9F%E5%A7%8B%E7%94%9F%E5%91%BD%E6%85%8B%E3%83%8B%E3%83%93%E3%83%AB&request_locale=ja" target="_blank" rel="noopener noreferrer" title="原始生命態ニビル（×1）" data-en-name="Nibiru, the Primal Being"><div class="ygo-vcard-img"><span class="ygo-vfallback">原始生命態ニビル</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E9%97%87%E3%81%B8%E8%AA%98%E3%81%86%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" title="闇へ誘う太陽神（×3）"><div class="ygo-vcard-img"><span class="ygo-vfallback">闇へ誘う太陽神</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%9C%9F%E3%81%AA%E3%82%8B%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" title="真なる太陽神（×3）" data-en-name="The True Sun God"><div class="ygo-vcard-img"><span class="ygo-vfallback">真なる太陽神</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E4%B8%8D%E6%AD%BB%E3%81%AA%E3%82%8B%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" title="不死なる太陽神（×3）"><div class="ygo-vcard-img"><span class="ygo-vfallback">不死なる太陽神</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%8F%A4%E3%81%AE%E5%91%AA%E6%96%87&request_locale=ja" target="_blank" rel="noopener noreferrer" title="古の呪文（×1）" data-en-name="Ancient Chant"><div class="ygo-vcard-img"><span class="ygo-vfallback">古の呪文</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A2%93%E7%A9%B4%E3%81%AE%E6%8C%87%E5%90%8D%E8%80%85&request_locale=ja" target="_blank" rel="noopener noreferrer" title="墓穴の指名者（×2）" data-en-name="Called by the Grave"><div class="ygo-vcard-img"><span class="ygo-vfallback">墓穴の指名者</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E5%AE%88%E8%AD%B7%E8%80%85%EF%BC%8D%E7%A5%9E%E3%83%BB%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer" title="太陽神の守護者－神・スライム（×3）"><div class="ygo-vcard-img"><span class="ygo-vfallback">太陽神の守護者－神・スライム</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E9%9C%8A%E7%8E%8B%E3%81%AE%E6%B3%A2%E5%8B%95&request_locale=ja" target="_blank" rel="noopener noreferrer" title="霊王の波動（×3）" data-en-name="Dominus Impulse"><div class="ygo-vcard-img"><span class="ygo-vfallback">霊王の波動</span></div><span class="ygo-vbadge">×3</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%84%A1%E9%99%90%E6%B3%A1%E5%BD%B1&request_locale=ja" target="_blank" rel="noopener noreferrer" title="無限泡影（×1）" data-en-name="Infinite Impermanence"><div class="ygo-vcard-img"><span class="ygo-vfallback">無限泡影</span></div><span class="ygo-vbadge">×1</span></a>
+        </div>
+        <div class="ygo-deck-label">
+          <span>EXデッキ（15枚）</span>
+          <span>EXデッキ一覧</span>
+        </div>
+        <div class="ygo-vgrid">
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E6%9A%97%E9%BB%92%E3%81%AE%E5%A4%AA%E9%99%BD%E7%A5%9E%EF%BC%8D%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C&request_locale=ja" target="_blank" rel="noopener noreferrer" title="暗黒の太陽神－ラーの翼神竜（×2）"><div class="ygo-vcard-img"><span class="ygo-vfallback">暗黒の太陽神－ラーの翼神竜</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%A5%9E%E3%83%BB%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer" title="神・スライム（×2）" data-en-name="Egyptian God Slime"><div class="ygo-vcard-img"><span class="ygo-vfallback">神・スライム</span></div><span class="ygo-vbadge">×2</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%B6%85%E5%BC%A9%E7%B4%9A%E7%A0%B2%E5%A1%94%E5%88%97%E8%BB%8A%E3%82%B0%E3%82%B9%E3%82%BF%E3%83%95%E3%83%BB%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer" title="超弩級砲塔列車グスタフ・マックス（×1）" data-en-name="Superdreadnought Rail Cannon Gustav Max"><div class="ygo-vcard-img"><span class="ygo-vfallback">超弩級砲塔列車グスタフ・マックス</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%B5%82%E6%88%92%E8%B6%85%E7%8D%B8%EF%BC%8D%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%89%E3%83%A9%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer" title="終戒超獸－ヴァルドラス（×1）" data-en-name="Varudras, the Final Bringer of the End Times"><div class="ygo-vcard-img"><span class="ygo-vfallback">終戒超獸－ヴァルドラス</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%AA%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%9C%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer" title="リンクリボー（×1）" data-en-name="Linkuriboh"><div class="ygo-vcard-img"><span class="ygo-vfallback">リンクリボー</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E6%9A%97%E5%BD%B1%E3%81%AE%E9%97%87%E9%9C%8A%E4%BD%BF%E3%81%84%E3%83%80%E3%83%AB%E3%82%AF&request_locale=ja" target="_blank" rel="noopener noreferrer" title="暗影の闇霊使いダルク（×1）" data-en-name="Dharc the Dark Charmer, Gloomy"><div class="ygo-vcard-img"><span class="ygo-vfallback">暗影の闇霊使いダルク</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=I%EF%BC%9AP%E3%83%9E%E3%82%B9%E3%82%AB%E3%83%AC%E3%83%BC%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer" title="I：Pマスカレーナ（×1）" data-en-name="I:P Masquerena"><div class="ygo-vcard-img"><span class="ygo-vfallback">I：Pマスカレーナ</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=S%EF%BC%9AP%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88&request_locale=ja" target="_blank" rel="noopener noreferrer" title="S：Pリトルナイト（×1）" data-en-name="S:P Little Knight"><div class="ygo-vcard-img"><span class="ygo-vfallback">S：Pリトルナイト</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%88%E3%83%AD%E3%82%A4%E3%83%A1%E3%82%A2%E3%83%BB%E3%83%A6%E3%83%8B%E3%82%B3%E3%83%BC%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer" title="トロイメア・ユニコーン（×1）" data-en-name="Knightmare Unicorn"><div class="ygo-vcard-img"><span class="ygo-vfallback">トロイメア・ユニコーン</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%8F%AC%E5%91%BD%E3%81%AE%E7%A5%9E%E5%BC%93%EF%BC%8D%E3%82%A2%E3%83%9D%E3%83%AD%E3%82%A6%E3%83%BC%E3%82%B5&request_locale=ja" target="_blank" rel="noopener noreferrer" title="召命の神弓－アポロウーサ（×1）" data-en-name="Apollousa, Bow of the Goddess"><div class="ygo-vcard-img"><span class="ygo-vfallback">召命の神弓－アポロウーサ</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89%E3%83%BB%E3%83%88%E3%83%BC%E3%82%AB%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer" title="アクセスコード・トーカー（×1）" data-en-name="Accesscode Talker"><div class="ygo-vcard-img"><span class="ygo-vfallback">アクセスコード・トーカー</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E9%96%89%E3%82%B6%E3%82%B5%E3%83%AC%E3%82%B7%E4%B8%96%E7%95%8C%E3%83%8E%E5%86%A5%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" title="閉ザサレシ世界ノ冥神（×1）" data-en-name="Underworld Goddess of the Closed World"><div class="ygo-vcard-img"><span class="ygo-vfallback">閉ザサレシ世界ノ冥神</span></div><span class="ygo-vbadge">×1</span></a>
+            <a class="ygo-vcard" href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%8E%84%E7%81%BD%E3%81%AE%E6%98%9F%E3%83%86%E3%82%A3%E3%83%BB%E3%83%95%E3%82%A9%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer" title="厄災の星ティ・フォン（×1）" data-en-name="Super Starslayer TY-PHON - Sky Crisis"><div class="ygo-vcard-img"><span class="ygo-vfallback">厄災の星ティ・フォン</span></div><span class="ygo-vbadge">×1</span></a>
+        </div>
+      </div>
+
+      <div class="ygo-recipe-cols">
+        <div class="ygo-recipe-box">
+          <div class="ygo-recipe-head"><span>メイン：モンスター</span><span>21枚</span></div>
+          <ul class="ygo-recipe-ul">
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C&request_locale=ja" target="_blank" rel="noopener noreferrer">ラーの翼神竜</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C%EF%BC%8D%E7%90%83%E4%BD%93%E5%BD%A2&request_locale=ja" target="_blank" rel="noopener noreferrer">ラーの翼神竜－球体形</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C%EF%BC%8D%E4%B8%8D%E6%AD%BB%E9%B3%A5&request_locale=ja" target="_blank" rel="noopener noreferrer">ラーの翼神竜－不死鳥</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E8%A9%A9%E8%A9%A0%E8%80%85%EF%BC%8D%E3%83%98%E3%83%AB%E3%83%9D%E3%82%A8%E3%83%9E%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer">太陽神の詩詠者－ヘルポエマー</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E5%87%A6%E5%88%91%E4%BA%BA%EF%BC%8D%E3%83%9E%E3%82%AD%E3%83%A5%E3%83%A9&request_locale=ja" target="_blank" rel="noopener noreferrer">太陽神の処刑人－マキュラ</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E4%BD%BF%E5%BE%92%EF%BC%8D%E3%83%AA%E3%83%90%E3%82%A4%E3%83%90%E3%83%AB%E3%83%BB%E3%82%B4%E3%83%BC%E3%83%AC%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer">太陽神の使徒－リバイバル・ゴーレム</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%82%A2%E3%83%B3%E3%83%BB%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer">ガーディアン・スライム</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%81%B0%E6%B5%81%E3%81%86%E3%82%89%E3%82%89&request_locale=ja" target="_blank" rel="noopener noreferrer">灰流うらら</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A2%97%E6%AE%96%E3%81%99%E3%82%8BG&request_locale=ja" target="_blank" rel="noopener noreferrer">増殖するG</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A3%E3%83%9F%E3%83%BC%E3%83%BB%E3%83%95%E3%83%AF%E3%83%AD%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer">マルチャミー・フワロス</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%8E%9F%E5%A7%8B%E7%94%9F%E5%91%BD%E6%85%8B%E3%83%8B%E3%83%93%E3%83%AB&request_locale=ja" target="_blank" rel="noopener noreferrer">原始生命態ニビル</a><span class="ygo-qty">1枚</span></li>
+          </ul>
+        </div>
+        <div class="ygo-recipe-box">
+          <div class="ygo-recipe-head"><span>メイン：魔法・罠</span><span>19枚</span></div>
+          <ul class="ygo-recipe-ul">
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E9%97%87%E3%81%B8%E8%AA%98%E3%81%86%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer">闇へ誘う太陽神</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%9C%9F%E3%81%AA%E3%82%8B%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer">真なる太陽神</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E4%B8%8D%E6%AD%BB%E3%81%AA%E3%82%8B%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer">不死なる太陽神</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%8F%A4%E3%81%AE%E5%91%AA%E6%96%87&request_locale=ja" target="_blank" rel="noopener noreferrer">古の呪文</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A2%93%E7%A9%B4%E3%81%AE%E6%8C%87%E5%90%8D%E8%80%85&request_locale=ja" target="_blank" rel="noopener noreferrer">墓穴の指名者</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E5%AE%88%E8%AD%B7%E8%80%85%EF%BC%8D%E7%A5%9E%E3%83%BB%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer">太陽神の守護者－神・スライム</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E9%9C%8A%E7%8E%8B%E3%81%AE%E6%B3%A2%E5%8B%95&request_locale=ja" target="_blank" rel="noopener noreferrer">霊王の波動</a><span class="ygo-qty">3枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%84%A1%E9%99%90%E6%B3%A1%E5%BD%B1&request_locale=ja" target="_blank" rel="noopener noreferrer">無限泡影</a><span class="ygo-qty">1枚</span></li>
+          </ul>
+        </div>
+        <div class="ygo-recipe-box">
+          <div class="ygo-recipe-head"><span>EXデッキ</span><span>15枚</span></div>
+          <ul class="ygo-recipe-ul">
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E6%9A%97%E9%BB%92%E3%81%AE%E5%A4%AA%E9%99%BD%E7%A5%9E%EF%BC%8D%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C&request_locale=ja" target="_blank" rel="noopener noreferrer">暗黒の太陽神－ラーの翼神竜</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%A5%9E%E3%83%BB%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer">神・スライム</a><span class="ygo-qty">2枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E8%B6%85%E5%BC%A9%E7%B4%9A%E7%A0%B2%E5%A1%94%E5%88%97%E8%BB%8A%E3%82%B0%E3%82%B9%E3%82%BF%E3%83%95%E3%83%BB%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer">超弩級砲塔列車グスタフ・マックス</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%B5%82%E6%88%92%E8%B6%85%E7%8D%B8%EF%BC%8D%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%89%E3%83%A9%E3%82%B9&request_locale=ja" target="_blank" rel="noopener noreferrer">終戒超獸－ヴァルドラス</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%AA%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%9C%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer">リンクリボー</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E6%9A%97%E5%BD%B1%E3%81%AE%E9%97%87%E9%9C%8A%E4%BD%BF%E3%81%84%E3%83%80%E3%83%AB%E3%82%AF&request_locale=ja" target="_blank" rel="noopener noreferrer">暗影の闇霊使いダルク</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=I%EF%BC%9AP%E3%83%9E%E3%82%B9%E3%82%AB%E3%83%AC%E3%83%BC%E3%83%8A&request_locale=ja" target="_blank" rel="noopener noreferrer">I：Pマスカレーナ</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=S%EF%BC%9AP%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88&request_locale=ja" target="_blank" rel="noopener noreferrer">S：Pリトルナイト</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%88%E3%83%AD%E3%82%A4%E3%83%A1%E3%82%A2%E3%83%BB%E3%83%A6%E3%83%8B%E3%82%B3%E3%83%BC%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer">トロイメア・ユニコーン</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%8F%AC%E5%91%BD%E3%81%AE%E7%A5%9E%E5%BC%93%EF%BC%8D%E3%82%A2%E3%83%9D%E3%83%AD%E3%82%A6%E3%83%BC%E3%82%B5&request_locale=ja" target="_blank" rel="noopener noreferrer">召命の神弓－アポロウーサ</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89%E3%83%BB%E3%83%88%E3%83%BC%E3%82%AB%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer">アクセスコード・トーカー</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E9%96%89%E3%82%B6%E3%82%B5%E3%83%AC%E3%82%B7%E4%B8%96%E7%95%8C%E3%83%8E%E5%86%A5%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer">閉ザサレシ世界ノ冥神</a><span class="ygo-qty">1枚</span></li>
+              <li><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%8E%84%E7%81%BD%E3%81%AE%E6%98%9F%E3%83%86%E3%82%A3%E3%83%BB%E3%83%95%E3%82%A9%E3%83%B3&request_locale=ja" target="_blank" rel="noopener noreferrer">厄災の星ティ・フォン</a><span class="ygo-qty">1枚</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="strength">デッキの強みと弱み・注意点</h2>
       <div class="grid-2">
-        <div class="box box-pros"><div class="box-title">強み（メリット）</div><ul><li>《暗黒の太陽神－ラーの翼神竜》が「他のカードの効果を受けない」完全耐性＋対象を取らない墓地送り除去を持つ</li>
+        <div class="blank-box bb-key-color"><div style="font-weight:700;margin-bottom:8px;color:#19448e;">強み（メリット）</div><ul><li>《暗黒の太陽神－ラーの翼神竜》が「他のカードの効果を受けない」完全耐性＋対象を取らない墓地送り除去を持つ</li>
             <li>《太陽神》モンスターが闇属性統一＋《ラー》が神属性のため、《霊王の波動》等のドミナス罠と完璧に噛み合う</li>
             <li>墓地から手札へ戻る共通効果により、毎ターンコストとリンク・融合素材が尽きない</li>
             <li>LP1になるまで払って攻撃力を爆発させる圧倒的な一撃ワンキル性能</li></ul></div>
-        <div class="box box-cons"><div class="box-title">弱み（課題）</div><ul><li>《ラーの翼神竜》本体やサポート魔法を複数採用するため、構築バランスを誤ると手札が重くなる</li>
+        <div class="blank-box"><div style="font-weight:700;margin-bottom:8px;color:#19448e;">弱み（課題）</div><ul><li>《ラーの翼神竜》本体やサポート魔法を複数採用するため、構築バランスを誤ると手札が重くなる</li>
             <li>墓地利用を軸とするため、《ディメンション・アトラクター》や《次元の裂け目》などの除外メタが重い</li>
             <li>LPを1まで払う効果を使うタイミングを見誤ると、返しやバーンカードで即敗北するリスクがある</li></ul></div>
       </div>
-    </section>
-    <section id="sec-cards" class="article-section">
-      <div class="sec-header"><span class="sec-num">02</span><h2>各キーカード紹介＆注意点</h2></div>
-      <div class="card-list">
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">暗黒の太陽神－ラーの翼神竜</span>
-            <span class="type-pill pill-fus">融合 Lv10</span>
-          </div>
-          <p>神属性・幻神獣族の完全耐性エース。自分・相手メインフェイズに手札の太陽神カードを任意の数捨てて相手メインモンスターゾーンを指定し、相手にそのモンスターを墓地送りさせる（完全耐性すら貫通）。攻撃宣言時にLP1になるまで払って超打点化。</p>
-        </div>
 
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">闇へ誘う太陽神</span>
-            <span class="type-pill pill-spl">永続魔法</span>
-          </div>
-          <p>手札・デッキ・場から《ラーの翼神竜》モンスターを墓地へ送って発動し、デッキから「太陽神」モンスターをサーチする最強の起点。戦闘破壊時のバーン＆1000LP回復効果も強力。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">真なる太陽神</span>
-            <span class="type-pill pill-spl">永続魔法</span>
-          </div>
-          <p>発動時に《ラーの翼神竜》またはそのカード名が記されたカード（《闇へ誘う太陽神》等）をサーチできる万能サーチ魔法。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">太陽神の詩詠者－ヘルポエマー</span>
-            <span class="type-pill pill-mon">効果モンスター</span>
-          </div>
-          <p>デッキから《真なる太陽神》へアクセスできる重要初動。墓地から手札へ戻る共通効果で毎ターン手数と《暗黒の太陽神》の手札コストを供給します。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">太陽神の処刑人－マキュラ</span>
-            <span class="type-pill pill-mon">効果モンスター</span>
-          </div>
-          <p>召喚・特殊召喚または手札・場から墓地送り時にデッキから「太陽神」魔法・罠（《神・スライム》等）を直接フィールドにセットする超優秀な展開役。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">太陽神の守護者－神・スライム</span>
-            <span class="type-pill pill-trp">永続罠</span>
-          </div>
-          <p>発動後に攻守3000・効果破壊耐性のモンスターとして特殊召喚され、デッキから「太陽神」カードをサーチ（相手ターンならそのまま特殊召喚可能）。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">不死なる太陽神</span>
-            <span class="type-pill pill-spl">速攻魔法</span>
-          </div>
-          <p>墓地の《ラーの翼神竜》を蘇生し、正規の重い融合召喚手順を踏まずに《暗黒の太陽神－ラーの翼神竜》の降臨へ直結させるテーマ最強のショートカット札。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">ラーの翼神竜</span>
-            <span class="type-pill pill-mon">効果モンスター</span>
-          </div>
-          <p>三幻神の象徴。《闇へ誘う太陽神》のコストでデッキから直接墓地へ送り、《不死なる太陽神》や《暗黒の太陽神》の降臨条件を満たします。</p>
-        </div>
-
-        <div class="card-item">
-          <div class="card-item-head">
-            <span class="card-name">ガーディアン・スライム</span>
-            <span class="type-pill pill-mon">効果モンスター</span>
-          </div>
-          <p>ダメージ反応で特殊召喚でき、墓地へ送られると《ラー》関連魔法・罠をサーチできるお馴染みのサポート。</p>
-        </div>
-      </div>
-      <div class="callout">
-        <div class="callout-title">【重要コラム】神属性は《ドミナス》制約に引っかからない＆強制墓地送り</div>
-        <p style="margin-bottom: 8px;">太陽神デッキならではの強力なルール上の強みです。</p>
-        <ul style="margin-bottom: 0;"><li><strong>《霊王の波動（ドミナス・インパルス）》との好相性</strong>：太陽神モンスターは闇属性、《ラーの翼神竜》と《暗黒の太陽神》は<strong>神属性</strong>のため、《霊王の波動》の手札発動デメリット（光・地・風の効果発動不可）を一切受けずに最強の誘発を積めます。</li>
+      <div class="caption-box cb-key-color"><div class="caption-box-label">【重要コラム】神属性は《ドミナス》制約に引っかからない＆強制墓地送り</div><div class="caption-box-content">
+        <p style="margin-bottom:8px;">太陽神デッキならではの強力なルール上の強みです。</p>
+        <ul><li><strong>《霊王の波動（ドミナス・インパルス）》との好相性</strong>：太陽神モンスターは闇属性、《ラーの翼神竜》と《暗黒の太陽神》は<strong>神属性</strong>のため、《霊王の波動》の手札発動デメリット（光・地・風の効果発動不可）を一切受けずに最強の誘発を積めます。</li>
           <li><strong>「相手は墓地へ送らなければならない」除去</strong>：《暗黒の太陽神》の②効果はプレイヤーに墓地送りを強いるため、「他のカードの効果を受けない」完全耐性モンスターですら問答無用で処理できます。</li></ul>
+      </div></div>
+
+      <h2 id="cards">各キーカードの解説</h2>
+      <p>暗黒の太陽神（ラーの翼神竜／太陽神）を回すうえで軸となる主要カードの役割と使い方を解説する。</p>
+      <div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E6%9A%97%E9%BB%92%E3%81%AE%E5%A4%AA%E9%99%BD%E7%A5%9E%EF%BC%8D%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">暗黒の太陽神－ラーの翼神竜</a>
+              <span class="ygo-card-meta">融合 Lv10</span>
+            </div>
+            <p>神属性・幻神獣族の完全耐性エース。自分・相手メインフェイズに手札の太陽神カードを任意の数捨てて相手メインモンスターゾーンを指定し、相手にそのモンスターを墓地送りさせる（完全耐性すら貫通）。攻撃宣言時にLP1になるまで払って超打点化。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E6%9A%97%E9%BB%92%E3%81%AE%E5%A4%AA%E9%99%BD%E7%A5%9E%EF%BC%8D%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E9%97%87%E3%81%B8%E8%AA%98%E3%81%86%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">闇へ誘う太陽神</a>
+              <span class="ygo-card-meta">永続魔法</span>
+            </div>
+            <p>手札・デッキ・場から《ラーの翼神竜》モンスターを墓地へ送って発動し、デッキから「太陽神」モンスターをサーチする最強の起点。戦闘破壊時のバーン＆1000LP回復効果も強力。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E9%97%87%E3%81%B8%E8%AA%98%E3%81%86%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img" data-en-name="The True Sun God">
+            <span class="ygo-img-loading">読込中</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%9C%9F%E3%81%AA%E3%82%8B%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">真なる太陽神</a>
+              <span class="ygo-card-meta">永続魔法</span>
+            </div>
+            <p>発動時に《ラーの翼神竜》またはそのカード名が記されたカード（《闇へ誘う太陽神》等）をサーチできる万能サーチ魔法。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E7%9C%9F%E3%81%AA%E3%82%8B%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E8%A9%A9%E8%A9%A0%E8%80%85%EF%BC%8D%E3%83%98%E3%83%AB%E3%83%9D%E3%82%A8%E3%83%9E%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">太陽神の詩詠者－ヘルポエマー</a>
+              <span class="ygo-card-meta">効果モンスター</span>
+            </div>
+            <p>デッキから《真なる太陽神》へアクセスできる重要初動。墓地から手札へ戻る共通効果で毎ターン手数と《暗黒の太陽神》の手札コストを供給します。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E8%A9%A9%E8%A9%A0%E8%80%85%EF%BC%8D%E3%83%98%E3%83%AB%E3%83%9D%E3%82%A8%E3%83%9E%E3%83%BC&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E5%87%A6%E5%88%91%E4%BA%BA%EF%BC%8D%E3%83%9E%E3%82%AD%E3%83%A5%E3%83%A9&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">太陽神の処刑人－マキュラ</a>
+              <span class="ygo-card-meta">効果モンスター</span>
+            </div>
+            <p>召喚・特殊召喚または手札・場から墓地送り時にデッキから「太陽神」魔法・罠（《神・スライム》等）を直接フィールドにセットする超優秀な展開役。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E5%87%A6%E5%88%91%E4%BA%BA%EF%BC%8D%E3%83%9E%E3%82%AD%E3%83%A5%E3%83%A9&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E5%AE%88%E8%AD%B7%E8%80%85%EF%BC%8D%E7%A5%9E%E3%83%BB%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">太陽神の守護者－神・スライム</a>
+              <span class="ygo-card-meta">永続罠</span>
+            </div>
+            <p>発動後に攻守3000・効果破壊耐性のモンスターとして特殊召喚され、デッキから「太陽神」カードをサーチ（相手ターンならそのまま特殊召喚可能）。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E5%A4%AA%E9%99%BD%E7%A5%9E%E3%81%AE%E5%AE%88%E8%AD%B7%E8%80%85%EF%BC%8D%E7%A5%9E%E3%83%BB%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img">
+            <span class="ygo-img-loading">OCG新規<br>公式DB</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E4%B8%8D%E6%AD%BB%E3%81%AA%E3%82%8B%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">不死なる太陽神</a>
+              <span class="ygo-card-meta">速攻魔法</span>
+            </div>
+            <p>墓地の《ラーの翼神竜》を蘇生し、正規の重い融合召喚手順を踏まずに《暗黒の太陽神－ラーの翼神竜》の降臨へ直結させるテーマ最強のショートカット札。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E4%B8%8D%E6%AD%BB%E3%81%AA%E3%82%8B%E5%A4%AA%E9%99%BD%E7%A5%9E&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img" data-en-name="The Winged Dragon of Ra">
+            <span class="ygo-img-loading">読込中</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">ラーの翼神竜</a>
+              <span class="ygo-card-meta">効果モンスター</span>
+            </div>
+            <p>三幻神の象徴。《闇へ誘う太陽神》のコストでデッキから直接墓地へ送り、《不死なる太陽神》や《暗黒の太陽神》の降臨条件を満たします。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%83%A9%E3%83%BC%E3%81%AE%E7%BF%BC%E7%A5%9E%E7%AB%9C&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
+        <div class="ygo-card-row">
+          <div class="ygo-card-img" data-en-name="Guardian Slime">
+            <span class="ygo-img-loading">読込中</span>
+          </div>
+          <div class="ygo-card-body">
+            <div class="ygo-card-head">
+              <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%82%A2%E3%83%B3%E3%83%BB%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-card-name">ガーディアン・スライム</a>
+              <span class="ygo-card-meta">効果モンスター</span>
+            </div>
+            <p>ダメージ反応で特殊召喚でき、墓地へ送られると《ラー》関連魔法・罠をサーチできるお馴染みのサポート。</p>
+            <a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&rp=10&mode=&sort=1&keyword=%E3%82%AC%E3%83%BC%E3%83%87%E3%82%A3%E3%82%A2%E3%83%B3%E3%83%BB%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0&request_locale=ja" target="_blank" rel="noopener noreferrer" class="ygo-db-link">公式DBで画像・効果を確認 ↗</a>
+          </div>
+        </div>
       </div>
-    </section>
-    <section id="sec-types" class="article-section">
-      <div class="sec-header"><span class="sec-num">03</span><h2>デッキのパターン（構築タイプ比較）</h2></div>
-      <div class="table-wrap">
+
+      <h2 id="combos">1枚初動の展開ルート</h2>
+      <p>代表的な初動カードからの基本展開。タブを切り替えて確認してほしい。</p>
+      <div class="ygo-tabs" role="tablist">
+        <button class="ygo-tab-btn active" data-tab="combo-1" type="button">ヘルポエマー 1枚</button>
+        <button class="ygo-tab-btn" data-tab="combo-2" type="button">闇へ誘う太陽神 1枚</button>
+      </div>
+      <div id="combo-1" class="ygo-tab-panel active">
+        <div class="blank-box bb-key-color">
+          <strong>【必要札：太陽神の詩詠者－ヘルポエマー 1枚 ｜ 基本《暗黒の太陽神》降臨ルート】</strong><br />
+          <strong>最終盤面：</strong>《暗黒の太陽神－ラーの翼神竜》（完全耐性＋相手ターン非対象墓地送り）＋《神・スライム》（攻守3000破壊耐性）＋手札に回収された太陽神コスト＆《霊王の波動》
+        </div>
+        <div class="blank-box">
+          <ol>
+            <li>《太陽神の詩詠者－ヘルポエマー》の効果でデッキから《真なる太陽神》をサーチ。</li>
+            <li>《真なる太陽神》を発動し、デッキから《闇へ誘う太陽神》をサーチ。</li>
+            <li>《闇へ誘う太陽神》をデッキの《ラーの翼神竜》をコストに墓地へ送って発動し、効果で《太陽神の処刑人－マキュラ》をサーチ。</li>
+            <li>《マキュラ》を通常召喚し、デッキから《太陽神の守護者－神・スライム》（または《不死なる太陽神》）をセット。</li>
+            <li>《神・スライム》発動で特殊召喚しつつ《不死なる太陽神》をサーチし、墓地の《ラー》を経由して完全耐性の《暗黒の太陽神－ラーの翼神竜》を降臨させます。</li>
+          </ol>
+        </div>
+      </div>
+      <div id="combo-2" class="ygo-tab-panel">
+        <div class="blank-box bb-key-color">
+          <strong>【必要札：闇へ誘う太陽神 1枚 ｜ 召喚権温存・最短ルート】</strong><br />
+          <strong>ポイント：</strong>デッキの《ラー》落としが発動コストのため、《灰流うらら》を撃たれても墓地に《ラー》を確実に用意できます。
+        </div>
+        <div class="blank-box">
+          <ol>
+            <li>デッキから《ラーの翼神竜》を墓地へ送って《闇へ誘う太陽神》を発動し、《太陽神の処刑人－マキュラ》をサーチ。</li>
+            <li>《マキュラ》召喚→《神・スライム》セット＆発動→《不死なる太陽神》サーチで、そのまま《暗黒の太陽神》の降臨＋手札コスト確保まで完結します。</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2 id="handtraps">G・フワロスなど手札誘発の受け方</h2>
+      <p>環境で遭遇率の高い主要誘発への対処法。項目をタップして詳細を確認できる。</p>
+      <div class="ygo-acc-item open">
+        <button class="ygo-acc-btn" type="button">
+          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
+          <span class="ygo-acc-icon">+</span>
+        </button>
+        <div class="ygo-acc-body">
+          <p><strong>基本方針：《神・スライム》や《不死なる太陽神》を構えて相手ターンに動くことで最小ドローに抑える。</strong></p>
+          <ul>
+            <li>相手ターンに《神・スライム》と《不死なる太陽神》を開けば、自ターンのドローをほぼ与えずに完全耐性の《暗黒の太陽神》を着地できます。</li>
+          </ul>
+        </div>
+      </div>
+<div class="ygo-acc-item">
+        <button class="ygo-acc-btn" type="button">
+          <span>灰流うらら / 無限泡影 の貫通</span>
+          <span class="ygo-acc-icon">+</span>
+        </button>
+        <div class="ygo-acc-body">
+          <p><strong>《真なる太陽神》《闇へ誘う太陽神》《マキュラ》の豊富なアクセス手段で貫通する。</strong></p>
+          <ul>
+            <li>《マキュラ》は「手札・場から墓地へ送られた場合」にもセット効果が発動するため、場への泡影を受けてもリンク素材にしてしまえば貫通可能です。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="goingsecond">後攻の捲り・ワンキル方針</h2>
+      <p>後攻では《ラーの翼神竜－球体形》による3体リリースと、《暗黒の太陽神》の強制墓地送り＆LP1払い超打点＋《闇へ誘う太陽神》のバーンでワンショットキルを狙います。</p>
+      <ul><li><strong>《暗黒の太陽神》の強制墓地送り</strong>：手札に戻った太陽神カードをコストに、相手の制圧モンスターを耐性ごと墓地へ送ります。</li>
+        <li><strong>LP1払い＋墓地太陽神合算の超火力</strong>：攻撃力10000超えの一撃と《闇へ誘う太陽神》の戦闘破壊バーンで一瞬で勝負を決めます。</li></ul>
+
+      <h2 id="patterns">デッキの型と採用候補カード</h2>
+      <div class="scrollable-table">
         <table>
           <thead><tr><th>構築タイプ</th><th>特徴・強み</th><th>弱点・注意点</th><th>こんな人におすすめ</th></tr></thead>
           <tbody>            <tr>
@@ -265,151 +405,187 @@
             </tr></tbody>
         </table>
       </div>
-    </section>
-    <section id="sec-recipe" class="article-section">
-      <div class="sec-header"><span class="sec-num">04</span><h2>サンプルレシピ（純太陽神・ドミナス軸・40枚＋EX15枚）</h2></div>
-      <p>《真なる太陽神》《闇へ誘う太陽神》《ヘルポエマー》の豊富なアクセス手段と、《霊王の波動》等の誘発で攻守を固めた構築です。</p>
-      <div class="recipe-grid">
-        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：モンスター</span><span>21枚</span></div><ul class="recipe-list"><li><span>ラーの翼神竜</span><span class="qty">×2</span></li>
-            <li><span>ラーの翼神竜－球体形</span><span class="qty">×1</span></li>
-            <li><span>ラーの翼神竜－不死鳥</span><span class="qty">×1</span></li>
-            <li><span>太陽神の詩詠者－ヘルポエマー</span><span class="qty">×3</span></li>
-            <li><span>太陽神の処刑人－マキュラ</span><span class="qty">×3</span></li>
-            <li><span>太陽神の使徒－リバイバル・ゴーレム</span><span class="qty">×2</span></li>
-            <li><span>ガーディアン・スライム</span><span class="qty">×2</span></li>
-            <li><span>灰流うらら</span><span class="qty">×2</span></li>
-            <li><span>増殖するG</span><span class="qty">×1</span></li>
-            <li><span>マルチャミー・フワロス</span><span class="qty">×3</span></li>
-            <li><span>原始生命態ニビル</span><span class="qty">×1</span></li></ul></div>
-        <div class="recipe-box"><div class="recipe-box-head"><span>メイン：魔法・罠</span><span>19枚</span></div><ul class="recipe-list"><li><span>闇へ誘う太陽神</span><span class="qty">×3</span></li>
-            <li><span>真なる太陽神</span><span class="qty">×3</span></li>
-            <li><span>不死なる太陽神</span><span class="qty">×3</span></li>
-            <li><span>古の呪文</span><span class="qty">×1</span></li>
-            <li><span>墓穴の指名者</span><span class="qty">×2</span></li>
-            <li><span>太陽神の守護者－神・スライム</span><span class="qty">×3</span></li>
-            <li><span>霊王の波動</span><span class="qty">×3</span></li>
-            <li><span>無限泡影</span><span class="qty">×1</span></li></ul></div>
-        <div class="recipe-box"><div class="recipe-box-head ex"><span>EXデッキ</span><span>15枚</span></div><ul class="recipe-list"><li><span>暗黒の太陽神－ラーの翼神竜</span><span class="qty">×2</span></li>
-            <li><span>神・スライム</span><span class="qty">×2</span></li>
-            <li><span>超弩級砲塔列車グスタフ・マックス</span><span class="qty">×1</span></li>
-            <li><span>終戒超獸－ヴァルドラス</span><span class="qty">×1</span></li>
-            <li><span>リンクリボー</span><span class="qty">×1</span></li>
-            <li><span>暗影の闇霊使いダルク</span><span class="qty">×1</span></li>
-            <li><span>I：Pマスカレーナ</span><span class="qty">×1</span></li>
-            <li><span>S：Pリトルナイト</span><span class="qty">×1</span></li>
-            <li><span>トロイメア・ユニコーン</span><span class="qty">×1</span></li>
-            <li><span>召命の神弓－アポロウーサ</span><span class="qty">×1</span></li>
-            <li><span>アクセスコード・トーカー</span><span class="qty">×1</span></li>
-            <li><span>閉ザサレシ世界ノ冥神</span><span class="qty">×1</span></li>
-            <li><span>厄災の星ティ・フォン</span><span class="qty">×1</span></li></ul></div>
-      </div>
       <h3>採用候補・入れ替え枠</h3>
       <ul><li><strong>《霆王の閃光》</strong>：闇属性・神属性中心の太陽神と噛み合う追加の強力手札誘発罠。</li>
         <li><strong>《千年の啓示》</strong>：墓地の《ラーの翼神竜》を《死者蘇生》で自在に呼び戻したい場合の採用候補。</li></ul>
-    </section>
-    <section id="sec-combos" class="article-section">
-      <div class="sec-header"><span class="sec-num">05</span><h2>1枚初動展開（基本ルート）</h2></div>
-      <p>代表的な初動カードごとの基本展開です。タブを切り替えて確認してください。</p>
-      <div class="tab-buttons" role="tablist">        <button class="tab-btn active" data-tab="combo-1" role="tab">ヘルポエマー 1枚</button>
-        <button class="tab-btn" data-tab="combo-2" role="tab">闇へ誘う太陽神 1枚</button></div>
-            <div id="combo-1" class="tab-panel active">
-        <div class="combo-meta">
-          <span class="combo-tag">必要札：太陽神の詩詠者－ヘルポエマー 1枚</span>
-          <span class="combo-tag">基本《暗黒の太陽神》降臨ルート</span>
-        </div>
-        <ol class="combo-steps">
-          <li>《太陽神の詩詠者－ヘルポエマー》の効果でデッキから《真なる太陽神》をサーチ。</li>
-          <li>《真なる太陽神》を発動し、デッキから《闇へ誘う太陽神》をサーチ。</li>
-          <li>《闇へ誘う太陽神》をデッキの《ラーの翼神竜》をコストに墓地へ送って発動し、効果で《太陽神の処刑人－マキュラ》をサーチ。</li>
-          <li>《マキュラ》を通常召喚し、デッキから《太陽神の守護者－神・スライム》（または《不死なる太陽神》）をセット。</li>
-          <li>《神・スライム》発動で特殊召喚しつつ《不死なる太陽神》をサーチし、墓地の《ラー》を経由して完全耐性の《暗黒の太陽神－ラーの翼神竜》を降臨させます。</li>
-        </ol>
-        <div class="endboard">
-          <strong>最終盤面：</strong>《暗黒の太陽神－ラーの翼神竜》（完全耐性＋相手ターン非対象墓地送り）＋《神・スライム》（攻守3000破壊耐性）＋手札に回収された太陽神コスト＆《霊王の波動》
+            </div>
+            <!-- ▲ ここまで game-blog.net 記事本文部品 ▲ -->
+
+            <footer class="article-footer entry-footer">
+              <div class="entry-categories-tags ctdt-one-row">
+                <div class="entry-categories"><a class="cat-link" href="index.html"><span class="fa fa-folder tax-icon" aria-hidden="true"></span>融合・神属性 / 2026新テーマ</a></div>
+                <div class="entry-tags">
+                  <a class="tag-link" href="index.html"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>遊戯王OCG</a>
+              <a class="tag-link" href="index.html"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>暗黒の太陽神（ラーの翼神竜／太陽神）</a>
+              <a class="tag-link" href="index.html"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>融合・神属性</a>
+              <a class="tag-link" href="index.html"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>デッキレシピ</a>
+              <a class="tag-link" href="index.html"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>1枚初動展開</a>
+                </div>
+              </div>
+            </footer>
+          </article>
+        </main>
+
+        <div id="sidebar" class="sidebar nwa cf" role="complementary">
+          <aside id="popular_entries-5" class="widget widget-sidebar widget-sidebar-standard widget_popular_entries">
+            <h3 class="widget-sidebar-title widget-title">人気記事</h3>
+          <div class="popular-entry-cards widget-entry-cards no-icon cf">
+            <a href="amazoness_harpie_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-1" title="【遊戯王OCG】アマゾネス・ハーピィ完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Amazoness Princess" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】アマゾネス・ハーピィ完全解説｜環境Tier1構築</div>
+                </div>
+              </div>
+            </a>
+            <a href="red_dragon_archfiend_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-2" title="【遊戯王OCG】レッド・デーモンズ・ドラゴン完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Scarred Dragon Archfiend" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】レッド・デーモンズ・ドラゴン完全解説｜レシピ＆展開</div>
+                </div>
+              </div>
+            </a>
+            <a href="ryzeal_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-3" title="【遊戯王OCG】ライゼオル（Ryzeal）完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Ryzeal Detonator" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】ライゼオル（Ryzeal）完全解説｜1枚初動＆誘発受け</div>
+                </div>
+              </div>
+            </a>
+            <a href="maliss_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-4" title="【遊戯王OCG】M∀LICE（マリス）完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Maliss &lt;Q&gt; Hearts Crypter" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】M∀LICE（マリス）完全解説｜除外リンク展開</div>
+                </div>
+              </div>
+            </a>
+            <a href="blue_eyes_guide.html" class="popular-entry-card-link widget-entry-card-link a-wrap no-5" title="【遊戯王OCG】原石青眼（ブルーアイズ）完全解説">
+              <div class="popular-entry-card widget-entry-card e-card cf">
+                <figure class="popular-entry-card-thumb widget-entry-card-thumb card-thumb" data-en-name="Blue-Eyes Ultimate Spirit Dragon" data-img-mode="crop"></figure>
+                <div class="popular-entry-card-content widget-entry-card-content card-content">
+                  <div class="popular-entry-card-title widget-entry-card-title card-title">【遊戯王OCG】原石青眼（ブルーアイズ）完全解説｜シフル展開</div>
+                </div>
+              </div>
+            </a>
+          </div>
+          </aside>
+
+          <aside id="block-2" class="widget widget-sidebar widget-sidebar-standard widget_block widget_search">
+            <form id="cocoonSearchForm" role="search" method="get" action="index.html" class="wp-block-search__button-outside wp-block-search__text-button wp-block-search">
+              <label class="wp-block-search__label" for="wp-block-search__input-1">検索</label>
+              <div class="wp-block-search__inside-wrapper">
+                <input class="wp-block-search__input" id="wp-block-search__input-1" placeholder="テーマ名・カード名で検索" value="" type="search" name="s" />
+                <button aria-label="検索" class="wp-block-search__button wp-element-button" type="submit">検索</button>
+              </div>
+            </form>
+          </aside>
+
+          <div id="sidebar-scroll" class="sidebar-scroll">
+            <aside id="block-5" class="widget widget-sidebar widget-sidebar-scroll widget_block">
+              <div class="wp-block-group is-layout-flow wp-block-group-is-layout-flow">
+                <h2 class="wp-block-heading">アーカイブ</h2>
+                <ul class="wp-block-archives-list wp-block-archives">
+                  <li><a href="index.html" class="" data-filter="all"><span class="list-item-caption">2026年12月（16）</span></a></li>
+                </ul>
+              </div>
+            </aside>
+
+            <aside id="block-6" class="widget widget-sidebar widget-sidebar-scroll widget_block">
+              <div class="wp-block-group is-layout-flow wp-block-group-is-layout-flow">
+                <h2 class="wp-block-heading">カテゴリー</h2>
+                <ul class="wp-block-categories-list wp-block-categories-taxonomy-category wp-block-categories">
+                  <li class="cat-item"><a href="index.html" class="" data-filter="all"><span class="list-item-caption">すべてのテーマ（16）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-fusion" class="" data-filter="fusion"><span class="list-item-caption">融合（8）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-synchro" class="" data-filter="synchro"><span class="list-item-caption">シンクロ（8）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-xyz" class="" data-filter="xyz"><span class="list-item-caption">エクシーズ（2）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-link" class="" data-filter="link"><span class="list-item-caption">リンク（6）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-ritual" class="" data-filter="ritual"><span class="list-item-caption">儀式（2）</span></a></li>
+                  <li class="cat-item"><a href="index.html#cat-pendulum" class="" data-filter="pendulum"><span class="list-item-caption">ペンデュラム（2）</span></a></li>
+                </ul>
+              </div>
+            </aside>
+
+            <aside id="tag_cloud-4" class="widget widget-sidebar widget-sidebar-scroll widget_tag_cloud">
+              <h3 class="widget-sidebar-scroll-title widget-title">タグ</h3>
+              <div class="tagcloud">
+                <a href="index.html" class="tag-cloud-link" data-tag="環境Tier1"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>環境Tier1</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="2026新テーマ"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>2026新テーマ</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="2026新規"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>2026新規強化</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="環境常連"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>環境常連</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="G受け"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>G・フワロス受け</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="罪宝"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>罪宝・アザミナ</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="デモンスミス"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>デモンスミス</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="ドラゴン族"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>ドラゴン族</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="悪魔族"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>悪魔族</span></a>
+                <a href="index.html" class="tag-cloud-link" data-tag="後攻ワンキル"><span class="tag-caption"><span class="fa fa-tag tax-icon" aria-hidden="true"></span>後攻ワンキル</span></a>
+              </div>
+            </aside>
+          </div>
         </div>
       </div>
-      <div id="combo-2" class="tab-panel">
-        <div class="combo-meta">
-          <span class="combo-tag">必要札：闇へ誘う太陽神 1枚</span>
-          <span class="combo-tag">召喚権温存・最短ルート</span>
-        </div>
-        <ol class="combo-steps">
-          <li>デッキから《ラーの翼神竜》を墓地へ送って《闇へ誘う太陽神》を発動し、《太陽神の処刑人－マキュラ》をサーチ。</li>
-          <li>《マキュラ》召喚→《神・スライム》セット＆発動→《不死なる太陽神》サーチで、そのまま《暗黒の太陽神》の降臨＋手札コスト確保まで完結します。</li>
-        </ol>
-        <div class="endboard">
-          <strong>ポイント：</strong>デッキの《ラー》落としが発動コストのため、《灰流うらら》を撃たれても墓地に《ラー》を確実に用意できます。
-        </div>
-      </div>
-    </section>
-    <section id="sec-handtraps" class="article-section">
-      <div class="sec-header"><span class="sec-num">06</span><h2>手札誘発の受け方・ケア</h2></div>
-      <p>実戦で遭遇率の高い主要誘発への具体的な対処法です。項目をタップして詳細を確認できます。</p>
-            <div class="accordion-item open">
-        <button class="accordion-trigger" type="button">
-          <span>増殖するG / マルチャミー・フワロス を撃たれた場合</span>
-          <span class="accordion-icon">+</span>
-        </button>
-        <div class="accordion-content">
-          <p><strong>基本方針：《神・スライム》や《不死なる太陽神》を構えて相手ターンに動くことで最小ドローに抑える。</strong></p>
-          <ul>
-            <li>相手ターンに《神・スライム》と《不死なる太陽神》を開けば、自ターンのドローをほぼ与えずに完全耐性の《暗黒の太陽神》を着地できます。</li>
-          </ul>
+    </div>
+
+    <footer id="footer" class="footer footer-container nwa" itemscope itemtype="https://schema.org/WPFooter">
+      <div id="footer-in" class="footer-in wrap cf">
+        <div class="footer-bottom fdt-logo fnm-text-width cf">
+          <div class="footer-bottom-logo">
+            <div class="logo logo-footer logo-text">
+              <a href="index.html" class="site-name site-name-text-link" itemprop="url">
+                <span class="site-name-text" itemprop="name about">Glogコピー</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer-bottom-content">
+            <div class="source-org copyright">&copy; 2026 Glogコピー.</div>
+          </div>
         </div>
       </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger" type="button">
-          <span>灰流うらら / 無限泡影 の貫通</span>
-          <span class="accordion-icon">+</span>
-        </button>
-        <div class="accordion-content">
-          <p><strong>《真なる太陽神》《闇へ誘う太陽神》《マキュラ》の豊富なアクセス手段で貫通する。</strong></p>
-          <ul>
-            <li>《マキュラ》は「手札・場から墓地へ送られた場合」にもセット効果が発動するため、場への泡影を受けてもリンク素材にしてしまえば貫通可能です。</li>
-          </ul>
+    </footer>
+
+    <ul class="mobile-footer-menu-buttons mobile-menu-buttons">
+      <li class="home-menu-button menu-button">
+        <a href="index.html" class="menu-button-in">
+          <span class="home-menu-icon menu-icon"><span class="fa fa-home" aria-hidden="true"></span></span>
+          <span class="home-menu-caption menu-caption">ホーム</span>
+        </a>
+      </li>
+      <li class="search-menu-button menu-button">
+        <input id="search-menu-input" type="checkbox" class="display-none" />
+        <label id="search-menu-open" class="menu-open menu-button-in" for="search-menu-input">
+          <span class="search-menu-icon menu-icon"><span class="fa fa-search" aria-hidden="true"></span></span>
+          <span class="search-menu-caption menu-caption">検索</span>
+        </label>
+        <label class="display-none" id="search-menu-close" for="search-menu-input"></label>
+        <div id="search-menu-content" class="search-menu-content">
+          <form id="mobSearchForm" class="search-box input-box" method="get" action="index.html">
+            <input id="mobSearchInput" type="text" placeholder="サイト内を検索" name="s" class="search-edit" aria-label="input" value="" />
+            <button type="submit" class="search-submit" aria-label="button"><span class="fa fa-search" aria-hidden="true"></span></button>
+          </form>
         </div>
-      </div>
-    </section>
-    <section id="sec-goingsecond" class="article-section">
-      <div class="sec-header"><span class="sec-num">07</span><h2>後攻の捲り・ワンキル方針</h2></div>
-      <p>後攻では《ラーの翼神竜－球体形》による3体リリースと、《暗黒の太陽神》の強制墓地送り＆LP1払い超打点＋《闇へ誘う太陽神》のバーンでワンショットキルを狙います。</p>
-      <ul><li><strong>《暗黒の太陽神》の強制墓地送り</strong>：手札に戻った太陽神カードをコストに、相手の制圧モンスターを耐性ごと墓地へ送ります。</li>
-        <li><strong>LP1払い＋墓地太陽神合算の超火力</strong>：攻撃力10000超えの一撃と《闇へ誘う太陽神》の戦闘破壊バーンで一瞬で勝負を決めます。</li></ul>
-    </section>
-  </main>
-  <button id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑</button>
-  <footer><p><a href="index.html">遊戯王OCG テーマ解説＆展開アーカイブへ戻る</a></p></footer>
-  <script>
-    (function () {
-      const tabButtons = document.querySelectorAll(".tab-btn");
-      const tabPanels = document.querySelectorAll(".tab-panel");
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const targetId = btn.dataset.tab;
-          tabButtons.forEach((b) => b.classList.remove("active"));
-          tabPanels.forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          const target = document.getElementById(targetId);
-          if (target) target.classList.add("active");
-        });
-      });
-      document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
-        trigger.addEventListener("click", () => trigger.parentElement.classList.toggle("open"));
-      });
-      const sections = document.querySelectorAll("section.article-section");
-      const tocLinks = document.querySelectorAll(".toc-link");
-      const backToTop = document.getElementById("backToTop");
-      window.addEventListener("scroll", () => {
-        const scrollY = window.scrollY;
-        backToTop.classList.toggle("show", scrollY > 400);
-        let currentId = "";
-        sections.forEach((sec) => { if (scrollY >= sec.offsetTop - 90) currentId = sec.id; });
-        if (currentId) {
-          tocLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + currentId));
-        }
-      });
-      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    })();
-  </script>
+      </li>
+      <li class="top-menu-button menu-button">
+        <a href="#" class="go-to-top-common top-menu-a menu-button-in">
+          <span class="top-menu-icon menu-icon"><span class="fa fa-arrow-up" aria-hidden="true"></span></span>
+          <span class="top-menu-caption menu-caption">トップ</span>
+        </a>
+      </li>
+      <li class="sidebar-menu-button menu-button">
+        <a href="#sidebar" class="menu-button-in">
+          <span class="sidebar-menu-icon menu-icon"><span class="fa fa-outdent" aria-hidden="true"></span></span>
+          <span class="sidebar-menu-caption menu-caption">サイドバー</span>
+        </a>
+      </li>
+    </ul>
+
+    <div id="go-to-top" class="go-to-top">
+      <button class="go-to-top-button go-to-top-common go-to-top-hide go-to-top-button-icon-font" aria-label="トップへ戻る">
+        <span class="fa fa-angle-double-up"></span>
+      </button>
+    </div>
+  </div>
+  <script src="common.js"></script>
 </body>
 </html>
