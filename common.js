@@ -92,7 +92,7 @@
         if (q) statusLabel.textContent = `「${currentQuery}」の検索結果`;
         else if (currentTag) statusLabel.textContent = `タグ：${currentTag}`;
         else if (currentCat !== "all") {
-          const map = { fusion: "融合", synchro: "シンクロ", xyz: "エクシーズ", link: "リンク", ritual: "儀式", pendulum: "ペンデュラム" };
+          const map = { "yugioh-ocg": "遊戯王OCG" };
           statusLabel.textContent = `カテゴリー：${map[currentCat] || currentCat}`;
         } else {
           statusLabel.textContent = "新着・遊戯王OCGデッキ解説一覧";
